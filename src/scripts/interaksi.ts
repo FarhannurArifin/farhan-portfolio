@@ -125,7 +125,7 @@ function siapkanPenanda() {
    - Geser/scroll: "kepala" menempel di jari, "ekor" tertinggal → kapsul ramping searah gerakan.
      Panjang & ketertinggalan ekor MENGIKUTI KECEPATAN JARI: geser pelan = pendek & lembut,
      scroll cepat/panjang = lebih panjang. Makin panjang, makin tipis.
-   - Jari dilepas: kapsul meluncur sedikit searah lemparan sambil melambat & memudar,
+   - Jari dilepas: kursor diam di tempat terakhirnya lalu memudar perlahan (tidak bergeser),
      dan pasti hilang dalam 1 detik.
    - Event sentuh PASIF: tidak pernah menahan atau memperlambat scroll. */
 function siapkanKursorJari() {
@@ -142,7 +142,7 @@ function siapkanKursorJari() {
   el.setAttribute('aria-hidden', 'true');
   document.body.append(el);
 
-  let fx = 0, fy = 0; // titik yang dikejar (jari, atau luncuran setelah lepas)
+  let fx = 0, fy = 0; // titik yang dikejar (jari)
   let hx = 0, hy = 0; // kepala
   let ex = 0, ey = 0; // ekor
   let mx = 0, my = 0; // titik awal sentuhan
@@ -175,21 +175,16 @@ function siapkanKursorJari() {
     const cy = (hy + ey) / 2;
     el.style.width = `${lebar.toFixed(1)}px`;
     el.style.height = `${tebal.toFixed(1)}px`;
-    el.style.transform = `translate3d(${cx - lebar / 2}px, ${cy - tebal / 2}px, 0) rotate(${Math.atan2(dy, dx)}rad)`;
+    // translate & rotate terpisah: `scale` di CSS lalu mengecil/membesar dari tengah kursor, tidak menggeser posisinya
+    el.style.translate = `${(cx - lebar / 2).toFixed(1)}px ${(cy - tebal / 2).toFixed(1)}px`;
+    el.style.rotate = `${Math.atan2(dy, dx)}rad`;
   };
 
   const langkah = (now: number) => {
     const dt = Math.min(0.05, (now - lalu) / 1000);
     lalu = now;
 
-    if (!aktif) {
-      // luncuran setelah jari dilepas: melambat cepat
-      fx += vx * dt;
-      fy += vy * dt;
-      const redaman = Math.exp(-6 * dt);
-      vx *= redaman;
-      vy *= redaman;
-    } else if (now - tLalu > 60) {
+    if (aktif && now - tLalu > 60) {
       // jari diam di layar → kecepatan turun pelan ke 0
       const redaman = Math.exp(-8 * dt);
       vx *= redaman;
@@ -271,11 +266,12 @@ function siapkanKursorJari() {
     if (!aktif) return;
     aktif = false;
     lepasPada = performance.now();
-    // jari terakhir diam > 80 ms → tidak ada luncuran
-    if (lepasPada - tLalu > 80) vx = vy = 0;
+    // bekukan bentuk & posisi terakhir: kursor tidak bergeser, hanya memudar (CSS .lepas)
+    vx = vy = 0;
+    cancelAnimationFrame(raf);
+    raf = 0;
     el.classList.remove('tampil', 'di-tombol');
     el.classList.add('lepas');
-    mulai();
   };
   document.addEventListener('touchend', lepas, { passive: true });
   document.addEventListener('touchcancel', lepas, { passive: true });

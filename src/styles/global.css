@@ -555,7 +555,7 @@ details[open] > .burger .burger__garis i:last-child {
   pointer-events: none;
   opacity: 0;
   scale: 0.5;
-  will-change: transform, width;
+  will-change: translate, rotate, width;
   transition: opacity 0.2s var(--ease), scale 0.35s var(--ease-out), border-color 0.3s var(--ease),
     background-color 0.3s var(--ease);
 }
@@ -572,11 +572,11 @@ details[open] > .burger .burger__garis i:last-child {
   border-color: rgb(var(--rgb-aksen) / 0.8);
   background: rgb(var(--rgb-aksen) / 0.08);
 }
-/* Jari diangkat: membesar sedikit sambil memudar — habis dalam 0,9 dtk (JS berhenti di 1 dtk) */
+/* Jari diangkat: diam di tempat & memudar perlahan — habis dalam 0,9 dtk, tanpa bergeser */
 .jari.lepas {
   opacity: 0;
-  scale: 1.25;
-  transition: opacity 0.9s cubic-bezier(0.4, 0, 0.6, 1), scale 0.9s var(--ease-out),
+  scale: 1;
+  transition: opacity 0.9s cubic-bezier(0.4, 0, 0.6, 1),
     border-color 0.3s var(--ease), background-color 0.3s var(--ease);
 }
 
