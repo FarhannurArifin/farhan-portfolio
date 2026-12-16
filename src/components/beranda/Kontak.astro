@@ -5,7 +5,13 @@
 */
 import KepalaBagian from '../KepalaBagian.astro';
 import Ikon from '../Ikon.astro';
-import { kontak, kontakIkon, situs } from '../../content/situs';
+import { kontak, situs } from '../../content/situs';
+/* Find Me: tautan profil dengan nama akun (nomor WhatsApp sengaja tidak ditampilkan) */
+const temukan = [
+  { ikon: 'wa', judul: 'WhatsApp', ket: 'Chat langsung dengan saya', href: situs.whatsapp },
+  { ikon: 'ig', judul: 'Instagram', ket: '@farhannur.arifin', href: situs.instagram },
+  { ikon: 'github', judul: 'GitHub', ket: '@FarhannurArifin', href: situs.github },
+].filter((t) => t.href);
 ---
 <section id="kontak" class="section kontak" aria-labelledby="kontak-judul">
   <div class="kontak__aura" aria-hidden="true"></div>
@@ -13,7 +19,8 @@ import { kontak, kontakIkon, situs } from '../../content/situs';
     <KepalaBagian id="kontak-judul" label={kontak.label} judul={kontak.judul} lead={kontak.isi} />
 
     <div class="kontak__grid">
-      <!-- Kiri: pesan ke WhatsApp + ikon -->
+      <!-- Kiri: kirim pesan (WhatsApp) + Find Me -->
+      <div class="kontak__kolom">
       <div class="kartu-k kartu-k--pesan" data-muncul>
         <div class="kartu-k__kepala">
           <span class="kartu-k__ik"><Ikon nama="pesan" ukuran={20} /></span>
@@ -35,27 +42,32 @@ import { kontak, kontakIkon, situs } from '../../content/situs';
             <Ikon nama="wa" ukuran={18} />{kontak.pesan.tombol}
           </button>
         </form>
-        <div class="kontak__ikon">
-          <span class="kontak__atau">atau langsung lewat:</span>
-          <ul>
-            {kontakIkon.map((k) => (
-              <li>
-                <a class="kontak__btn" href={k.href} target="_blank" rel="noopener" aria-label={k.label} data-kursor="tempel">
-                  <Ikon nama={k.ikon} ukuran={22} />
-                  <span class="kontak__tip" aria-hidden="true">{k.label}</span>
-                </a>
-              </li>
-            ))}
-          </ul>
-        </div>
+      </div>
+
+      <div class="kartu-k kartu-k--temukan" data-muncul style="--urut:1">
+        <h3>Find Me</h3>
+        <ul class="temukan">
+          {temukan.map((t) => (
+            <li>
+              <a class="temukan__baris" href={t.href} target="_blank" rel="noopener">
+                <span class:list={['temukan__ik', `temukan__ik--${t.ikon}`]}><Ikon nama={t.ikon} ukuran={24} /></span>
+                <span class="temukan__teks"><b>{t.judul}</b><small>{t.ket}</small></span>
+                <Ikon nama="luar" ukuran={18} class="temukan__luar" />
+              </a>
+            </li>
+          ))}
+        </ul>
+        <img class="temukan__foto" src="/img/kontak-foto-640.webp" srcset="/img/kontak-foto-640.webp 640w, /img/kontak-foto.webp 960w" sizes="(min-width: 960px) 520px, 92vw" alt="Farhan duduk di depan bukit hijau berkabut" width="640" height="480" loading="lazy" decoding="async" />
+      </div>
       </div>
 
       <!-- Kanan: guestbook -->
-      <div id="guestbook" class="kartu-k kartu-k--tamu" data-guestbook data-muncul style="--urut:1">
+      <div id="guestbook" class="kontak__kolom" data-guestbook>
+      <div class="kartu-k kartu-k--tamu" data-muncul style="--urut:1">
         <div class="kartu-k__kepala">
           <span class="kartu-k__ik"><Ikon nama="orang" ukuran={20} /></span>
           <div>
-            <h3>{kontak.guestbook.judul} <span class="tamu__jumlah" data-tamu-jumlah aria-live="polite"></span></h3>
+            <h3>{kontak.guestbook.judul}</h3>
             <p>{kontak.guestbook.ket}</p>
           </div>
         </div>
@@ -120,11 +132,19 @@ import { kontak, kontakIkon, situs } from '../../content/situs';
           </div>
         </dialog>
 
+      </div>
+
+      <div class="kartu-k kartu-k--daftar" data-muncul style="--urut:2">
+        <div class="kartu-k__kepala kartu-k__kepala--garis">
+          <span class="kartu-k__ik"><Ikon nama="pesan" ukuran={20} /></span>
+          <h3>Komentar <span class="tamu__jumlah" data-tamu-jumlah aria-live="polite"></span></h3>
+        </div>
         <ol class="tamu__daftar" data-tamu-daftar aria-label="Komentar pengunjung">
           <li class="tamu__muat" aria-hidden="true"><i></i><i></i><i></i></li>
         </ol>
         <p class="tamu__kosong" data-tamu-kosong hidden>{kontak.guestbook.kosong}</p>
         <button type="button" class="btn btn--ghost tamu__lagi" data-tamu-lagi hidden>Lihat komentar lainnya</button>
+      </div>
       </div>
     </div>
   </div>
@@ -647,4 +667,62 @@ import { kontak, kontakIkon, situs } from '../../content/situs';
   }
   .tamu__daftar :global(.tamu__meta) { justify-content: space-between; }
   .tamu__kosong { border: 0; background: rgb(var(--rgb-teks) / 0.035); border-radius: 18px; }
+
+  /* ================= Tata letak 2 kolom presisi (kiri: pesan + Find Me, kanan: komentar) ================= */
+  .kontak__kolom {
+    display: grid;
+    gap: var(--s-4);
+    align-content: start;
+  }
+  @media (min-width: 960px) {
+    .kontak__grid { grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: var(--s-5); align-items: stretch; }
+    /* kartu terakhir di tiap kolom mengisi sisa tinggi → kedua kolom rata bawah */
+    .kontak__kolom { gap: var(--s-5); grid-template-rows: auto 1fr; }
+    .kartu-k--daftar { align-content: start; }
+  }
+  .kartu-k__kepala { align-items: center; }
+  .kartu-k__kepala--garis {
+    padding-bottom: var(--s-5);
+    border-bottom: 1px solid var(--c-line);
+  }
+  .tamu__jumlah { color: var(--c-aksen); font-weight: 600; }
+
+  /* Find Me */
+  .kartu-k--temukan { gap: var(--s-4); }
+  .temukan { list-style: none; display: grid; }
+  .temukan li + li { border-top: 1px solid var(--c-line); }
+  .temukan__baris {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: var(--s-4);
+    padding-block: var(--s-4);
+    color: inherit;
+    text-decoration: none;
+  }
+  .temukan__ik {
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    color: #fff;
+  }
+  .temukan__ik--wa { background: #1fae54; }
+  .temukan__ik--ig { background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fd5949 45%, #d6249f 60%, #285aeb 90%); }
+  .temukan__ik--github { background: #24292f; box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.14); }
+  .temukan__teks { display: grid; gap: 2px; min-width: 0; }
+  .temukan__teks b { font-weight: 600; color: var(--c-bone); }
+  .temukan__teks small { font-size: var(--fs-sm); color: var(--c-fog); }
+  .temukan :global(.temukan__luar) { color: var(--c-fog); transition: color var(--t-base) var(--ease), translate var(--t-base) var(--ease); }
+  .temukan__baris:hover :global(.temukan__luar) { color: var(--c-bone); translate: 2px -2px; }
+  .temukan__baris:hover .temukan__teks b { text-decoration: underline; text-underline-offset: 4px; }
+  .temukan__foto {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    object-position: center 60%;
+    border-radius: 18px;
+  }
 </style>
