@@ -16,6 +16,7 @@ Personal portfolio website: projects, journey, education, hobby stories, and a v
 
 - **Scroll-driven opener** with a layered parallax photo.
 - **Projects** shown in laptop + phone mockups using real screenshots.
+- **Learn the stack**: every tech chip opens a beginner-friendly page (`/teknologi/<name>`) explaining what it is, its main parts, what it is for, a code example, and links to the official docs.
 - **Journey** as a 3D photo tunnel: photos fly toward the camera as you scroll.
 - **Education** timeline that highlights the item you are reading.
 - **Hobby stories** in an Instagram-style viewer (tap, hold to pause, swipe down to close).
@@ -44,9 +45,9 @@ Personal portfolio website: projects, journey, education, hobby stories, and a v
 └── src/
     ├── components/       # Reusable UI (Story viewer, Icons, Header…)
     │   └── beranda/      # Home page sections (Hero, Projects, Journey…)
-    ├── content/situs.ts  # All site text & data in one place
+    ├── content/          # Site text (situs.ts) & tech lessons (teknologi.ts)
     ├── layouts/          # Page shell (<head>, nav, scripts)
-    ├── pages/            # Routes: / and /hobi/[slug]
+    ├── pages/            # Routes: /, /hobi/[slug], /teknologi/[slug]
     ├── scripts/          # Client-side interactions (TypeScript)
     └── styles/           # Design tokens & global CSS
 ```

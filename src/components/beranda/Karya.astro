@@ -5,6 +5,7 @@
 */
 import KepalaBagian from '../KepalaBagian.astro';
 import Ikon from '../Ikon.astro';
+import { slugTeknologi } from '../../content/teknologi';
 import TekIkon from '../TekIkon.astro';
 import { karya } from '../../content/situs';
 const domain = (u: string) => u.replace(/^https?:\/\//, '').replace(/\/$/, '');
@@ -50,7 +51,10 @@ const domain = (u: string) => u.replace(/^https?:\/\//, '').replace(/\/$/, '');
               {k.judul}
             </h3>
             <p class="proyek__isi">{k.isi}</p>
-            <ul class="proyek__tek" aria-label="Teknologi">{k.teknologi.map((t) => <li><TekIkon nama={t} />{t}</li>)}</ul>
+            <ul class="proyek__tek" aria-label="Teknologi (klik untuk belajar)">{k.teknologi.map((t) => {
+              const slug = slugTeknologi(t);
+              return <li>{slug ? <a href={`/teknologi/${slug}`} title={`Apa itu ${t}?`}><TekIkon nama={t} />{t}</a> : <span><TekIkon nama={t} />{t}</span>}</li>;
+            })}</ul>
             {k.url ? (
               <a class="btn btn--ghost proyek__tautan" href={k.url} target="_blank" rel="noopener">
                 Visit {domain(k.url)} <Ikon nama="luar" ukuran={16} />
@@ -315,8 +319,11 @@ const domain = (u: string) => u.replace(/^https?:\/\//, '').replace(/\/$/, '');
     margin-top: var(--s-5);
   }
   /* Chip teknologi: logo + nama */
-  .proyek__tek li {
+  .proyek__tek li { display: contents; }
+  .proyek__tek :is(a, span) {
     display: inline-flex;
+    text-decoration: none;
+    transition: border-color var(--t-base) var(--ease), background-color var(--t-base) var(--ease), translate var(--t-base) var(--ease);
     align-items: center;
     gap: 0.45rem;
     padding: 0.35rem 0.7rem;
@@ -326,6 +333,13 @@ const domain = (u: string) => u.replace(/^https?:\/\//, '').replace(/\/$/, '');
     font-size: var(--fs-caption);
     font-weight: 500;
     color: var(--c-pearl);
+  }
+  .proyek__tek a:hover,
+  .proyek__tek a:focus-visible {
+    border-color: rgb(var(--rgb-teks) / 0.45);
+    background: rgb(var(--rgb-teks) / 0.1);
+    color: var(--c-bone);
+    translate: 0 -2px;
   }
   .proyek__tek :global(svg) {
     flex: none;

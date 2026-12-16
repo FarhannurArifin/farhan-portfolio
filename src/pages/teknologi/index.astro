@@ -1,0 +1,56 @@
+---
+/* Daftar semua teknologi yang saya pakai, masing-masing menuju halaman belajarnya. */
+import Dasar from '../../layouts/Dasar.astro';
+import Ikon from '../../components/Ikon.astro';
+import TekIkon from '../../components/TekIkon.astro';
+import { teknologi } from '../../content/teknologi';
+const BERLOGO = ['HTML', 'CSS', 'JavaScript', 'Supabase', 'Cloudflare', 'Astro', 'TypeScript', 'GSAP', 'Vercel'];
+---
+<Dasar judul="Belajar teknologi web" deskripsi="Penjelasan sederhana teknologi yang saya pakai membangun website: HTML, CSS, JavaScript, TypeScript, Astro, GSAP, Supabase, Cloudflare, Vercel, dan desain responsif.">
+  <header class="tl__kepala">
+    <div class="container">
+      <a class="tl__balik" href="/#karya"><Ikon nama="panah" ukuran={16} class="tl__balik-ik" />Kembali ke Projects</a>
+      <p class="tl__label">Tech stack · {teknologi.length} teknologi</p>
+      <h1>Belajar teknologi web.</h1>
+      <p class="tl__ringkas">Ini teknologi yang saya pakai membangun website. Setiap halaman berisi penjelasan sederhana, bagian-bagiannya, contoh kode, dan link resminya.</p>
+    </div>
+  </header>
+  <div class="container tl__isi">
+    <ul class="tl__daftar">
+      {teknologi.map((t, i) => (
+        <li data-muncul style={`--urut:${i % 4}`}>
+          <a href={`/teknologi/${t.slug}`} style={`--merek:${t.warna}; --merek-teks:${t.teksLogo}`}>
+            <span class="tl__logo" aria-hidden="true">{BERLOGO.includes(t.nama) ? <TekIkon nama={t.nama} ukuran={26} /> : <Ikon nama="jendela" ukuran={26} />}</span>
+            <span class="tl__teks"><strong>{t.nama}</strong><small>{t.kategori}</small><span>{t.ringkas}</span></span>
+            <Ikon nama="panah" ukuran={18} class="tl__panah" />
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</Dasar>
+
+<style>
+  .tl__kepala { padding: clamp(7rem, 6rem + 5vw, 10rem) 0 var(--s-10); }
+  .tl__balik { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 44px; margin-bottom: var(--s-6); color: var(--c-fog); font-size: var(--fs-sm); text-decoration: none; }
+  .tl__balik:hover { color: var(--c-bone); }
+  .tl__balik :global(.tl__balik-ik) { rotate: 180deg; }
+  .tl__label { font-family: var(--font-mono); font-size: var(--fs-caption); text-transform: uppercase; letter-spacing: 0.08em; color: var(--c-fog); margin-bottom: var(--s-3); }
+  .tl__kepala h1 { font-size: clamp(2.75rem, 1.8rem + 5vw, 5.5rem); line-height: 0.98; letter-spacing: -0.04em; }
+  .tl__ringkas { margin-top: var(--s-5); max-width: 58ch; color: var(--c-pearl); line-height: 1.65; font-size: clamp(1rem, 0.95rem + 0.3vw, 1.2rem); }
+  .tl__isi { padding-bottom: clamp(4rem, 3rem + 4vw, 7rem); }
+  .tl__daftar { list-style: none; display: grid; gap: var(--s-4); }
+  @media (min-width: 800px) { .tl__daftar { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .tl__daftar a {
+    display: grid; grid-template-columns: auto 1fr auto; gap: var(--s-4); align-items: start; height: 100%;
+    padding: var(--s-6); border-radius: 22px; border: 1px solid var(--c-line); background: var(--c-obsidian);
+    color: inherit; text-decoration: none; transition: border-color var(--t-base) var(--ease), translate var(--t-base) var(--ease);
+  }
+  .tl__daftar a:hover { border-color: var(--merek); translate: 0 -3px; }
+  .tl__logo { display: grid; place-items: center; width: 52px; height: 52px; border-radius: 14px; background: var(--merek); color: var(--merek-teks); box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.14); }
+  .tl__teks { display: grid; gap: 0.3rem; }
+  .tl__teks strong { font-size: var(--fs-lg); letter-spacing: -0.02em; }
+  .tl__teks small { font-family: var(--font-mono); font-size: var(--fs-caption); text-transform: uppercase; color: var(--c-fog); }
+  .tl__teks > span { color: var(--c-pearl); font-size: var(--fs-sm); line-height: 1.6; margin-top: 0.2rem; }
+  .tl__daftar :global(.tl__panah) { color: var(--c-fog); margin-top: 0.9rem; }
+</style>

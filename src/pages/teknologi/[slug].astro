@@ -1,0 +1,205 @@
+---
+/*
+  Halaman belajar satu teknologi (/teknologi/html, dst). Chip teknologi di bagian Projects mengarah ke sini.
+  Isi: apa itu, analogi, jenis/bagian, fungsi, contoh kode, dipakai di proyek mana, dan tautan resmi.
+*/
+import Dasar from '../../layouts/Dasar.astro';
+import Ikon from '../../components/Ikon.astro';
+import TekIkon from '../../components/TekIkon.astro';
+import { teknologi, type Teknologi } from '../../content/teknologi';
+import { karya } from '../../content/situs';
+
+export function getStaticPaths() {
+  return teknologi.map((t, i) => ({
+    params: { slug: t.slug },
+    props: { t, no: i + 1, sebelum: teknologi[(i - 1 + teknologi.length) % teknologi.length], berikut: teknologi[(i + 1) % teknologi.length] },
+  }));
+}
+interface Props { t: Teknologi; no: number; sebelum: Teknologi; berikut: Teknologi }
+const { t, no, sebelum, berikut } = Astro.props;
+const dipakai = karya.daftar.filter((k) => k.teknologi.includes(t.nama));
+const BERLOGO = ['HTML', 'CSS', 'JavaScript', 'Supabase', 'Cloudflare', 'Astro', 'TypeScript', 'GSAP', 'Vercel'];
+---
+<Dasar judul={`Belajar ${t.nama}`} deskripsi={`Apa itu ${t.nama}? ${t.ringkas} Penjelasan sederhana, contoh kode, dan link resminya.`}>
+  <article class="tek" style={`--merek:${t.warna}; --merek-teks:${t.teksLogo}`}>
+    <header class="tek__kepala">
+      <div class="container tek__kepala-isi">
+        <a class="tek__balik" href="/teknologi"><Ikon nama="panah" ukuran={16} class="tek__balik-ik" />Semua teknologi</a>
+        <span class="tek__logo" aria-hidden="true">
+          {BERLOGO.includes(t.nama) ? <TekIkon nama={t.nama} ukuran={44} /> : <Ikon nama="jendela" ukuran={44} />}
+        </span>
+        <p class="tek__label">Belajar {String(no).padStart(2, '0')} · {t.kategori}</p>
+        <h1>{t.nama}</h1>
+        {t.kepanjangan && <p class="tek__kepanjangan">{t.kepanjangan}</p>}
+        <p class="tek__ringkas">{t.ringkas}</p>
+        <a class="btn btn--light btn--lg" href={t.tautan[0].href} target="_blank" rel="noopener" data-hero>
+          Buka {t.tautan[0].label} <Ikon nama="luar" ukuran={16} />
+        </a>
+      </div>
+    </header>
+
+    <div class="container tek__isi">
+      <section class="tek__bagian" aria-labelledby="apa">
+        <p class="tek__kicker">01 · Pengertian</p>
+        <h2 id="apa">Apa itu {t.nama}?</h2>
+        {t.apa.map((p) => <p class="tek__p">{p}</p>)}
+        <aside class="tek__analogi"><strong>Gampangnya:</strong> {t.analogi}</aside>
+      </section>
+
+      <section class="tek__bagian" aria-labelledby="jenis">
+        <p class="tek__kicker">02 · Isinya</p>
+        <h2 id="jenis">{t.jenisJudul}</h2>
+        <ul class="tek__jenis">
+          {t.jenis.map((j, i) => (
+            <li class="tek__kartu" data-muncul style={`--urut:${i}`}>
+              <span class="tek__no">{String(i + 1).padStart(2, '0')}</span>
+              <h3>{j.nama}</h3>
+              <p>{j.ket}</p>
+              {j.contoh && <code>{j.contoh}</code>}
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section class="tek__bagian" aria-labelledby="fungsi">
+        <p class="tek__kicker">03 · Gunanya</p>
+        <h2 id="fungsi">Fungsi {t.nama}</h2>
+        <ul class="tek__fungsi">
+          {t.fungsi.map((f) => <li><Ikon nama="centang" ukuran={18} />{f}</li>)}
+        </ul>
+      </section>
+
+      <section class="tek__bagian" aria-labelledby="contoh">
+        <p class="tek__kicker">04 · Contoh</p>
+        <h2 id="contoh">Contoh kode</h2>
+        <p class="tek__p">{t.kode.ket}</p>
+        <figure class="tek__kode">
+          <figcaption><span><i></i><i></i><i></i></span>{t.kode.bahasa}</figcaption>
+          <pre tabindex="0"><code>{t.kode.isi}</code></pre>
+        </figure>
+      </section>
+
+      {dipakai.length > 0 && (
+        <section class="tek__bagian" aria-labelledby="dipakai">
+          <p class="tek__kicker">05 · Di proyek saya</p>
+          <h2 id="dipakai">Saya memakainya di</h2>
+          <ul class="tek__proyek">
+            {dipakai.map((k) => (
+              <li>
+                <a href="/#karya">
+                  <strong>{k.judul}</strong>
+                  <span>{k.teknologi.join(' · ')}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
+      <section class="tek__bagian" aria-labelledby="resmi">
+        <p class="tek__kicker">{dipakai.length > 0 ? '06' : '05'} · Sumber resmi</p>
+        <h2 id="resmi">Belajar lebih lanjut</h2>
+        <ul class="tek__tautan">
+          {t.tautan.map((l) => (
+            <li>
+              <a href={l.href} target="_blank" rel="noopener">
+                <span><strong>{l.label}</strong><small>{l.ket}</small></span>
+                <Ikon nama="luar" ukuran={18} />
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <nav class="tek__lanjut" aria-label="Teknologi lain">
+        <a href={`/teknologi/${sebelum.slug}`}><small>Sebelumnya</small><strong>{sebelum.nama}</strong></a>
+        <a href={`/teknologi/${berikut.slug}`}><small>Berikutnya</small><strong>{berikut.nama}</strong></a>
+      </nav>
+    </div>
+  </article>
+</Dasar>
+
+<style>
+  .tek__kepala {
+    padding: clamp(7rem, 6rem + 5vw, 10rem) 0 var(--s-12);
+    background:
+      radial-gradient(60% 70% at 90% 0%, color-mix(in srgb, var(--merek) 45%, transparent), transparent 70%),
+      #0e0e10;
+    color: #fff;
+  }
+  .tek__kepala-isi { display: grid; justify-items: start; gap: var(--s-3); max-width: 980px; }
+  .tek__balik {
+    display: inline-flex; align-items: center; gap: 0.5rem; min-height: 44px;
+    margin-bottom: var(--s-4); color: rgb(255 255 255 / 0.8); font-size: var(--fs-sm); text-decoration: none;
+  }
+  .tek__balik:hover { color: #fff; }
+  .tek__balik :global(.tek__balik-ik) { rotate: 180deg; }
+  .tek__logo {
+    display: grid; place-items: center; width: 84px; height: 84px; border-radius: 22px;
+    background: var(--merek); color: var(--merek-teks);
+    box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.16), 0 20px 50px -20px var(--merek);
+    margin-bottom: var(--s-2);
+  }
+  .tek__label { font-family: var(--font-mono); font-size: var(--fs-caption); text-transform: uppercase; letter-spacing: 0.08em; color: rgb(255 255 255 / 0.72); }
+  .tek h1 { font-size: clamp(3rem, 2rem + 6vw, 6.5rem); line-height: 0.95; letter-spacing: -0.04em; color: #fff; }
+  .tek__kepanjangan { font-size: var(--fs-lg); color: rgb(255 255 255 / 0.78); }
+  .tek__ringkas { max-width: 52ch; font-size: clamp(1.05rem, 1rem + 0.3vw, 1.25rem); line-height: 1.55; color: rgb(255 255 255 / 0.9); margin-bottom: var(--s-4); }
+
+  .tek__isi { display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(3rem, 2rem + 4vw, 5.5rem); padding-block: clamp(3rem, 2rem + 4vw, 6rem); max-width: 980px; }
+  .tek__kicker { font-family: var(--font-mono); font-size: var(--fs-caption); text-transform: uppercase; letter-spacing: 0.08em; color: var(--c-fog); margin-bottom: var(--s-2); }
+  .tek__bagian h2 { font-size: clamp(1.75rem, 1.3rem + 2vw, 2.75rem); letter-spacing: -0.03em; margin-bottom: var(--s-5); }
+  .tek__p { max-width: 66ch; color: var(--c-pearl); line-height: 1.7; }
+  .tek__p + .tek__p { margin-top: var(--s-4); }
+  .tek__analogi {
+    margin-top: var(--s-6); padding: var(--s-5) var(--s-6); border-radius: 18px;
+    border-left: 4px solid var(--merek); background: rgb(var(--rgb-teks) / 0.05); color: var(--c-pearl); line-height: 1.65;
+  }
+  .tek__analogi strong { color: var(--c-bone); }
+
+  .tek__jenis { list-style: none; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s-4); }
+  @media (min-width: 700px) { .tek__jenis { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .tek__kartu {
+    display: grid; align-content: start; gap: var(--s-2); padding: var(--s-6); border-radius: 20px;
+    border: 1px solid var(--c-line); background: var(--c-obsidian);
+  }
+  .tek__no { font-family: var(--font-mono); font-size: var(--fs-caption); color: var(--c-fog); }
+  .tek__kartu h3 { font-size: var(--fs-lg); letter-spacing: -0.02em; }
+  .tek__kartu p { color: var(--c-pearl); font-size: var(--fs-sm); line-height: 1.6; }
+  .tek__kartu code, .tek__kode pre { font-family: var(--font-mono); }
+  .tek__kartu code {
+    justify-self: start; margin-top: var(--s-2); padding: 0.4rem 0.65rem; border-radius: 10px;
+    background: rgb(var(--rgb-teks) / 0.07); color: var(--c-bone); font-size: 0.8rem; line-height: 1.5; overflow-wrap: anywhere;
+  }
+
+  .tek__fungsi { list-style: none; display: grid; gap: var(--s-3); }
+  .tek__fungsi li { display: flex; gap: var(--s-3); align-items: flex-start; color: var(--c-pearl); line-height: 1.6; }
+  .tek__fungsi :global(svg) { flex: none; margin-top: 0.2rem; color: var(--c-aksen); }
+
+  .tek__kode { margin: var(--s-5) 0 0; border-radius: 18px; overflow: hidden; background: #111113; border: 1px solid rgb(255 255 255 / 0.08); }
+  .tek__kode figcaption {
+    display: flex; align-items: center; gap: var(--s-4); padding: 0.7rem 1rem; border-bottom: 1px solid rgb(255 255 255 / 0.08);
+    font-family: var(--font-mono); font-size: var(--fs-caption); text-transform: uppercase; color: rgb(255 255 255 / 0.7);
+  }
+  .tek__kode figcaption span { display: flex; gap: 6px; }
+  .tek__kode figcaption i { width: 10px; height: 10px; border-radius: 50%; background: #ff5f57; }
+  .tek__kode figcaption i:nth-child(2) { background: #febc2e; }
+  .tek__kode figcaption i:nth-child(3) { background: #28c840; }
+  .tek__kode pre { margin: 0; padding: 1.25rem; overflow-x: auto; color: #ececec; font-size: 0.875rem; line-height: 1.7; tab-size: 2; }
+
+  .tek__proyek, .tek__tautan { list-style: none; display: grid; gap: var(--s-3); }
+  .tek__proyek a, .tek__tautan a, .tek__lanjut a {
+    display: flex; align-items: center; justify-content: space-between; gap: var(--s-4); padding: var(--s-5) var(--s-6);
+    border-radius: 18px; border: 1px solid var(--c-line); background: var(--c-obsidian); color: inherit; text-decoration: none;
+    transition: border-color var(--t-base) var(--ease), translate var(--t-base) var(--ease);
+  }
+  .tek__proyek a { flex-direction: column; align-items: flex-start; gap: 0.25rem; }
+  .tek__proyek span, .tek__tautan small, .tek__lanjut small { color: var(--c-fog); font-size: var(--fs-sm); }
+  .tek__tautan a > span { display: grid; gap: 0.2rem; }
+  .tek__tautan :global(svg) { flex: none; color: var(--c-fog); }
+  :is(.tek__proyek, .tek__tautan, .tek__lanjut) a:hover { border-color: var(--merek); translate: 0 -2px; }
+
+  .tek__lanjut { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-3); }
+  .tek__lanjut a { flex-direction: column; align-items: flex-start; gap: 0.2rem; }
+  .tek__lanjut a:last-child { align-items: flex-end; text-align: right; }
+  .tek__lanjut strong { font-size: var(--fs-lg); }
+</style>
