@@ -20,7 +20,7 @@ export const situs = {
   url: 'https://farhanarifin.pages.dev',
   whatsapp: 'https://wa.me/6285348034951',
   instagram: 'https://instagram.com/farhannur.arifin',
-  github: '', // isi mis. 'https://github.com/namamu' → ikon GitHub muncul otomatis
+  github: 'https://github.com/FarhannurArifin', // ikon GitHub muncul otomatis di Contact
   tersedia: true, // tampilkan "Open for projects"
 };
 
