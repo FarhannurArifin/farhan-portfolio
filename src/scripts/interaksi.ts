@@ -16,7 +16,7 @@
 */
 
 import { siapkanTema } from './tema';
-import { dialogAtas, nadaDi, pasangNada } from './nada';
+import { dialogAtas } from './nada';
 
 const root = document.documentElement;
 root.classList.add('js');
@@ -121,88 +121,48 @@ function siapkanPenanda() {
 }
 
 /* ---------- 4. Kursor jari (HP / layar sentuh) ----------
-   - Ketuk: cincin muncul di bawah jari, lalu memudar & hilang (tanpa jejak).
-   - Geser/scroll: "kepala" menempel di jari, "ekor" tertinggal → kapsul ramping searah gerakan.
-     Panjang & ketertinggalan ekor MENGIKUTI KECEPATAN JARI: geser pelan = pendek & lembut,
-     scroll cepat/panjang = lebih panjang. Makin panjang, makin tipis.
-   - Jari dilepas: kursor diam di tempat terakhirnya lalu memudar perlahan (tidak bergeser),
-     dan pasti hilang dalam 1 detik.
+   - Karakter maskot muncul tepat di atas jari (tidak tertutup jempol) dan mengikuti jari dengan halus,
+     sedikit miring searah gerakan.
+   - Jari dilepas: karakter diam di tempat lalu memudar & hilang dalam 0,7 dtk (CSS .lepas).
    - Event sentuh PASIF: tidak pernah menahan atau memperlambat scroll. */
-function siapkanKursorJari() {
-  const SEL_AKSI = 'a, button, summary, label, [role="button"]';
-  const D = 44; // diameter saat diam (px)
-  const D_MIN = 30; // ketebalan saat paling panjang (px)
-  const PANJANG_MIN = 110; // panjang ekor maks saat jari pelan
-  const PANJANG_MAKS = 280; // panjang ekor maks saat jari sangat cepat
-  const CEPAT = 3200; // kecepatan jari (px/detik) yang dianggap "sangat cepat"
-  const UMUR_LEPAS = 1000; // ms: setelah jari dilepas, hilang dalam waktu ini
+const GAMBAR_KARAKTER = '/img/kursor-karakter.webp';
 
-  const el = document.createElement('div');
+function siapkanKursorJari() {
+  const TINGGI = 64; // tinggi karakter (px)
+  const JARAK = 14; // jarak kaki karakter di atas titik sentuh (px)
+
+  const el = document.createElement('img');
   el.className = 'jari';
+  el.src = GAMBAR_KARAKTER;
+  el.alt = '';
+  el.decoding = 'async';
   el.setAttribute('aria-hidden', 'true');
   document.body.append(el);
 
-  let fx = 0, fy = 0; // titik yang dikejar (jari)
-  let hx = 0, hy = 0; // kepala
-  let ex = 0, ey = 0; // ekor
-  let mx = 0, my = 0; // titik awal sentuhan
-  let vx = 0, vy = 0; // kecepatan jari (px/detik, dihaluskan)
-  let tLalu = 0; // waktu touchmove terakhir
+  let fx = 0, fy = 0; // posisi jari
+  let x = 0, y = 0; // posisi karakter (mengejar jari)
+  let miring = 0;
   let aktif = false;
-  let bergeser = false;
-  let lepasPada = 0;
   let raf = 0;
   let lalu = 0;
 
-  const faktorCepat = () => Math.min(1, Math.hypot(vx, vy) / CEPAT);
-
   const gambar = () => {
-    const f = faktorCepat();
-    const maks = PANJANG_MIN + (PANJANG_MAKS - PANJANG_MIN) * f;
-    let dx = hx - ex;
-    let dy = hy - ey;
-    let jarak = Math.hypot(dx, dy);
-    if (jarak > maks) {
-      ex = hx - (dx / jarak) * maks;
-      ey = hy - (dy / jarak) * maks;
-      dx = hx - ex;
-      dy = hy - ey;
-      jarak = maks;
-    }
-    const tebal = D - (D - D_MIN) * Math.min(1, jarak / PANJANG_MIN);
-    const lebar = tebal + jarak;
-    const cx = (hx + ex) / 2;
-    const cy = (hy + ey) / 2;
-    el.style.width = `${lebar.toFixed(1)}px`;
-    el.style.height = `${tebal.toFixed(1)}px`;
-    // translate & rotate terpisah: `scale` di CSS lalu mengecil/membesar dari tengah kursor, tidak menggeser posisinya
-    el.style.translate = `${(cx - lebar / 2).toFixed(1)}px ${(cy - tebal / 2).toFixed(1)}px`;
-    el.style.rotate = `${Math.atan2(dy, dx)}rad`;
+    el.style.translate = `${(x - (TINGGI * 0.62) / 2).toFixed(1)}px ${(y - TINGGI - JARAK).toFixed(1)}px`;
+    el.style.rotate = `${miring.toFixed(2)}deg`;
   };
 
   const langkah = (now: number) => {
     const dt = Math.min(0.05, (now - lalu) / 1000);
     lalu = now;
-
-    if (aktif && now - tLalu > 60) {
-      // jari diam di layar → kecepatan turun pelan ke 0
-      const redaman = Math.exp(-8 * dt);
-      vx *= redaman;
-      vy *= redaman;
-    }
-
-    const f = faktorCepat();
-    hx = redam(hx, fx, 40, dt);
-    hy = redam(hy, fy, 40, dt);
-    // ekor makin tertinggal saat jari makin cepat
-    const rateEkor = 10 - 6 * f;
-    ex = redam(ex, fx, rateEkor, dt);
-    ey = redam(ey, fy, rateEkor, dt);
+    const px = x;
+    x = redam(x, fx, 22, dt);
+    y = redam(y, fy, 22, dt);
+    // miring searah gerakan horizontal, maks 14°
+    const vx = (x - px) / Math.max(dt, 0.001);
+    miring = redam(miring, Math.max(-14, Math.min(14, vx / 60)), 10, dt);
     gambar();
-
-    const selesai = !aktif && now - lepasPada > UMUR_LEPAS;
-    const diam = Math.hypot(hx - fx, hy - fy) < 0.1 && Math.hypot(ex - fx, ey - fy) < 0.1;
-    raf = selesai || (diam && !aktif && Math.hypot(vx, vy) < 1) ? 0 : requestAnimationFrame(langkah);
+    const diam = Math.hypot(x - fx, y - fy) < 0.1 && Math.abs(miring) < 0.05;
+    raf = !aktif || diam ? 0 : requestAnimationFrame(langkah);
   };
   const mulai = () => {
     if (!raf) {
@@ -216,25 +176,20 @@ function siapkanKursorJari() {
     (e) => {
       const t = e.touches[0];
       if (!t || e.touches.length > 1) return;
-      fx = hx = ex = mx = t.clientX;
-      fy = hy = ey = my = t.clientY;
-      // pop-up (dialog modal) ada di lapisan paling atas → kursor jari ikut masuk; warnanya ikut latar di bawah jari
+      fx = x = t.clientX;
+      fy = y = t.clientY;
+      miring = 0;
+      // pop-up (dialog modal) ada di lapisan paling atas → karakter ikut masuk supaya tidak tertutup
       const wadah = dialogAtas() ?? document.body;
       if (el.parentElement !== wadah) wadah.append(el);
-      pasangNada(el, nadaDi(t.clientX, t.clientY));
-      vx = vy = 0;
-      tLalu = performance.now();
       gambar();
       aktif = true;
-      bergeser = false;
-      // mulai ulang dari kecil setiap ketukan (tanpa sisa animasi pudar sebelumnya)
-      el.classList.remove('lepas', 'bergeser', 'tampil', 'di-tombol');
+      // mulai ulang setiap ketukan (tanpa sisa animasi pudar sebelumnya)
+      el.classList.remove('lepas', 'tampil');
       el.style.transition = 'none';
       void el.offsetWidth;
       el.style.transition = '';
-      el.classList.toggle('di-tombol', !!(e.target as Element).closest?.(SEL_AKSI));
       el.classList.add('tampil');
-      mulai();
     },
     { passive: true },
   );
@@ -244,19 +199,8 @@ function siapkanKursorJari() {
     (e) => {
       const t = e.touches[0];
       if (!t || !aktif) return;
-      const now = performance.now();
-      const dtm = Math.max(8, now - tLalu) / 1000;
-      // kecepatan sesaat, dihaluskan supaya tidak patah-patah
-      vx = vx * 0.55 + ((t.clientX - fx) / dtm) * 0.45;
-      vy = vy * 0.55 + ((t.clientY - fy) / dtm) * 0.45;
-      tLalu = now;
       fx = t.clientX;
       fy = t.clientY;
-      if (!bergeser && Math.hypot(fx - mx, fy - my) > 8) {
-        bergeser = true;
-        el.classList.remove('di-tombol');
-        el.classList.add('bergeser');
-      }
       mulai();
     },
     { passive: true },
@@ -265,12 +209,10 @@ function siapkanKursorJari() {
   const lepas = () => {
     if (!aktif) return;
     aktif = false;
-    lepasPada = performance.now();
-    // bekukan bentuk & posisi terakhir: kursor tidak bergeser, hanya memudar (CSS .lepas)
-    vx = vy = 0;
+    // diam di tempat terakhir, hanya memudar
     cancelAnimationFrame(raf);
     raf = 0;
-    el.classList.remove('tampil', 'di-tombol');
+    el.classList.remove('tampil');
     el.classList.add('lepas');
   };
   document.addEventListener('touchend', lepas, { passive: true });
@@ -317,14 +259,25 @@ function siapkanKursor() {
   titik.className = 'kursor__titik';
   wadahTitik.append(titik);
 
-  document.body.append(wadahCincin, wadahTitik);
+  // karakter maskot yang menemani kursor (di kanan-bawah titik, mengikuti dengan sedikit tertinggal)
+  const wadahKarakter = document.createElement('div');
+  wadahKarakter.className = 'kursor';
+  wadahKarakter.setAttribute('aria-hidden', 'true');
+  const karakter = document.createElement('img');
+  karakter.className = 'kursor__karakter';
+  karakter.src = GAMBAR_KARAKTER;
+  karakter.alt = '';
+  karakter.decoding = 'async';
+  wadahKarakter.append(karakter);
+
+  document.body.append(wadahCincin, wadahKarakter, wadahTitik);
   root.classList.add('kursor-aktif');
 
   // Dialog modal (story, lightbox, foto profil, atur foto) tampil di "top layer" di atas segalanya,
   // jadi kursor harus ikut pindah ke dalam dialog yang terbuka supaya tidak tertutup.
   const pindahKursor = () => {
     const wadah = dialogAtas() ?? document.body;
-    if (wadahCincin.parentElement !== wadah) wadah.append(wadahCincin, wadahTitik);
+    if (wadahCincin.parentElement !== wadah) wadah.append(wadahCincin, wadahKarakter, wadahTitik);
   };
   new MutationObserver(pindahKursor).observe(document.body, { subtree: true, attributes: true, attributeFilter: ['open'] });
 
@@ -337,7 +290,10 @@ function siapkanKursor() {
     ch = 36,
     cr = 18,
     sx = 1, // regangan karena kecepatan
-    sudut = 0;
+    sudut = 0,
+    kx = -100, // posisi karakter
+    ky = -100,
+    kMiring = 0;
   let terlihat = false;
   let target: Element | null = null;
   let tombol: HTMLElement | null = null;
@@ -371,6 +327,7 @@ function siapkanKursor() {
     cincin.classList.toggle('berlabel', !!labelTeks);
     titik.classList.toggle('sembunyi', !!t || !!b || !!labelTeks);
     wadahCincin.style.opacity = t ? '0' : '';
+    wadahKarakter.style.opacity = t ? '0' : '';
     mulai();
   };
 
@@ -438,6 +395,13 @@ function siapkanKursor() {
       (tombol ? '' : ` rotate(${sudut}rad) scale(${sx}, ${2 - sx})`);
     titik.style.transform = `translate3d(${mx}px, ${my}px, 0)`;
 
+    // Karakter: mengejar mouse sedikit tertinggal, miring searah gerak (maks 12°)
+    const lkx = kx;
+    kx = redam(kx, mx, 12, dt);
+    ky = redam(ky, my, 12, dt);
+    kMiring = redam(kMiring, Math.max(-12, Math.min(12, (kx - lkx) / Math.max(dt, 0.001) / 70)), 10, dt);
+    karakter.style.transform = `translate3d(${kx.toFixed(1)}px, ${ky.toFixed(1)}px, 0) rotate(${kMiring.toFixed(2)}deg)`;
+
     // Magnet tombol
     let magnetBergerak = false;
     magnet.forEach((s, el) => {
@@ -460,6 +424,8 @@ function siapkanKursor() {
       Math.abs(cw - tw) < 0.1 &&
       Math.abs(ch - th) < 0.1 &&
       Math.abs(sx - targetRegang) < 0.002 &&
+      Math.hypot(kx - mx, ky - my) < 0.1 &&
+      Math.abs(kMiring) < 0.05 &&
       !magnetBergerak;
     rafId = selesai && !tombol ? 0 : requestAnimationFrame(langkah);
   };
@@ -472,9 +438,10 @@ function siapkanKursor() {
       my = e.clientY;
       if (!terlihat) {
         terlihat = true;
-        cx = mx;
-        cy = my;
+        cx = kx = mx;
+        cy = ky = my;
         wadahCincin.classList.add('tampil');
+        wadahKarakter.classList.add('tampil');
         wadahTitik.classList.add('tampil');
       }
       const el = e.target instanceof Element ? e.target : null;
@@ -499,10 +466,12 @@ function siapkanKursor() {
   document.addEventListener('pointerleave', () => {
     terlihat = false;
     wadahCincin.classList.remove('tampil');
+    wadahKarakter.classList.remove('tampil');
     wadahTitik.classList.remove('tampil');
   });
   addEventListener('blur', () => {
     wadahCincin.classList.remove('tampil');
+    wadahKarakter.classList.remove('tampil');
     wadahTitik.classList.remove('tampil');
     terlihat = false;
   });
