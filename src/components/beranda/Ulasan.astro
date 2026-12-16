@@ -12,10 +12,12 @@ import Piksel from '../Piksel.astro';
 import Ikon from '../Ikon.astro';
 import { ulasan } from '../../content/situs';
 
+// Panjang teks tiap cincin dipilih supaya jarak antarhuruf ±10 unit (huruf mono ±0,6em) → tidak dempet, tidak renggang.
+const [a, b, c] = ulasan.cincin.split(' · ').filter(Boolean);
 const cincin = [
-  { r: 186, teks: ulasan.cincin.repeat(3), ukuran: 15 },
-  { r: 150, teks: ulasan.cincin.repeat(2), ukuran: 13.5 },
-  { r: 117, teks: ulasan.cincin.repeat(2), ukuran: 12 },
+  { r: 186, teks: ulasan.cincin.repeat(2), ukuran: 14 },
+  { r: 150, teks: ulasan.cincin + `${a} · ${b} · `, ukuran: 13 },
+  { r: 117, teks: `${a} · ${c} · `.repeat(2), ukuran: 12 },
 ];
 ---
 <section id="ulasan" class="ulasan terbalik" aria-labelledby="ulasan-judul" data-ulasan>
@@ -24,18 +26,18 @@ const cincin = [
       <KepalaBagian id="ulasan-judul" label={ulasan.label} judul={ulasan.judul} lead={ulasan.lead} />
       <div class="cakram" aria-hidden="true">
         <svg viewBox="0 0 400 400" class="cakram__svg">
-          <defs>
-            {cincin.map((c, i) => (
-              <path id={`cincin-${i}`} d={`M200,200 m-${c.r},0 a${c.r},${c.r} 0 1,1 ${c.r * 2},0 a${c.r},${c.r} 0 1,1 -${c.r * 2},0`} />
-            ))}
-          </defs>
-          {cincin.map((c, i) => (
-            <g class="cakram__cincin" data-cincin={i % 2 ? -1 : 1}>
-              <text font-size={c.ukuran} textLength={Math.floor(2 * Math.PI * c.r) - 4} lengthAdjust="spacing">
-                <textPath href={`#cincin-${i}`}>{c.teks}</textPath>
-              </text>
-            </g>
-          ))}
+          {/* Setiap huruf ditempatkan sendiri dengan sudut yang sama rata, jadi teks selalu pas satu putaran
+              di semua browser (Safari/iPhone mengabaikan textLength pada textPath sehingga ujungnya menumpuk). */}
+          {cincin.map((c, i) => {
+            const huruf = [...c.teks];
+            return (
+              <g class="cakram__cincin" data-cincin={i % 2 ? -1 : 1} font-size={c.ukuran}>
+                {huruf.map((h, j) => h.trim() && (
+                  <text x="200" y={200 - c.r} text-anchor="middle" transform={`rotate(${((j / huruf.length) * 360).toFixed(2)} 200 200)`}>{h}</text>
+                ))}
+              </g>
+            );
+          })}
           <circle class="cakram__isi" cx="200" cy="200" r="86" />
         </svg>
         <div class="cakram__angka">
