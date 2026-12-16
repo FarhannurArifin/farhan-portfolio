@@ -16,7 +16,7 @@
 */
 
 import { siapkanTema } from './tema';
-import { dialogAtas } from './nada';
+import { dialogAtas, nadaDi, pasangNada } from './nada';
 
 const root = document.documentElement;
 root.classList.add('js');
@@ -223,6 +223,10 @@ function siapkanKursorJari() {
       if (!t || e.touches.length > 1) return;
       fx = hx = ex = mx = t.clientX;
       fy = hy = ey = my = t.clientY;
+      // pop-up (dialog modal) ada di lapisan paling atas → kursor jari ikut masuk; warnanya ikut latar di bawah jari
+      const wadah = dialogAtas() ?? document.body;
+      if (el.parentElement !== wadah) wadah.append(el);
+      pasangNada(el, nadaDi(t.clientX, t.clientY));
       vx = vy = 0;
       tLalu = performance.now();
       gambar();

@@ -5,7 +5,7 @@
   warna latar tepat di bawah elemen itu lalu memasang class .nada-gelap / .nada-terang
   (token warna di tokens.css) supaya tulisan, ikon, dan kursor selalu kontras.
 */
-const MELAYANG = '[data-header], [data-rel], [data-dok], .kursor, [data-maskot-nav]';
+const MELAYANG = '[data-header], [data-rel], [data-dok], .kursor, .jari, [data-maskot-nav]';
 let cache = new WeakMap<Element, 'gelap' | 'terang'>();
 
 function terangkah(warna: string): boolean | null {
