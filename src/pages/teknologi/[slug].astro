@@ -5,6 +5,7 @@
 */
 import Dasar from '../../layouts/Dasar.astro';
 import Ikon from '../../components/Ikon.astro';
+import Kembali from '../../components/Kembali.astro';
 import TekIkon from '../../components/TekIkon.astro';
 import { teknologi, type Teknologi } from '../../content/teknologi';
 import { karya } from '../../content/situs';
@@ -24,7 +25,7 @@ const BERLOGO = ['HTML', 'CSS', 'JavaScript', 'Supabase', 'Cloudflare', 'Astro',
   <article class="tek" style={`--merek:${t.warna}; --merek-teks:${t.teksLogo}`}>
     <header class="tek__kepala">
       <div class="container tek__kepala-isi">
-        <a class="tek__balik" href="/teknologi"><Ikon nama="panah" ukuran={16} class="tek__balik-ik" />Semua teknologi</a>
+        <div class="tek__balik"><Kembali href="/teknologi" label="Semua teknologi" varian="terang" /></div>
         <span class="tek__logo" aria-hidden="true">
           {BERLOGO.includes(t.nama) ? <TekIkon nama={t.nama} ukuran={44} /> : <Ikon nama="jendela" ukuran={44} />}
         </span>

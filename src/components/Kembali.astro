@@ -1,0 +1,124 @@
+---
+/*
+  Tombol kembali yang jelas untuk halaman dalam (hobi, teknologi).
+  - Tombol pil di atas halaman.
+  - Versi melayang yang muncul setelah navigasi ikut tergulir (class nav-tergulir di <html>),
+    supaya pengunjung selalu bisa kembali tanpa scroll ke atas.
+  Kalau pengunjung datang dari situs ini sendiri, klik = history.back() (posisi scroll halaman sebelumnya dipulihkan).
+  varian "terang": tombol putih, untuk ditaruh di atas latar yang selalu gelap.
+*/
+import Ikon from './Ikon.astro';
+interface Props { href: string; label: string; varian?: 'tema' | 'terang' }
+const { href, label, varian = 'tema' } = Astro.props;
+---
+<a class:list={['kembali', `kembali--${varian}`]} href={href} data-kembali>
+  <span class="kembali__ik" aria-hidden="true"><Ikon nama="panah" ukuran={18} /></span>
+  <span>{label}</span>
+</a>
+<a class="kembali-melayang" href={href} data-kembali aria-label={label} tabindex="-1">
+  <span class="kembali__ik" aria-hidden="true"><Ikon nama="panah" ukuran={18} /></span>
+  <span class="kembali-melayang__teks">Kembali</span>
+</a>
+
+<script>
+  document.querySelectorAll<HTMLAnchorElement>('[data-kembali]').forEach((a) => {
+    a.addEventListener('click', (e) => {
+      try {
+        const asal = document.referrer ? new URL(document.referrer) : null;
+        if (asal && asal.origin === location.origin && history.length > 1) {
+          e.preventDefault();
+          history.back();
+        }
+      } catch {
+        /* biarkan tautan biasa */
+      }
+    });
+  });
+  // versi melayang hanya bisa difokus saat terlihat
+  const melayang = document.querySelector<HTMLElement>('.kembali-melayang');
+  if (melayang) {
+    const atur = () => {
+      const tampil = document.documentElement.classList.contains('nav-tergulir');
+      melayang.tabIndex = tampil ? 0 : -1;
+      melayang.toggleAttribute('aria-hidden', !tampil);
+    };
+    new MutationObserver(atur).observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
+    atur();
+  }
+</script>
+
+<style>
+  .kembali {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    min-height: 48px;
+    padding: 0.35rem 1.15rem 0.35rem 0.35rem;
+    border-radius: 999px;
+    font-size: var(--fs-sm);
+    font-weight: 600;
+    text-decoration: none;
+    transition: translate var(--t-base) var(--ease), box-shadow var(--t-base) var(--ease);
+  }
+  .kembali__ik {
+    display: grid;
+    place-items: center;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+  }
+  .kembali__ik :global(svg) { rotate: 180deg; transition: translate var(--t-base) var(--ease); }
+  .kembali:hover .kembali__ik :global(svg),
+  .kembali-melayang:hover .kembali__ik :global(svg) { translate: -3px 0; }
+  .kembali:active, .kembali-melayang:active { scale: 0.97; }
+
+  /* ikut tema */
+  .kembali--tema { background: var(--c-bone); color: var(--c-void); }
+  .kembali--tema .kembali__ik { background: color-mix(in srgb, var(--c-void) 14%, transparent); }
+  /* di atas latar yang selalu gelap */
+  .kembali--terang { background: #fff; color: #111; }
+  .kembali--terang .kembali__ik { background: rgb(0 0 0 / 0.08); }
+  .kembali:hover { translate: 0 -2px; box-shadow: 0 12px 30px -14px rgb(0 0 0 / 0.5); }
+
+  /* versi melayang: HP di kiri atas (header atas sudah pergi), desktop di kiri bawah */
+  .kembali-melayang {
+    position: fixed;
+    z-index: 60;
+    top: calc(0.75rem + env(safe-area-inset-top));
+    left: 0.75rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 48px;
+    padding: 0.3rem 1rem 0.3rem 0.3rem;
+    border-radius: 999px;
+    background: var(--c-bone);
+    color: var(--c-void);
+    font-size: var(--fs-sm);
+    font-weight: 600;
+    text-decoration: none;
+    box-shadow: 0 10px 30px -12px rgb(0 0 0 / 0.55), inset 0 0 0 1px rgb(255 255 255 / 0.08);
+    opacity: 0;
+    visibility: hidden;
+    translate: 0 -12px;
+    transition: opacity 0.3s var(--ease), translate 0.4s var(--ease-out), visibility 0s 0.3s;
+  }
+  .kembali-melayang .kembali__ik { width: 38px; height: 38px; background: color-mix(in srgb, var(--c-void) 14%, transparent); }
+  :global(.nav-tergulir) .kembali-melayang {
+    opacity: 1;
+    visibility: visible;
+    translate: 0 0;
+    transition: opacity 0.3s var(--ease), translate 0.4s var(--ease-out), visibility 0s;
+  }
+  @media (min-width: 900px) {
+    .kembali-melayang {
+      top: auto;
+      bottom: calc(1.5rem + env(safe-area-inset-bottom));
+      left: 1.5rem;
+      translate: 0 12px;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .kembali-melayang { transition: none; }
+  }
+</style>

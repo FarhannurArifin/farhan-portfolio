@@ -6,6 +6,7 @@
 import Dasar from '../../layouts/Dasar.astro';
 import HobiIlustrasi from '../../components/HobiIlustrasi.astro';
 import Ikon from '../../components/Ikon.astro';
+import Kembali from '../../components/Kembali.astro';
 import Sorot from '../../components/Sorot.astro';
 import Galeri from '../../components/Galeri.astro';
 import { hobi, galeri, balikLensa, type Hobi } from '../../content/situs';
@@ -20,7 +21,7 @@ const { h, berikut, no } = Astro.props;
   <article class="bab" style={`--rona:${h.warna}`}>
     <header class="bab__kepala">
       <div class="container bab__kepala-isi">
-        <a class="bab__balik" href="/#hobi"><Ikon nama="panah" ukuran={16} class="bab__balik-ik" />All hobbies</a>
+        <div class="bab__balik"><Kembali href="/#hobi" label="Kembali ke Hobbies" /></div>
         <div class="bab__ilus"><HobiIlustrasi nama={h.ilustrasi} ukuran={120} /></div>
         <p class="bab__label">Hobi {String(no).padStart(2, '0')} · {h.sejak}</p>
         <h1>{h.nama}</h1>

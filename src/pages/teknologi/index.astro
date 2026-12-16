@@ -2,6 +2,7 @@
 /* Daftar semua teknologi yang saya pakai, masing-masing menuju halaman belajarnya. */
 import Dasar from '../../layouts/Dasar.astro';
 import Ikon from '../../components/Ikon.astro';
+import Kembali from '../../components/Kembali.astro';
 import TekIkon from '../../components/TekIkon.astro';
 import { teknologi } from '../../content/teknologi';
 const BERLOGO = ['HTML', 'CSS', 'JavaScript', 'Supabase', 'Cloudflare', 'Astro', 'TypeScript', 'GSAP', 'Vercel'];
@@ -9,7 +10,7 @@ const BERLOGO = ['HTML', 'CSS', 'JavaScript', 'Supabase', 'Cloudflare', 'Astro',
 <Dasar judul="Belajar teknologi web" deskripsi="Penjelasan sederhana teknologi yang saya pakai membangun website: HTML, CSS, JavaScript, TypeScript, Astro, GSAP, Supabase, Cloudflare, Vercel, dan desain responsif.">
   <header class="tl__kepala">
     <div class="container">
-      <a class="tl__balik" href="/#karya"><Ikon nama="panah" ukuran={16} class="tl__balik-ik" />Kembali ke Projects</a>
+      <div class="tl__balik"><Kembali href="/#karya" label="Kembali ke Projects" /></div>
       <p class="tl__label">Tech stack · {teknologi.length} teknologi</p>
       <h1>Belajar teknologi web.</h1>
       <p class="tl__ringkas">Ini teknologi yang saya pakai membangun website. Setiap halaman berisi penjelasan sederhana, bagian-bagiannya, contoh kode, dan link resminya.</p>
