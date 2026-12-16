@@ -165,8 +165,8 @@ export const perjalanan = {
     { src: '/img/journey/basket-2018', w: 1059, h: 1060, kapan: 'Okt 2018', teks: 'Basket bareng MAN Tarakan di Tanjung Selor. Still fun, never die.' },
     { src: '/img/journey/aw-trofi-11-2018', w: 1080, h: 834, kapan: 'Nov 2018', teks: 'Trofi ke-11 untuk tim AW (Auto Win).' },
     { src: '/img/journey/ienc-2019', w: 1059, h: 1059, kapan: 'Jun 2019', teks: 'Juara 2 Tokopedia IENC 2019, regional Kalimantan Utara & Sulawesi Tengah.' },
-    { src: '/img/journey/wisuda', w: 1080, h: 1440, kapan: 'Wisuda', teks: 'Lulus S1 Informatika, Universitas Widyatama.' },
-    { src: '/img/journey/wisuda-saudari', w: 979, h: 1305, kapan: 'Wisuda', teks: 'Ditemani saudari ketiga saya yang datang ke Bandung.' },
+    { src: '/img/journey/wisuda', w: 1080, h: 1440, kapan: '2026', teks: 'Lulus S1 Informatika, Universitas Widyatama.' },
+    { src: '/img/journey/wisuda-saudari', w: 979, h: 1305, kapan: '2026', teks: 'Ditemani saudari ketiga saya yang datang ke Bandung.' },
   ],
   /** Muncul di ujung lorong, setelah foto terakhir lewat. */
   penutup: {
@@ -323,7 +323,7 @@ export const hobi: Hobi[] = [
       { kicker: 'MAN Tarakan', judul: 'Dari main bareng ke turnamen.', isi: 'Saya mulai serius di Mobile Legends saat di MAN Tarakan, dan tim kami terus juara di turnamen yang kami ikuti.', foto: '/img/journey/aw-radar-2018.webp', keterangan: 'Juara 1 bersama tim AW · Radar Tarakan · Apr 2018' },
       { kicker: '2018', judul: 'Trofi demi trofi.', isi: 'Bersama tim AW (Auto Win), trofi ke-11 kami dapat pada November 2018.', foto: '/img/journey/aw-trofi-11-2018.webp', keterangan: 'Trofi ke-11 tim AW · Nov 2018' },
       { kicker: 'National stage', judul: 'Bawa nama Kalimantan Utara.', isi: 'Kami mewakili Kalimantan Utara dan bertanding melawan tim dari seluruh Indonesia. Di Tokopedia IENC 2019 kami juara 2 regional Kalimantan Utara & Sulawesi Tengah.', foto: '/img/journey/ienc-2019.webp', keterangan: 'Tokopedia IENC 2019 · Jun 2019' },
-      { kicker: 'Plot twist', judul: 'Ditawari Dewa United, saya pilih *kuliah*.', isi: 'Saya sempat ditawari kontrak esport. Bukan keputusan mudah, tapi saya memilih S1 Informatika sampai lulus. Strategi dan kerja tim dari MLBB tetap terbawa sampai sekarang.', foto: '/img/journey/wisuda.webp', keterangan: 'Wisuda · Universitas Widyatama' },
+      { kicker: 'Plot twist', judul: 'Ditawari Dewa United, saya pilih *kuliah*.', isi: 'Saya sempat ditawari kontrak esport. Bukan keputusan mudah, tapi saya memilih S1 Informatika sampai lulus. Strategi dan kerja tim dari MLBB tetap terbawa sampai sekarang.', foto: '/img/journey/wisuda.webp', keterangan: 'Wisuda · Universitas Widyatama · 2026' },
     ],
   },
   {

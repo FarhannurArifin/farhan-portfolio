@@ -22,6 +22,7 @@ import { hero, situs } from '../../content/situs';
           <a href="#karya" class="btn btn--primary btn--lg">{hero.cta} <span class="btn__panah" aria-hidden="true">→</span></a>
           <a href={situs.whatsapp} class="btn btn--ghost btn--lg" target="_blank" rel="noopener"><Ikon nama="wa" ukuran={18} />{hero.ctaKedua}</a>
         </div>
+        <a href="/cv/Farhannur-Arifin-CV.pdf" class="hero__cv" target="_blank" rel="noopener"><Ikon nama="dokumen" ukuran={18} />View CV <span class="hero__cv-ket">PDF · 1 halaman</span></a>
       </div>
     </div>
   </div>
@@ -89,5 +90,25 @@ import { hero, situs } from '../../content/situs';
       align-items: end;
       gap: var(--s-12);
     }
+  }
+  .hero__cv {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 44px;
+    margin-top: var(--s-3);
+    font-weight: 500;
+    color: var(--c-bone);
+    text-decoration: underline;
+    text-decoration-color: rgb(var(--rgb-teks) / 0.3);
+    text-underline-offset: 5px;
+    transition: text-decoration-color var(--t-base) var(--ease);
+  }
+  .hero__cv:hover { text-decoration-color: currentColor; }
+  .hero__cv-ket {
+    font-family: var(--font-mono);
+    font-size: var(--fs-caption);
+    color: var(--c-fog);
+    text-decoration: none;
   }
 </style>
