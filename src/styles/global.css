@@ -668,7 +668,7 @@ details[open] > .burger .burger__garis i:last-child {
   background: rgb(0 0 0 / 0.82);
   backdrop-filter: blur(6px);
 }
-.ig-lihat[open] { animation: ig-muncul 0.35s var(--ease-out) both; }
+.ig-lihat[open] > :not(.kursor) { animation: ig-muncul 0.35s var(--ease-out) both; } /* dianimasikan isinya, bukan dialognya: scale pada dialog membuat kursor (position: fixed) di dalamnya bergeser */
 .ig-lihat figure {
   display: grid;
   justify-items: center;
@@ -694,4 +694,4 @@ details[open] > .burger .burger__garis i:last-child {
   cursor: pointer;
 }
 @keyframes ig-muncul { from { opacity: 0; scale: 0.9; } }
-@media (prefers-reduced-motion: reduce) { .ig-lihat[open] { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .ig-lihat[open] > * { animation: none; } }

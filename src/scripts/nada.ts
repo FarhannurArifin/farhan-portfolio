@@ -41,8 +41,35 @@ function nadaElemen(el: Element | null): 'gelap' | 'terang' {
   return hasil;
 }
 
+/** Dialog modal yang sedang terbuka paling atas (story, lightbox, foto profil, atur foto). */
+export function dialogAtas(): HTMLDialogElement | null {
+  const semua = [...document.querySelectorAll<HTMLDialogElement>('dialog[open]')].filter((d) => {
+    try {
+      return d.matches(':modal');
+    } catch {
+      return true;
+    }
+  });
+  return semua.at(-1) ?? null;
+}
+
 export function nadaDi(x: number, y: number): 'gelap' | 'terang' {
   const el = document.elementsFromPoint(x, y).find((e) => !e.closest(MELAYANG)) ?? null;
+  const modal = dialogAtas();
+  if (modal) {
+    // Di dalam dialog: cari latar padat sampai batas dialog; kalau transparan, pakai warna ::backdrop.
+    if (el && modal.contains(el)) {
+      for (let e: Element | null = el; e; e = e === modal ? null : e.parentElement) {
+        const t = terangkah(getComputedStyle(e).backgroundColor);
+        if (t !== null) return t ? 'terang' : 'gelap';
+      }
+    }
+    const m = getComputedStyle(modal, '::backdrop').backgroundColor.match(/rgba?\(([^)]+)\)/);
+    if (m) {
+      const [r, g, b, a = '1'] = m[1].split(/[\s,/]+/).filter(Boolean);
+      if (Number(a) >= 0.3) return terangkah(`rgb(${r} ${g} ${b})`) ? 'terang' : 'gelap';
+    }
+  }
   return nadaElemen(el);
 }
 

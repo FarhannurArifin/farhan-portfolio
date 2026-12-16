@@ -451,11 +451,6 @@ import { hobi } from '../content/situs';
     .story__panggung:hover .story__panah { opacity: 0.55; }
     .story__zona:hover .story__panah { opacity: 1; scale: 1.08; }
   }
-  /* Kursor bawaan dimunculkan lagi di dalam story (kursor kustom tertutup lapisan dialog) */
-  :global(.kursor-aktif) .story,
-  :global(.kursor-aktif) .story * { cursor: auto !important; }
-  :global(.kursor-aktif) .story :is(button, a),
-  :global(.kursor-aktif) .story .story__zona { cursor: pointer !important; }
   /* HP: tanpa garis kotak fokus / sorot ketuk saat story dibuka */
   .story, .story * { -webkit-tap-highlight-color: transparent; }
   .story:focus { outline: none; }

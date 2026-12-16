@@ -16,6 +16,7 @@
 */
 
 import { siapkanTema } from './tema';
+import { dialogAtas } from './nada';
 
 const root = document.documentElement;
 root.classList.add('js');
@@ -318,6 +319,14 @@ function siapkanKursor() {
 
   document.body.append(wadahCincin, wadahTitik);
   root.classList.add('kursor-aktif');
+
+  // Dialog modal (story, lightbox, foto profil, atur foto) tampil di "top layer" di atas segalanya,
+  // jadi kursor harus ikut pindah ke dalam dialog yang terbuka supaya tidak tertutup.
+  const pindahKursor = () => {
+    const wadah = dialogAtas() ?? document.body;
+    if (wadahCincin.parentElement !== wadah) wadah.append(wadahCincin, wadahTitik);
+  };
+  new MutationObserver(pindahKursor).observe(document.body, { subtree: true, attributes: true, attributeFilter: ['open'] });
 
   // Posisi mouse (m), posisi cincin (c), ukuran cincin (w,h,r)
   let mx = -100,
