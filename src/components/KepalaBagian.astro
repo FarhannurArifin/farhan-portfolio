@@ -1,0 +1,33 @@
+---
+// Kepala setiap bagian: judul kesimpulan → (opsional) pengantar.
+// `label` (mis. "01 · About") sengaja tidak ditampilkan lagi supaya tampilan lebih bersih.
+// Selalu di posisi yang sama: rata kiri pada margin kontainer, jarak bawah sama.
+import Sorot from './Sorot.astro';
+interface Props { label?: string; judul: string; lead?: string; id?: string }
+const { judul, lead, id } = Astro.props;
+const hasSlot = Astro.slots.has('default');
+---
+<header class:list={['kepala', { 'kepala--aksi': hasSlot }]}>
+  <div class="kepala__teks">
+    <h2 class="section-title" id={id} data-muncul><Sorot teks={judul} /></h2>
+    {lead && <p class="section-lead" data-muncul style="--urut:2">{lead}</p>}
+  </div>
+  {hasSlot && <div class="kepala__aksi" data-muncul style="--urut:2"><slot /></div>}
+</header>
+
+<style>
+  .kepala {
+    display: grid;
+    gap: var(--s-5);
+    margin-bottom: var(--kepala-jarak);
+  }
+  .kepala__teks .section-title {
+    max-width: 20ch;
+  }
+  @media (min-width: 900px) {
+    .kepala--aksi {
+      grid-template-columns: 1fr auto;
+      align-items: end;
+    }
+  }
+</style>

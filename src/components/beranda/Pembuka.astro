@@ -1,0 +1,123 @@
+---
+/*
+  LAYAR PEMBUKA BERLAPIS — foto di gunung, dari belakang ke depan:
+    1. latar   : foto TANPA badan (bekasnya diisi pemandangan sekitar) → tidak ada bayangan ganda saat parallax
+    2. judul   : "PORTOFOLIO FARHAN" — naik dari bawah, lewat di BELAKANG badan, berhenti di tengah langit
+    3. orang   : Farhan (potongan transparan, ukuran & posisi sama persis dengan latar)
+    4. pudar   : bagian bawah memudar ke warna Hero (--c-graphite) → menyambung tanpa garis
+  Foto: asli 960×1280 diperbesar 2× (Real-ESRGAN dicampur 40% foto asli + butir halus).
+  Kotak foto meniru "object-fit: cover": selalu menutup layar, fokus sedikit ke kanan (badan) & ke bawah.
+  Gerak scroll diatur transisi.ts (GSAP scrub). Tanpa JS / reduced motion: komposisi diam tetap utuh.
+*/
+import { pembuka } from '../../content/situs';
+const set = (n: string) => `/img/pembuka-${n}-800.webp 800w, /img/pembuka-${n}-1280.webp 1280w, /img/pembuka-${n}-1920.webp 1920w`;
+const sizes = '(min-aspect-ratio: 3/4) 100vw, 75svh';
+---
+<section class="pembuka selalu-gelap" data-pembuka aria-label="Pembuka">
+  <div class="pembuka__panggung">
+    <div class="pembuka__kotak">
+      <img class="pembuka__lapis" data-lapis="latar" src="/img/pembuka-latar-1920.webp" srcset={set('latar')} sizes={sizes} alt="" width="1920" height="2560" decoding="async" fetchpriority="high" />
+      <p class="pembuka__judul" data-lapis="judul">
+        <span>{pembuka.kecil}</span> <span>{pembuka.nama}</span>
+      </p>
+      <img class="pembuka__lapis" data-lapis="orang" src="/img/pembuka-orang-1920.webp" srcset={set('orang')} sizes={sizes} alt="Farhannur Arifin menengadah ke langit di tengah perbukitan" width="1920" height="2560" decoding="async" fetchpriority="high" />
+    </div>
+    <div class="pembuka__pudar" aria-hidden="true"></div>
+    <div class="pembuka__redup" data-lapis="redup" aria-hidden="true"></div>
+  </div>
+</section>
+
+<style>
+  .pembuka {
+    position: relative;
+    height: 185svh;
+    background: var(--c-graphite);
+  }
+  .pembuka__panggung {
+    position: sticky;
+    top: 0;
+    height: 100svh;
+    overflow: hidden;
+    isolation: isolate;
+  }
+  /* kotak seukuran foto (3:4) yang menutup layar, seperti object-fit: cover */
+  .pembuka__kotak {
+    --lebar: max(100vw, 75svh);
+    --tinggi: max(100svh, 133.334vw);
+    --kiri: calc((100vw - var(--lebar)) * 0.6);
+    --atas: calc((100svh - var(--tinggi)) * 0.6);
+    position: absolute;
+    left: var(--kiri);
+    top: var(--atas);
+    width: var(--lebar);
+    height: var(--tinggi);
+  }
+  .pembuka__lapis {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    transform-origin: 60% 75%;
+    will-change: transform;
+  }
+  .pembuka__lapis[data-lapis='latar'] { z-index: 0; }
+  .pembuka__lapis[data-lapis='orang'] { z-index: 2; }
+
+  /* Judul: di tengah layar secara mendatar, di tengah langit secara tegak (±44% tinggi foto) */
+  .pembuka__judul {
+    position: absolute;
+    z-index: 1;
+    left: calc(50vw - var(--kiri));
+    top: 44%;
+    margin: 0;
+    translate: -50% -50%;
+    width: max-content;
+    max-width: 96vw;
+    font-family: var(--font-monumen);
+    font-size: min(10.4vw, 20svh);
+    line-height: 0.86;
+    letter-spacing: 0.005em;
+    text-align: center;
+    text-transform: uppercase;
+    color: #f4f4f4;
+    text-shadow: 0 0.04em 0.4em rgb(0 0 0 / 0.18);
+    animation: judul-naik 1.8s cubic-bezier(0.16, 1, 0.3, 1) 0.25s both;
+  }
+  /* naik dari bawah layar, lewat di belakang badan */
+  @keyframes judul-naik {
+    from { translate: -50% calc(-50% + 70svh); }
+  }
+
+  .pembuka__pudar {
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    pointer-events: none;
+    background:
+      linear-gradient(180deg, rgb(17 17 17 / 0.62) 0%, rgb(17 17 17 / 0.3) 9%, transparent 20%),
+      linear-gradient(0deg, var(--c-graphite) 0%, var(--c-graphite) 5%, rgb(22 22 22 / 0.88) 13%, rgb(22 22 22 / 0.6) 23%, rgb(22 22 22 / 0.28) 34%, rgb(22 22 22 / 0.08) 44%, transparent 52%);
+  }
+  .pembuka__redup {
+    position: absolute;
+    inset: 0;
+    z-index: 4;
+    background: var(--c-graphite);
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  /* Layar tegak (HP): judul dua baris, lebih besar */
+  @media (max-aspect-ratio: 3/4) {
+    .pembuka { height: 170svh; }
+    .pembuka__judul {
+      top: 42%;
+      font-size: 19.5vw;
+    }
+    .pembuka__judul span { display: block; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .pembuka { height: 100svh; }
+    .pembuka__judul { animation: none; }
+  }
+</style>

@@ -1,0 +1,12 @@
+# Farhannur Arifin, S.Kom
+
+> Portofolio pribadi Farhan: web builder (vibe coding bareng AI) dan social media strategist dari Tarakan, Kalimantan Utara. Lulusan S1 Informatika, Universitas Widyatama, Bandung.
+
+## Halaman
+- [Beranda](https://farhanarifin.pages.dev/): karya (farpum.id, portofolio ini, Saku, Studio Wallpaper), perjalanan, pendidikan, hobi, galeri foto, kontak & guestbook
+- [Story Fotografi](https://farhanarifin.pages.dev/hobi/fotografi): motret sejak 2011, penghargaan 2012 & 2014, galeri foto
+- [Story Esport MLBB](https://farhanarifin.pages.dev/hobi/esport)
+- [Story Basket](https://farhanarifin.pages.dev/hobi/basket)
+- [Story Billiard](https://farhanarifin.pages.dev/hobi/billiard)
+- [Story Teater](https://farhanarifin.pages.dev/hobi/teater)
+- [Story Paduan suara](https://farhanarifin.pages.dev/hobi/paduan-suara)

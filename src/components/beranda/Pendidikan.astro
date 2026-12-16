@@ -1,0 +1,183 @@
+---
+/*
+  EDUCATION sebagai timeline bernomor (gaya rapi seperti referensi):
+  nomor di lingkaran + garis vertikal · logo + nama sekolah · jurusan tebal · keterangan + label kecil ·
+  tautan resmi (web / Instagram) di kanan.
+  Sekolah yang sedang berada di tengah layar menyala; yang lain sedikit redup (src/scripts/pendidikan.ts).
+  Tanpa JS / gerak dikurangi: semua tampil terang.
+*/
+import KepalaBagian from '../KepalaBagian.astro';
+import Ikon from '../Ikon.astro';
+import { pendidikan } from '../../content/situs';
+---
+<section id="pendidikan" class="section" aria-labelledby="pendidikan-judul">
+  <div class="container">
+    <KepalaBagian id="pendidikan-judul" label={pendidikan.label} judul={pendidikan.judul} lead={pendidikan.lead} />
+    <ol class="edu" data-edu>
+      {pendidikan.daftar.map((s, i) => (
+        <li class="edu__item" data-edu-item>
+          <span class="edu__no" aria-hidden="true">{i + 1}</span>
+          <div class="edu__isi">
+            <div class="edu__kepala">
+              <span class="edu__logo">
+                {s.logo ? (
+                  <img src={s.logo} alt="" width="44" height="44" loading="lazy" decoding="async" />
+                ) : (
+                  <span class="edu__inisial" aria-hidden="true">{s.inisial}</span>
+                )}
+              </span>
+              <h3 class="edu__nama">{s.nama}</h3>
+              {s.tautan.length > 0 && (
+                <span class="edu__tautan">
+                  {s.tautan.map((t) => (
+                    <a href={t.href} target="_blank" rel="noopener" aria-label={t.label} title={t.label} data-kursor="tempel">
+                      <Ikon nama={t.ikon} ukuran={16} />
+                    </a>
+                  ))}
+                </span>
+              )}
+            </div>
+            <p class="edu__program">{s.program}</p>
+            <p class="edu__ket">{s.ket}<span class="edu__titik" aria-hidden="true"></span><span class="edu__tag">{s.tag}</span></p>
+          </div>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
+
+<style>
+  .edu {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    max-width: 52rem;
+  }
+  .edu__item {
+    position: relative;
+    display: grid;
+    grid-template-columns: 2.75rem 1fr;
+    gap: var(--s-4);
+    padding-bottom: var(--s-7, 3rem);
+  }
+  .edu__item:last-child { padding-bottom: 0; }
+  /* garis vertikal penghubung */
+  .edu__item:not(:last-child)::before {
+    content: '';
+    position: absolute;
+    left: calc(1.375rem - 0.5px);
+    top: 2.75rem;
+    bottom: 0;
+    width: 1px;
+    background: var(--c-line-2);
+  }
+  .edu__no {
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 50%;
+    border: 1px solid var(--c-line-2);
+    background: var(--c-void, var(--c-graphite));
+    color: var(--c-fog);
+    font-family: var(--font-mono);
+    font-size: 0.9rem;
+    font-weight: 600;
+    transition: background-color 0.4s var(--ease), color 0.4s var(--ease), box-shadow 0.4s var(--ease), border-color 0.4s var(--ease);
+  }
+  .edu__isi { display: grid; gap: 0.5rem; padding-top: 0.15rem; min-width: 0; }
+  .edu__kepala { display: flex; align-items: center; gap: 0.85rem; min-height: 2.5rem; }
+  .edu__logo {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 12px;
+    background: #fff;
+    border: 1px solid var(--c-line);
+    overflow: hidden;
+  }
+  .edu__logo img { width: 100%; height: 100%; object-fit: contain; padding: 4px; }
+  .edu__inisial {
+    display: grid;
+    place-items: center;
+    width: 100%;
+    height: 100%;
+    background: var(--c-obsidian);
+    color: var(--c-aksen);
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 600;
+  }
+  .edu__logo:has(.edu__inisial) { background: var(--c-obsidian); }
+  .edu__nama {
+    flex: 1;
+    min-width: 0;
+    font-size: clamp(1.05rem, 0.95rem + 0.4vw, 1.25rem);
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    color: var(--c-bone);
+  }
+  .edu__tautan { display: flex; gap: 0.4rem; flex: none; }
+  .edu__tautan a {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border: 1px solid var(--c-line-2);
+    border-radius: 50%;
+    color: var(--c-pearl);
+    transition: background-color var(--t-base) var(--ease), color var(--t-base) var(--ease);
+  }
+  .edu__tautan a:hover { background: rgb(var(--rgb-teks) / 0.08); color: var(--c-aksen); }
+  .edu__program {
+    margin: 0;
+    font-size: clamp(1.25rem, 1.05rem + 0.9vw, 1.75rem);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+    color: var(--c-bone);
+  }
+  .edu__ket {
+    margin: 0;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.6rem;
+    font-size: var(--fs-sm);
+    color: var(--c-fog);
+  }
+  .edu__titik { width: 4px; height: 4px; border-radius: 50%; background: var(--c-fog); opacity: 0.6; }
+  .edu__tag {
+    padding: 0.1rem 0.6rem;
+    border: 1px solid var(--c-line-2);
+    border-radius: 7px;
+    color: var(--c-pearl);
+    font-size: 0.8rem;
+  }
+
+  /* Sorotan saat scroll (JS menambah .edu--hidup) */
+  /* yang tidak aktif: teks abu (kontras tetap lolos), logo & tautan dipudarkan */
+  .edu__nama, .edu__program { transition: color 0.4s var(--ease); }
+  .edu__logo img, .edu__tautan { transition: opacity 0.4s var(--ease), filter 0.4s var(--ease); }
+  .edu--hidup .edu__item:not(.aktif) :is(.edu__nama, .edu__program) { color: var(--c-mist); }
+  .edu--hidup .edu__item:not(.aktif) .edu__logo img { opacity: 0.45; filter: grayscale(1); }
+  .edu--hidup .edu__item:not(.aktif) .edu__inisial { color: var(--c-mist); }
+  .edu--hidup .edu__item:not(.aktif) .edu__tautan { opacity: 0.6; }
+  .edu--hidup .edu__item:not(.aktif) .edu__tautan:is(:hover, :focus-within) { opacity: 1; }
+  .edu--hidup .edu__item.aktif .edu__no,
+  .edu:not(.edu--hidup) .edu__item:first-child .edu__no {
+    background: var(--c-bone);
+    border-color: var(--c-bone);
+    color: var(--c-void, #111);
+    box-shadow: 0 0 0 6px rgb(var(--rgb-teks) / 0.08);
+  }
+  @media (max-width: 599px) {
+    .edu__item { grid-template-columns: 2.25rem 1fr; gap: var(--s-3); }
+    .edu__no { width: 2.25rem; height: 2.25rem; font-size: 0.8rem; }
+    .edu__item:not(:last-child)::before { left: calc(1.125rem - 0.5px); top: 2.25rem; }
+    .edu__logo { width: 2.25rem; height: 2.25rem; border-radius: 10px; }
+    .edu__tautan a { width: 36px; height: 36px; }
+  }
+</style>

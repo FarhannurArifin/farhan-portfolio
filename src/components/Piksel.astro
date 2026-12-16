@@ -1,0 +1,47 @@
+---
+/*
+  Tepi blok piksel (gaya "arsitektur konten"): deretan kotak berwarna kanvas LUAR yang menempel
+  di tepi atas/bawah sebuah bagian. Tanpa JS: pola tangga diam. Dengan JS (transisi.ts):
+  - atas  → kotak menghilang acak saat bagian masuk layar (bagian "larut" masuk)
+  - bawah → kotak muncul acak saat bagian keluar layar (bagian berikutnya "memakan" tepinya)
+  Pola acak dibuat saat build (seed tetap) supaya tidak berubah tiap muat.
+*/
+interface Props { posisi: 'atas' | 'bawah'; kolom?: number; baris?: number; seed?: number }
+const { posisi, kolom = 32, baris = 3, seed = 7 } = Astro.props;
+let s = seed;
+const acak = () => ((s = (s * 16807) % 2147483647) - 1) / 2147483646;
+// peluang kotak terlihat: baris paling luar penuh, makin ke dalam makin jarang
+const peluang = [1, 0.55, 0.2, 0.08];
+const kotak: boolean[] = [];
+for (let b = 0; b < baris; b++) for (let k = 0; k < kolom; k++) kotak.push(acak() < peluang[b]);
+// bawah: dibalik supaya baris paling luar (penuh) ada di paling bawah
+const tampil = posisi === 'atas' ? kotak : [...kotak].reverse();
+---
+<div class:list={['piksel', `piksel--${posisi}`]} style={`--kolom:${kolom}`} data-piksel={posisi} aria-hidden="true">
+  {tampil.map((v) => <i class:list={{ on: v }}></i>)}
+</div>
+
+<style>
+  .piksel {
+    position: absolute;
+    inset-inline: 0;
+    display: grid;
+    grid-template-columns: repeat(var(--kolom), 1fr);
+    pointer-events: none;
+    z-index: 1;
+  }
+  .piksel--atas {
+    top: -1px;
+  }
+  .piksel--bawah {
+    bottom: -1px;
+  }
+  .piksel i {
+    aspect-ratio: 1;
+    background: var(--c-luar);
+    opacity: 0;
+  }
+  .piksel i.on {
+    opacity: 1;
+  }
+</style>

@@ -1,0 +1,650 @@
+---
+/*
+  Say hi: (1) kirim pesan → dibuka di WhatsApp (tanpa server), (2) guestbook komentar publik
+  (API: functions/api/komentar.ts, logika: scripts/guestbook.ts). Kontak tetap berupa ikon saja.
+*/
+import KepalaBagian from '../KepalaBagian.astro';
+import Ikon from '../Ikon.astro';
+import { kontak, kontakIkon, situs } from '../../content/situs';
+---
+<section id="kontak" class="section kontak" aria-labelledby="kontak-judul">
+  <div class="kontak__aura" aria-hidden="true"></div>
+  <div class="container">
+    <KepalaBagian id="kontak-judul" label={kontak.label} judul={kontak.judul} lead={kontak.isi} />
+
+    <div class="kontak__grid">
+      <!-- Kiri: pesan ke WhatsApp + ikon -->
+      <div class="kartu-k kartu-k--pesan" data-muncul>
+        <div class="kartu-k__kepala">
+          <span class="kartu-k__ik"><Ikon nama="pesan" ukuran={20} /></span>
+          <div>
+            <h3>{kontak.pesan.judul}</h3>
+            <p>{kontak.pesan.ket}</p>
+          </div>
+        </div>
+        <form class="form-k" data-form-wa data-wa={situs.whatsapp} action={situs.whatsapp} method="get" target="_blank">
+          <label class="isian">
+            <span>Nama</span>
+            <input name="nama" required maxlength="40" autocomplete="name" placeholder="Nama kamu" />
+          </label>
+          <label class="isian">
+            <span>Ingin membuat apa?</span>
+            <textarea name="pesan" required maxlength="600" rows="4" placeholder="Misalnya: landing page untuk usaha kopi, lengkap dengan menu dan tombol pesan…"></textarea>
+          </label>
+          <button class="btn btn--primary btn--lg form-k__kirim" type="submit">
+            <Ikon nama="wa" ukuran={18} />{kontak.pesan.tombol}
+          </button>
+        </form>
+        <div class="kontak__ikon">
+          <span class="kontak__atau">atau langsung lewat:</span>
+          <ul>
+            {kontakIkon.map((k) => (
+              <li>
+                <a class="kontak__btn" href={k.href} target="_blank" rel="noopener" aria-label={k.label} data-kursor="tempel">
+                  <Ikon nama={k.ikon} ukuran={22} />
+                  <span class="kontak__tip" aria-hidden="true">{k.label}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+
+      <!-- Kanan: guestbook -->
+      <div id="guestbook" class="kartu-k kartu-k--tamu" data-guestbook data-muncul style="--urut:1">
+        <div class="kartu-k__kepala">
+          <span class="kartu-k__ik"><Ikon nama="orang" ukuran={20} /></span>
+          <div>
+            <h3>{kontak.guestbook.judul} <span class="tamu__jumlah" data-tamu-jumlah aria-live="polite"></span></h3>
+            <p>{kontak.guestbook.ket}</p>
+          </div>
+        </div>
+
+        <!-- Kartu pratinjau: contoh komentar bergantian, lalu berubah jadi pratinjau milik pengunjung saat mengetik -->
+        <figure class="tamu__pratinjau" data-tamu-pratinjau data-contoh={JSON.stringify(kontak.guestbook.contoh)}>
+          <figcaption class="tamu__pratinjau-label"><i aria-hidden="true"></i><span data-pratinjau-label>Contoh komentar</span></figcaption>
+          <div class="tamu__item tamu__item--pratinjau" aria-hidden="true">
+            <span class="ig-av ig-av--inisial" data-pratinjau-av style="--hue:200">N</span>
+            <div class="tamu__meta"><span class="tamu__nama" data-pratinjau-nama>@namakamu</span><span class="tamu__waktu">baru saja</span></div>
+            <p class="tamu__isi" data-pratinjau-isi>{kontak.guestbook.contoh[0].isi}</p>
+          </div>
+        </figure>
+
+        <form class="form-k" data-tamu-form novalidate>
+          <label class="isian">
+            <span>Nama atau Username IG</span>
+            <input name="nama" required minlength="2" maxlength="40" autocomplete="nickname" placeholder="Misalnya: Rina atau @namakamu" />
+          </label>
+          <label class="isian">
+            <span>Komentar <small data-tamu-sisa>0/400</small></span>
+            <textarea name="isi" required minlength="2" maxlength="400" rows="3" placeholder="Tulis komentarmu di sini…"></textarea>
+          </label>
+          <div class="tamu__foto">
+            <button type="button" class="ig-av ig-cincin tamu__foto-pilih" data-foto-pilih aria-describedby="foto-ket">
+              <span class="ig-isi" data-foto-pratinjau><Ikon nama="kamera" ukuran={20} /></span>
+              <span class="visually-hidden" data-foto-aksi>Pilih foto profil</span>
+            </button>
+            <div class="tamu__foto-teks">
+              <p><strong>Foto profil</strong> <small>(opsional)</small></p>
+              <p id="foto-ket">JPG atau PNG, maksimal 7 MB. Bisa digeser dan diperbesar sebelum dipakai.</p>
+              <button type="button" class="tamu__foto-hapus" data-foto-hapus hidden>Hapus foto</button>
+            </div>
+            <input type="file" accept="image/*" data-foto-input hidden />
+          </div>
+          <!-- jebakan bot: manusia tidak melihat kolom ini -->
+          <label class="tamu__jebakan" aria-hidden="true">Situs <input name="situs" tabindex="-1" autocomplete="off" /></label>
+          <div class="form-k__baris">
+            <p class="tamu__status" data-tamu-status role="status"></p>
+            <button class="btn btn--primary btn--lg form-k__kirim" type="submit" data-tamu-kirim>
+              Kirim komentar <Ikon nama="panah" ukuran={16} />
+            </button>
+          </div>
+        </form>
+
+        <!-- Atur foto: geser, cubit/scroll/slider untuk memperbesar; hasilnya 480×480 -->
+        <dialog class="potong" data-potong aria-labelledby="potong-judul">
+          <h3 id="potong-judul">Atur foto profil</h3>
+          <p class="potong__ket">Geser untuk memindahkan. Cubit, scroll, atau pakai slider untuk memperbesar.</p>
+          <div class="potong__panggung" data-potong-panggung>
+            <img data-potong-gambar alt="" draggable="false" />
+            <span class="potong__masker" aria-hidden="true"></span>
+          </div>
+          <label class="potong__zoom">
+            <span class="visually-hidden">Perbesar foto</span>
+            <Ikon nama="kamera" ukuran={14} />
+            <input type="range" min="1" max="4" step="0.01" value="1" data-potong-zoom />
+          </label>
+          <div class="potong__aksi">
+            <button type="button" class="btn btn--ghost" data-potong-batal>Batal</button>
+            <button type="button" class="btn btn--primary" data-potong-pakai>Pakai foto</button>
+          </div>
+        </dialog>
+
+        <ol class="tamu__daftar" data-tamu-daftar aria-label="Komentar pengunjung">
+          <li class="tamu__muat" aria-hidden="true"><i></i><i></i><i></i></li>
+        </ol>
+        <p class="tamu__kosong" data-tamu-kosong hidden>{kontak.guestbook.kosong}</p>
+        <button type="button" class="btn btn--ghost tamu__lagi" data-tamu-lagi hidden>Lihat komentar lainnya</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .kontak {
+    overflow: clip;
+  }
+  .kontak__aura {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(45% 55% at 10% 100%, rgb(var(--rgb-aksen-cta) / 0.2), transparent 70%),
+      radial-gradient(35% 45% at 95% 10%, rgb(var(--rgb-aksen-cta) / 0.1), transparent 70%);
+    pointer-events: none;
+  }
+  .kontak :global(.section-title) {
+    max-width: 16ch;
+    font-size: clamp(2.5rem, 1.5rem + 4.5vw, 5rem);
+  }
+  .kontak__grid {
+    position: relative;
+    display: grid;
+    gap: var(--s-4);
+    align-items: start;
+  }
+  @media (min-width: 960px) {
+    .kontak__grid {
+      grid-template-columns: 0.85fr 1.15fr;
+      gap: var(--s-5);
+    }
+  }
+  .kartu-k {
+    display: grid;
+    gap: var(--s-6);
+    padding: clamp(1.25rem, 0.9rem + 1.5vw, 2rem);
+    border: 1px solid var(--c-line-2);
+    border-radius: var(--r-large);
+    background:
+      radial-gradient(80% 60% at 100% 0%, rgb(var(--rgb-aksen-cta) / 0.08), transparent 70%),
+      var(--c-obsidian);
+  }
+  .kartu-k__kepala {
+    display: flex;
+    gap: var(--s-4);
+    align-items: flex-start;
+  }
+  .kartu-k__ik {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 14px;
+    background: rgb(var(--rgb-aksen-cta) / 0.16);
+    color: var(--c-aksen);
+  }
+  .kartu-k h3 {
+    font-size: var(--fs-lg);
+    letter-spacing: -0.02em;
+  }
+  .kartu-k__kepala p {
+    margin-top: 0.3rem;
+    font-size: var(--fs-sm);
+    color: var(--c-fog);
+    max-width: 46ch;
+  }
+  .tamu__jumlah {
+    color: var(--c-fog);
+    font-weight: 500;
+  }
+
+  /* --- Form --- */
+  .form-k {
+    display: grid;
+    gap: var(--s-4);
+  }
+  .isian {
+    display: grid;
+    gap: 0.45rem;
+  }
+  .isian > span {
+    display: flex;
+    justify-content: space-between;
+    font-size: var(--fs-sm);
+    font-weight: 600;
+    color: var(--c-bone);
+  }
+  .isian small {
+    font-weight: 400;
+    color: var(--c-fog);
+    font-variant-numeric: tabular-nums;
+  }
+  .isian :is(input, textarea) {
+    width: 100%;
+    min-height: 48px;
+    padding: 0.8rem 1rem;
+    border: 1px solid var(--c-line-2);
+    border-radius: 14px;
+    background: rgb(var(--rgb-teks) / 0.03);
+    color: var(--c-bone);
+    font: inherit;
+    font-size: 1rem;
+    resize: vertical;
+    transition: border-color var(--t-fast) var(--ease), background var(--t-fast) var(--ease), box-shadow var(--t-fast) var(--ease);
+  }
+  .isian :is(input, textarea)::placeholder {
+    color: var(--c-fog);
+    opacity: 0.8;
+  }
+  .isian :is(input, textarea):focus {
+    outline: none;
+    border-color: var(--c-aksen);
+    background: rgb(var(--rgb-teks) / 0.05);
+    box-shadow: 0 0 0 4px rgb(var(--rgb-aksen-cta) / 0.2);
+  }
+  .form-k__kirim {
+    justify-content: center;
+    gap: 0.55rem;
+  }
+  .form-k__baris {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--s-3);
+  }
+  .form-k__baris .form-k__kirim {
+    margin-left: auto;
+  }
+
+  /* --- Ikon kontak kecil --- */
+  .kontak__ikon {
+    display: flex;
+    align-items: center;
+    gap: var(--s-3);
+    padding-top: var(--s-5);
+    border-top: 1px solid var(--c-line);
+  }
+  .kontak__atau {
+    font-size: var(--fs-sm);
+    color: var(--c-fog);
+  }
+  .kontak__ikon ul {
+    list-style: none;
+    display: flex;
+    gap: var(--s-2);
+  }
+  .kontak__btn {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    border: 1px solid var(--c-line-2);
+    border-radius: 50%;
+    color: var(--c-bone);
+    transition: background var(--t-fast) var(--ease), border-color var(--t-fast) var(--ease), translate var(--t-base) var(--ease-out);
+  }
+  .kontak__btn:hover {
+    background: rgb(var(--rgb-teks) / 0.06);
+    border-color: rgb(var(--rgb-teks) / 0.3);
+    translate: 0 -2px;
+  }
+  .kontak__tip {
+    position: absolute;
+    bottom: calc(100% + 8px);
+    left: 50%;
+    translate: -50% 4px;
+    padding: 0.3rem 0.6rem;
+    border-radius: var(--r-pill);
+    background: var(--c-bone);
+    color: var(--c-void);
+    font-size: var(--fs-caption);
+    font-weight: 600;
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity var(--t-fast) var(--ease), translate var(--t-fast) var(--ease);
+  }
+  .kontak__btn:is(:hover, :focus-visible) .kontak__tip {
+    opacity: 1;
+    translate: -50% 0;
+  }
+
+  /* --- Berikan Komentar --- */
+  .tamu__pratinjau {
+    margin: 0;
+    display: grid;
+    gap: var(--s-2);
+  }
+  .tamu__pratinjau-label {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--c-fog);
+  }
+  .tamu__pratinjau-label i {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--c-fog);
+  }
+  .tamu__pratinjau.milik .tamu__pratinjau-label i {
+    background: var(--c-naik);
+    box-shadow: 0 0 0 3px rgb(var(--rgb-teks) / 0.06);
+  }
+  .tamu__item--pratinjau {
+    border-style: dashed !important;
+    transition: opacity 0.35s var(--ease), translate 0.35s var(--ease);
+  }
+  .tamu__item--pratinjau.ganti {
+    opacity: 0;
+    translate: 0 6px;
+  }
+  .tamu__foto {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-items: center;
+    gap: var(--s-4);
+    padding: var(--s-3) var(--s-4);
+    border: 1px solid var(--c-line);
+    border-radius: 16px;
+  }
+  .tamu__foto-pilih {
+    --uk: 64px;
+  }
+  .tamu__foto-pilih .ig-isi {
+    display: grid;
+    place-items: center;
+    color: var(--c-pearl);
+  }
+  .tamu__foto-pilih:not(.ada) {
+    background: conic-gradient(from 210deg, rgb(var(--rgb-teks) / 0.25), rgb(var(--rgb-teks) / 0.1), rgb(var(--rgb-teks) / 0.25));
+  }
+  .tamu__foto-pilih:focus-visible {
+    outline: 2px solid var(--c-aksen);
+    outline-offset: 3px;
+  }
+  .tamu__foto-teks p {
+    margin: 0;
+    font-size: var(--fs-sm);
+    color: var(--c-fog);
+  }
+  .tamu__foto-teks p:first-child {
+    color: var(--c-bone);
+  }
+  .tamu__foto-hapus {
+    margin-top: 0.35rem;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--c-pearl);
+    font: inherit;
+    font-size: var(--fs-sm);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    cursor: pointer;
+    min-height: 32px;
+  }
+  .tamu__foto-hapus[hidden] {
+    display: none;
+  }
+
+  /* Jendela atur foto */
+  .potong {
+    width: min(92vw, 400px);
+    padding: var(--s-6) var(--s-5);
+    border: 1px solid var(--c-line-2);
+    border-radius: 24px;
+    background: var(--c-graphite);
+    color: var(--c-bone);
+  }
+  .potong::backdrop {
+    background: rgb(0 0 0 / 0.7);
+    backdrop-filter: blur(4px);
+  }
+  .potong h3 {
+    margin: 0;
+    font-size: 1.15rem;
+  }
+  .potong__ket {
+    margin: 0.35rem 0 var(--s-4);
+    font-size: var(--fs-sm);
+    color: var(--c-fog);
+  }
+  .potong__panggung {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1;
+    overflow: hidden;
+    border-radius: 16px;
+    background: #000;
+    touch-action: none;
+    cursor: grab;
+    user-select: none;
+  }
+  .potong__panggung:active {
+    cursor: grabbing;
+  }
+  .potong__panggung img {
+    position: absolute;
+    left: 0;
+    top: 0;
+    max-width: none;
+    transform-origin: 0 0;
+    pointer-events: none;
+  }
+  /* lingkaran terang = bagian yang dipakai; luar lingkaran digelapkan */
+  .potong__masker {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    box-shadow: 0 0 0 999px rgb(0 0 0 / 0.55);
+    outline: 2px solid rgb(255 255 255 / 0.85);
+    outline-offset: -2px;
+    pointer-events: none;
+  }
+  .potong__zoom {
+    display: flex;
+    align-items: center;
+    gap: var(--s-3);
+    margin: var(--s-4) 0;
+    color: var(--c-fog);
+  }
+  .potong__zoom input {
+    flex: 1;
+    accent-color: var(--c-aksen);
+    min-height: 32px;
+  }
+  .potong__aksi {
+    display: flex;
+    justify-content: flex-end;
+    gap: var(--s-2);
+  }
+  .tamu__jebakan {
+    position: absolute;
+    left: -9999px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+  .tamu__status {
+    font-size: var(--fs-sm);
+    color: var(--c-fog);
+    min-height: 1.4em;
+  }
+  .tamu__status.galat {
+    color: #f87171;
+  }
+  :global([data-tema='terang']) .tamu__status.galat {
+    color: #b91c1c;
+  }
+  .tamu__status.sukses {
+    color: var(--c-naik);
+  }
+  .tamu__daftar {
+    list-style: none;
+    display: grid;
+    gap: var(--s-2);
+    max-height: 30rem;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    margin-right: calc(-1 * var(--s-2));
+    padding-right: var(--s-2);
+    scrollbar-width: thin;
+  }
+  .tamu__daftar :global(.tamu__item),
+  .tamu__item--pratinjau {
+    display: grid;
+    grid-template-columns: 44px 1fr;
+    align-items: start;
+    gap: var(--s-3);
+    padding: var(--s-4);
+    border: 1px solid var(--c-line);
+    border-radius: 16px;
+    background: rgb(var(--rgb-teks) / 0.02);
+  }
+  .tamu__daftar :global(.tamu__item > .ig-av),
+  .tamu__item--pratinjau > :global(.ig-av) {
+    grid-row: span 2;
+  }
+  .tamu__daftar :global(.tamu__item) :global(.tamu__meta),
+  .tamu__item--pratinjau .tamu__meta {
+    align-self: end;
+  }
+  .tamu__daftar :global(.tamu__item.baru) {
+    animation: tamu-masuk 0.7s var(--ease-out) both;
+    border-color: var(--c-aksen);
+    background: rgb(var(--rgb-aksen-cta) / 0.08);
+  }
+  .tamu__daftar :global(.tamu__meta),
+  .tamu__item--pratinjau .tamu__meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.25rem 0.6rem;
+  }
+  .tamu__daftar :global(.tamu__nama),
+  .tamu__item--pratinjau .tamu__nama {
+    font-weight: 600;
+    color: var(--c-bone);
+    overflow-wrap: anywhere;
+  }
+  .tamu__daftar :global(.tamu__waktu),
+  .tamu__item--pratinjau .tamu__waktu {
+    font-size: var(--fs-caption);
+    color: var(--c-fog);
+  }
+  .tamu__daftar :global(.tamu__isi),
+  .tamu__item--pratinjau .tamu__isi {
+    grid-column: 2;
+    margin-top: 0.25rem;
+    color: var(--c-pearl);
+    white-space: pre-line;
+    overflow-wrap: anywhere;
+  }
+  .tamu__muat {
+    display: flex;
+    gap: 6px;
+    justify-content: center;
+    padding: var(--s-6);
+  }
+  .tamu__muat i {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--c-fog);
+    animation: tamu-titik 1s infinite ease-in-out;
+  }
+  .tamu__muat i:nth-child(2) { animation-delay: 0.15s; }
+  .tamu__muat i:nth-child(3) { animation-delay: 0.3s; }
+  .tamu__kosong {
+    padding: var(--s-6);
+    border: 1px dashed var(--c-line-2);
+    border-radius: 16px;
+    text-align: center;
+    color: var(--c-fog);
+  }
+  .tamu__lagi {
+    justify-self: center;
+  }
+  .tamu__lagi[hidden],
+  .tamu__kosong[hidden] {
+    display: none;
+  }
+  @keyframes tamu-masuk {
+    from { opacity: 0; translate: 0 -12px; scale: 0.98; }
+  }
+  @keyframes tamu-titik {
+    50% { opacity: 0.25; translate: 0 -3px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .tamu__muat i, .tamu__daftar :global(.tamu__item.baru) { animation: none; }
+  }
+
+  /* ================= Tampilan bersih (referensi: kartu bulat, isian lembut, daftar bergaris tipis) ================= */
+  .kartu-k {
+    border: 1px solid var(--c-line);
+    border-radius: 24px;
+    background: var(--c-obsidian);
+    box-shadow: 0 1px 2px rgb(0 0 0 / 0.05), 0 24px 60px -36px rgb(0 0 0 / 0.45);
+    gap: var(--s-5);
+  }
+  .kartu-k__ik { border-radius: 14px; }
+  .kartu-k h3 { font-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem); font-weight: 600; }
+  .isian > span { font-weight: 500; }
+  .isian :is(input, textarea) {
+    border: 1px solid transparent;
+    border-radius: 14px;
+    background: rgb(var(--rgb-teks) / 0.055);
+    padding: 0.9rem 1.1rem;
+  }
+  .isian :is(input, textarea):hover { background: rgb(var(--rgb-teks) / 0.075); }
+  .isian :is(input, textarea):focus {
+    background: var(--c-obsidian);
+    border-color: var(--c-aksen);
+    box-shadow: 0 0 0 4px rgb(var(--rgb-aksen-cta) / 0.14);
+  }
+  .form-k__kirim {
+    width: 100%;
+    min-height: 54px;
+    border-radius: 14px;
+  }
+  .form-k__baris { display: grid; grid-template-columns: 1fr; justify-content: stretch; gap: var(--s-2); }
+  .form-k__baris .form-k__kirim { margin-left: 0; order: -1; }
+  .form-k__baris > .form-k__kirim { justify-self: stretch; }
+  :global(:root[data-tema='terang']) .kartu-k { background: #fff; border-color: rgb(0 0 0 / 0.06); box-shadow: 0 1px 2px rgb(0 0 0 / 0.04), 0 24px 60px -32px rgb(0 0 0 / 0.22); }
+  :global(:root[data-tema='terang']) .isian :is(input, textarea) { background: #f2f2f2; }
+  :global(:root[data-tema='terang']) .isian :is(input, textarea):hover { background: #ececec; }
+  :global(:root[data-tema='terang']) .isian :is(input, textarea):focus { background: #fff; }
+  .kontak__ikon { border-top: 0; padding-top: 0; }
+
+  /* Pratinjau: kartu lembut, bukan kotak putus-putus */
+  .tamu__item--pratinjau {
+    border: 0 !important;
+    border-radius: 18px;
+    background: rgb(var(--rgb-teks) / 0.045);
+  }
+  .tamu__foto { border-radius: 16px; }
+
+  /* Daftar komentar: baris dipisah garis tipis, tanpa kotak */
+  .tamu__daftar { gap: 0; }
+  .tamu__daftar :global(.tamu__item) {
+    border: 0;
+    border-top: 1px solid var(--c-line);
+    border-radius: 0;
+    background: none;
+    padding: var(--s-4) 0;
+  }
+  .tamu__daftar :global(.tamu__item:first-child) { border-top: 0; }
+  .tamu__daftar :global(.tamu__item.baru) {
+    border-radius: 14px;
+    padding-inline: var(--s-3);
+  }
+  .tamu__daftar :global(.tamu__meta) { justify-content: space-between; }
+  .tamu__kosong { border: 0; background: rgb(var(--rgb-teks) / 0.035); border-radius: 18px; }
+</style>

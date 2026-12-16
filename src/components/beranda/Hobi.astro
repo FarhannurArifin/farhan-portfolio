@@ -1,0 +1,645 @@
+---
+/*
+  Etalase hobi (gaya "Hasil nyata"): satu HP besar di tengah berisi sampul story,
+  kata raksasa di belakang, warna latar ikut berganti, busur penanda waktu.
+  Putar otomatis saat terlihat; bisa digeser, panah, titik, atau keyboard (scripts/etalase.ts).
+  Tap HP / tombol "Tonton story" → membuka story (story.ts). Tanpa JS: hobi pertama tampil,
+  titik menjadi tautan ke /hobi/slug.
+*/
+import HobiIlustrasi from '../HobiIlustrasi.astro';
+import Ikon from '../Ikon.astro';
+import Sorot from '../Sorot.astro';
+import { hobi, hobiBagian } from '../../content/situs';
+const h0 = hobi[0];
+const huruf = (k: string) => [...k].map((c, j) => `<i style="--j:${j}">${c}</i>`).join('');
+---
+<section
+  id="hobi"
+  class="etalase"
+  aria-roledescription="carousel"
+  aria-labelledby="hobi-judul"
+  data-etalase
+  data-lama="5200"
+  style={`--warna:${h0.panggung}`}
+>
+  <div class="et-latar" aria-hidden="true"></div>
+  <div class="et-kata" aria-hidden="true">
+    <span data-et-kata style={`--len:${h0.kata.length}`} set:html={huruf(h0.kata)} />
+  </div>
+
+  <div class="et-isi container">
+    <div class="et-atas">
+      <div>
+        <p class="et-eyebrow"><span class="et-titik-hidup" aria-hidden="true"></span>{hobiBagian.label}</p>
+        <h2 class="et-judul" id="hobi-judul"><Sorot teks={hobiBagian.judul.split('.')[0] + '.'} /></h2>
+      </div>
+      <span class="et-hitung" aria-hidden="true"><b data-et-ke>01</b> / {String(hobi.length).padStart(2, '0')}</span>
+    </div>
+
+    <div class="et-tengah">
+      <svg class="et-busur" viewBox="0 0 600 600" aria-hidden="true">
+        <circle class="et-jalur" cx="300" cy="300" r="282" />
+        <circle class="et-maju" cx="300" cy="300" r="282" data-et-maju />
+      </svg>
+      <div class="et-hp-wadah" data-kursor-label="Story">
+        <a class="et-hp" href={`/hobi/${h0.slug}`} data-story={h0.slug} data-et-hp>
+          <span class="visually-hidden" data-et-hp-label>Tonton story {h0.nama}</span>
+          {hobi.map((h, i) => (
+            <span class:list={['et-layar', { aktif: i === 0 }]} data-et-layar data-slug={h.slug} data-kata={h.kata} data-warna={h.panggung} style={`--rona:${h.warna};--pg:${h.panggung}`} aria-hidden="true">
+              <span class="et-bar">{h.slides.map((_, j) => <i class:list={{ isi: j === 0 }}></i>)}</span>
+              <span class="et-kepala">
+                <span class="et-avatar"><HobiIlustrasi nama={h.ilustrasi} ukuran={16} /></span>
+                <span class="et-nama">{h.nama}<small>{h.sejak}</small></span>
+              </span>
+              {h.sampul ? (
+                <img class="et-sampul" src={h.sampul} alt="" width="640" height="639" loading="lazy" decoding="async" />
+              ) : (
+                <span class="et-visual">
+                  <span class="et-angka">{String(i + 1).padStart(2, '0')}</span>
+                  <HobiIlustrasi nama={h.ilustrasi} ukuran={120} class="et-ilus" />
+                </span>
+              )}
+              <span class="et-teks">
+                <span class="et-kicker">{h.slides[0].kicker}</span>
+                <span class="et-slide-judul">{h.slides[0].judul.replace(/\*/g, '')}</span>
+                <span class="et-tap"><Ikon nama="putar" ukuran={12} />Tap to watch · {h.slides.length} slide</span>
+              </span>
+            </span>
+          ))}
+        </a>
+      </div>
+    </div>
+
+    <div class="et-info" aria-live="polite">
+      {hobi.map((h, i) => (
+        <div class="et-info-item" data-et-info hidden={i !== 0}>
+          <span class="et-no">{String(i + 1).padStart(2, '0')}</span>
+          <div>
+            <p class="et-sejak">{h.sejak}</p>
+            <h3 class="et-nama-besar">{h.nama}</h3>
+            <p class="et-desk">{h.ringkas}</p>
+            <a class="et-baca" href={`/hobi/${h.slug}`}>Baca story lengkap <Ikon nama="panah" ukuran={14} /></a>
+          </div>
+        </div>
+      ))}
+    </div>
+
+    <div class="et-bawah">
+      <div class="et-kontrol">
+        <button type="button" class="et-tombol" data-arah="-1" aria-label="Hobi sebelumnya"><Ikon nama="panah" ukuran={18} class="et-kiri" /></button>
+        <div class="et-titik" role="tablist" aria-label="Pilih hobi">
+          {hobi.map((h, i) => (
+            <a role="tab" href={`/hobi/${h.slug}`} data-et-titik={i} aria-selected={i === 0 ? 'true' : 'false'} aria-label={`${i + 1}. ${h.nama}`}></a>
+          ))}
+        </div>
+        <button type="button" class="et-tombol" data-arah="1" aria-label="Hobi berikutnya"><Ikon nama="panah" ukuran={18} /></button>
+      </div>
+      <a class="btn btn--light et-cta" href={`/hobi/${h0.slug}`} data-story={h0.slug} data-et-cta>
+        <Ikon nama="putar" ukuran={16} />Tonton story
+      </a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .etalase {
+    --warna: #1c1b1d;
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    display: grid;
+    min-height: min(100svh, 940px);
+    padding: var(--section-y) 0;
+    color: #fff;
+  }
+  .et-latar {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    background:
+      radial-gradient(120% 80% at 50% 48%, color-mix(in srgb, var(--warna) 78%, #fff 22%) 0%, var(--warna) 45%, color-mix(in srgb, var(--warna) 50%, #000 50%) 100%);
+    transition: background 1s var(--ease);
+  }
+  /* butiran film tipis */
+  .et-latar::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='.09'/%3E%3C/svg%3E");
+    mix-blend-mode: overlay;
+  }
+  .et-kata {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    display: grid;
+    place-items: center;
+    pointer-events: none;
+  }
+  .et-kata span {
+    font-family: var(--font-monumen);
+    font-weight: 400;
+    font-size: min(calc(min(36vw, 500px) * 5 / max(5, var(--len, 5))), 500px);
+    line-height: 0.8;
+    letter-spacing: -0.01em;
+    color: rgb(255 255 255 / 0.09);
+    white-space: nowrap;
+    translate: 0 -2%;
+  }
+  .et-kata :global(i) {
+    font-style: normal;
+    display: inline-block;
+  }
+  .et-kata.ganti :global(i) {
+    animation: et-huruf 0.9s var(--ease-out) both;
+    animation-delay: calc(var(--j) * 50ms);
+  }
+
+  .et-isi {
+    position: relative;
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    grid-template-rows: auto 1fr;
+    align-items: end;
+    gap: var(--s-5) var(--s-8);
+  }
+  .et-atas {
+    grid-column: 1 / -1;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: var(--s-4);
+  }
+  .et-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    padding: 0.4rem 0.85rem;
+    border: 1px solid rgb(255 255 255 / 0.25);
+    border-radius: var(--r-pill);
+    background: rgb(255 255 255 / 0.08);
+    font-size: var(--fs-caption);
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .et-titik-hidup {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--c-naik, #4ade80);
+    box-shadow: 0 0 0 0 rgb(74 222 128 / 0.6);
+    animation: et-denyut 2s infinite;
+  }
+  .et-judul {
+    margin-top: var(--s-4);
+    max-width: 16ch;
+    font-size: var(--fs-heading);
+    line-height: 1.02;
+    letter-spacing: -0.045em;
+    color: #fff;
+  }
+  .et-judul :global(.sorot) {
+    color: rgb(255 255 255 / 0.62);
+  }
+  .et-hitung {
+    font-family: var(--font-mono);
+    font-size: var(--fs-caption);
+    letter-spacing: 0.14em;
+    color: rgb(255 255 255 / 0.72);
+    white-space: nowrap;
+    padding-top: 0.5rem;
+  }
+  .et-hitung b {
+    color: #fff;
+  }
+
+  /* --- HP di tengah --- */
+  .et-tengah {
+    grid-area: 2 / 2;
+    position: relative;
+    display: grid;
+    place-items: center;
+    padding: var(--s-8) 0;
+  }
+  .et-busur {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: clamp(340px, 47vw, 690px);
+    height: auto;
+    aspect-ratio: 1;
+    translate: -50% -50%;
+    rotate: -90deg;
+    overflow: visible;
+    pointer-events: none;
+  }
+  .et-busur circle {
+    fill: none;
+    stroke-width: 2;
+  }
+  .et-jalur {
+    stroke: rgb(255 255 255 / 0.18);
+    stroke-dasharray: 2 10;
+  }
+  .et-maju {
+    stroke: #fff;
+    stroke-linecap: round;
+    stroke-dasharray: 1771.86;
+    stroke-dashoffset: 1771.86;
+    filter: drop-shadow(0 0 6px rgb(255 255 255 / 0.6));
+  }
+  .et-hp-wadah {
+    perspective: 1100px;
+    touch-action: pan-y;
+    -webkit-user-select: none;
+    user-select: none;
+  }
+  .et-hp {
+    --rx: 0deg;
+    --ry: 0deg;
+    --kilap: 50%;
+    position: relative;
+    display: block;
+    width: clamp(220px, 23vw, 290px);
+    aspect-ratio: 9 / 19.5;
+    border: clamp(6px, 0.7vw, 9px) solid #0c0c0f;
+    border-radius: clamp(32px, 3.4vw, 44px);
+    background: #0c0c0f;
+    outline: 1px solid rgb(255 255 255 / 0.2);
+    overflow: hidden;
+    color: #fff;
+    text-decoration: none;
+    transform: rotateX(var(--rx)) rotateY(var(--ry));
+    transform-style: preserve-3d;
+    transition: transform 0.6s var(--ease-out);
+    box-shadow: 0 50px 90px -30px rgb(0 0 0 / 0.75), 0 20px 40px -20px rgb(0 0 0 / 0.6);
+    cursor: pointer;
+  }
+  .et-hp.ditarik {
+    transition: none;
+  }
+  /* kilap kaca mengikuti kursor + pulau dinamis */
+  .et-hp::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 5;
+    border-radius: inherit;
+    background: linear-gradient(105deg, transparent calc(var(--kilap) - 30%), rgb(255 255 255 / 0.14) var(--kilap), transparent calc(var(--kilap) + 30%));
+    pointer-events: none;
+  }
+  .et-hp::before {
+    content: '';
+    position: absolute;
+    z-index: 6;
+    top: 9px;
+    left: 50%;
+    width: 30%;
+    height: 18px;
+    translate: -50% 0;
+    border-radius: var(--r-pill);
+    background: #0c0c0f;
+  }
+  .et-hp:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 4px;
+  }
+  .et-layar {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    background:
+      radial-gradient(90% 55% at 80% 0%, rgb(255 255 255 / 0.12), transparent 70%),
+      linear-gradient(180deg, var(--pg) 0%, var(--rona) 55%, #000 100%);
+    opacity: 0;
+    transition: transform 0.85s var(--ease-out), opacity 0.6s var(--ease), filter 0.6s var(--ease);
+  }
+  .et-layar.aktif {
+    opacity: 1;
+    z-index: 2;
+  }
+  .et-layar.dari-kanan { transform: translateX(70%) scale(0.86) rotate(4deg); opacity: 0; transition: none; }
+  .et-layar.dari-kiri { transform: translateX(-70%) scale(0.86) rotate(-4deg); opacity: 0; transition: none; }
+  .et-layar.keluar { opacity: 0; filter: blur(6px); z-index: 1; }
+  .et-layar.keluar.kiri { transform: translateX(-55%) scale(0.9) rotate(-5deg); }
+  .et-layar.keluar.kanan { transform: translateX(55%) scale(0.9) rotate(5deg); }
+
+  .et-bar {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    gap: 3px;
+    padding: 34px 12px 0;
+  }
+  .et-bar i {
+    flex: 1;
+    height: 2px;
+    border-radius: 2px;
+    background: rgb(255 255 255 / 0.3);
+  }
+  .et-bar i.isi {
+    background: linear-gradient(90deg, #fff 60%, rgb(255 255 255 / 0.3) 60%);
+  }
+  .et-kepala {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.6rem 12px 0;
+  }
+  .et-avatar {
+    display: grid;
+    place-items: center;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: rgb(255 255 255 / 0.14);
+    box-shadow: 0 0 0 1.5px #fff;
+  }
+  .et-avatar :global(.a) {
+    stroke: #fff;
+  }
+  .et-nama {
+    display: grid;
+    font-size: 0.72rem;
+    font-weight: 600;
+    line-height: 1.15;
+  }
+  .et-nama small {
+    font-size: 0.62rem;
+    font-weight: 400;
+    color: rgb(255 255 255 / 0.75);
+  }
+  .et-sampul {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 60% 50%;
+  }
+  .et-sampul + .et-teks {
+    background: linear-gradient(transparent, rgb(0 0 0 / 0.8) 40%);
+  }
+  .et-layar:has(.et-sampul) .et-bar,
+  .et-layar:has(.et-sampul) .et-kepala {
+    text-shadow: 0 1px 6px rgb(0 0 0 / 0.5);
+  }
+  .et-visual {
+    position: relative;
+    flex: 1;
+    display: grid;
+    place-items: center;
+  }
+  .et-angka {
+    position: absolute;
+    font-family: var(--font-display);
+    font-size: 8rem;
+    font-weight: 600;
+    letter-spacing: -0.08em;
+    line-height: 1;
+    color: rgb(255 255 255 / 0.07);
+  }
+  .et-visual :global(.et-ilus) {
+    color: #fff;
+  }
+  .et-visual :global(.et-ilus .a) {
+    stroke: #ff8a65;
+  }
+  .et-teks {
+    position: relative;
+    z-index: 2;
+    margin-top: auto;
+    display: grid;
+    gap: 0.4rem;
+    padding: 2.5rem 14px 18px;
+  }
+  .et-kicker {
+    width: fit-content;
+    padding: 0.2rem 0.55rem;
+    border-radius: var(--r-pill);
+    background: rgb(255 255 255 / 0.16);
+    font-size: 0.6rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  .et-slide-judul {
+    font-family: var(--font-display);
+    font-size: 1.3rem;
+    font-weight: 500;
+    line-height: 1.05;
+    letter-spacing: -0.04em;
+  }
+  .et-tap {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    margin-top: 0.3rem;
+    font-size: 0.66rem;
+    color: rgb(255 255 255 / 0.8);
+  }
+
+  /* --- Info kiri --- */
+  .et-info {
+    grid-area: 2 / 1;
+    padding-bottom: var(--s-10);
+    max-width: 22rem;
+  }
+  .et-info-item {
+    display: flex;
+    gap: var(--s-4);
+    align-items: flex-start;
+  }
+  .et-info-item[hidden] {
+    display: none;
+  }
+  .et-info-item.ganti > * {
+    animation: et-muncul 0.7s var(--ease-out) both;
+  }
+  .et-info-item.ganti > div {
+    animation-delay: 0.08s;
+  }
+  .et-no {
+    font-family: var(--font-display);
+    font-size: clamp(3rem, 2rem + 3vw, 4.5rem);
+    font-weight: 600;
+    letter-spacing: -0.06em;
+    line-height: 0.85;
+  }
+  .et-sejak {
+    font-size: var(--fs-caption);
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: rgb(255 255 255 / 0.75);
+  }
+  .et-nama-besar {
+    margin-top: 0.3rem;
+    font-size: clamp(1.6rem, 1.2rem + 1.2vw, 2.1rem);
+    line-height: 1;
+    letter-spacing: -0.04em;
+    color: #fff;
+  }
+  .et-desk {
+    margin-top: var(--s-2);
+    font-size: var(--fs-sm);
+    color: rgb(255 255 255 / 0.82);
+  }
+  .et-baca {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    min-height: 44px;
+    margin-top: var(--s-1);
+    font-size: var(--fs-sm);
+    font-weight: 600;
+    color: #fff;
+    text-decoration: underline;
+    text-decoration-color: rgb(255 255 255 / 0.35);
+    text-underline-offset: 4px;
+  }
+  .et-baca:hover {
+    text-decoration-color: #fff;
+  }
+
+  /* --- Kontrol kanan --- */
+  .et-bawah {
+    grid-area: 2 / 3;
+    display: grid;
+    justify-items: end;
+    gap: var(--s-4);
+    padding-bottom: var(--s-10);
+  }
+  .et-kontrol {
+    display: flex;
+    align-items: center;
+    gap: var(--s-3);
+  }
+  .et-tombol {
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    border: 1px solid rgb(255 255 255 / 0.35);
+    border-radius: 50%;
+    background: rgb(255 255 255 / 0.08);
+    color: #fff;
+    cursor: pointer;
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+    transition: background var(--t-fast) var(--ease), scale var(--t-fast) var(--ease);
+  }
+  .et-tombol:hover {
+    background: rgb(255 255 255 / 0.2);
+    scale: 1.06;
+  }
+  .et-tombol:active {
+    scale: 0.94;
+  }
+  .et-tombol :global(.et-kiri) {
+    rotate: 180deg;
+  }
+  .et-titik {
+    display: flex;
+  }
+  /* kotak sentuh 24×24, titik yang terlihat digambar di ::after */
+  .et-titik a {
+    display: grid;
+    place-items: center;
+    width: 24px;
+    height: 24px;
+    transition: width 0.35s var(--ease-out);
+  }
+  .et-titik a::after {
+    content: '';
+    width: 8px;
+    height: 8px;
+    border-radius: var(--r-pill);
+    background: rgb(255 255 255 / 0.35);
+    transition: width 0.35s var(--ease-out), background 0.35s var(--ease);
+  }
+  .et-titik a[aria-selected='true'] {
+    width: 40px;
+  }
+  .et-titik a[aria-selected='true']::after {
+    width: 26px;
+    background: #fff;
+  }
+  .et-cta {
+    background: #fff;
+    color: #0a0a0b;
+  }
+  .et-cta:hover {
+    background: #ececef;
+  }
+  .etalase :focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 3px;
+  }
+
+  @media (max-width: 899.98px) {
+    .etalase {
+      min-height: auto;
+    }
+    .et-isi {
+      grid-template-columns: 1fr;
+      grid-template-rows: auto;
+      gap: var(--s-5);
+    }
+    .et-tengah,
+    .et-info,
+    .et-bawah {
+      grid-area: auto / 1;
+    }
+    .et-tengah {
+      padding: var(--s-10) 0 var(--s-6);
+    }
+    .et-hp {
+      width: min(62vw, 260px);
+    }
+    .et-busur {
+      width: min(104vw, 500px);
+    }
+    .et-kata {
+      place-items: start center;
+      padding-top: 15rem;
+    }
+    .et-kata span {
+      font-size: calc(min(36vw, 230px) * 5 / max(5, var(--len, 5)));
+    }
+    .et-info {
+      padding-bottom: 0;
+      max-width: none;
+    }
+    .et-bawah {
+      justify-items: stretch;
+      padding-bottom: 0;
+    }
+    .et-kontrol {
+      justify-content: space-between;
+    }
+    .et-cta {
+      justify-content: center;
+    }
+  }
+
+  @keyframes et-huruf {
+    from { opacity: 0; transform: translateY(45%) rotate(6deg); filter: blur(8px); }
+  }
+  @keyframes et-muncul {
+    from { opacity: 0; transform: translateY(14px); }
+  }
+  @keyframes et-denyut {
+    70% { box-shadow: 0 0 0 8px transparent; }
+    100% { box-shadow: 0 0 0 0 transparent; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .et-layar, .et-hp, .et-latar { transition: none; }
+    .et-kata.ganti :global(i), .et-info-item.ganti > *, .et-titik-hidup { animation: none; }
+  }
+</style>

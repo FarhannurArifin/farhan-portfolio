@@ -1,0 +1,356 @@
+---
+/*
+  KARYA: tiap proyek tampil sebagai mockup nyata (jendela browser desktop + HP) dari screenshot asli.
+  HP bergeser pelan saat di-scroll (CSS scroll-driven; browser lama: diam). Baris berganti sisi di desktop.
+*/
+import KepalaBagian from '../KepalaBagian.astro';
+import Ikon from '../Ikon.astro';
+import TekIkon from '../TekIkon.astro';
+import { karya } from '../../content/situs';
+const domain = (u: string) => u.replace(/^https?:\/\//, '').replace(/\/$/, '');
+---
+<section id="karya" class="section terbalik" aria-labelledby="karya-judul">
+  <div class="container">
+    <KepalaBagian id="karya-judul" label={karya.label} judul={karya.judul} lead={karya.lead} />
+    <ol class="karya">
+      {karya.daftar.map((k, i) => (
+        <li class="proyek" data-muncul>
+          <p class="proyek__gema" aria-hidden="true" data-gema={i % 2 ? 1 : -1}>{`${k.judul} — `.repeat(8)}</p>
+          <div class:list={['mock', { 'mock--hp': k.hp }]} data-sorot-kartu data-sapu>
+            <div class="laptop mock__desktop">
+              <div class="laptop__layar">
+                <span class="laptop__kamera" aria-hidden="true"></span>
+                <div class="laptop__isi">
+                  <div class="browser" aria-hidden="true">
+                    <span class="browser__titik"><i></i><i></i><i></i></span>
+                    <span class="browser__url"><Ikon nama="kunci" ukuran={10} />{k.url ? domain(k.url) : k.label ?? (k.demo ? 'saku · demo konsep' : 'web app')}</span>
+                  </div>
+                  <img src={k.desktop} alt={`Tampilan desktop ${k.judul}`} width="1200" height="750" loading="lazy" decoding="async" />
+                </div>
+              </div>
+              <div class="laptop__alas" aria-hidden="true"><i></i></div>
+            </div>
+            {k.hp && (
+              <div class="mock__hp">
+                <span class="hp__tombol" aria-hidden="true"></span>
+                <div class="hp__layar">
+                  <span class="mock__poni" aria-hidden="true"></span>
+                  <img src={k.hp} alt={`Tampilan HP ${k.judul}`} width="520" height="1125" loading="lazy" decoding="async" />
+                </div>
+              </div>
+            )}
+          </div>
+          <div class="proyek__info">
+            <div class="proyek__kepala">
+              <span class="proyek__angka monumen" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+              <p class="proyek__no mono">{k.jenis}</p>
+            </div>
+            <h3 class="proyek__judul">
+              {k.logo && <span class="proyek__logo" style={`--logo:url(${k.logo})`} aria-hidden="true"></span>}
+              {k.judul}
+            </h3>
+            <p class="proyek__isi">{k.isi}</p>
+            <ul class="proyek__tek" aria-label="Teknologi">{k.teknologi.map((t) => <li><TekIkon nama={t} />{t}</li>)}</ul>
+            {k.url ? (
+              <a class="btn btn--ghost proyek__tautan" href={k.url} target="_blank" rel="noopener">
+                Visit {domain(k.url)} <Ikon nama="luar" ukuran={16} />
+              </a>
+            ) : (
+              <p class="proyek__catatan">{k.catatanTautan}</p>
+            )}
+          </div>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
+
+<style>
+  .karya {
+    list-style: none;
+    display: grid;
+    gap: clamp(4rem, 3rem + 4vw, 7rem);
+  }
+  /* Teks gema raksasa di belakang mockup, bergeser mengikuti scroll (gaya Villainy) */
+  .proyek__gema {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    z-index: 0;
+    margin: 0;
+    width: max-content;
+    translate: -50% -50%;
+    font-family: var(--font-mono);
+    font-weight: 500;
+    font-size: clamp(3rem, 1.5rem + 6vw, 7.5rem);
+    line-height: 1;
+    letter-spacing: -0.04em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    color: rgb(var(--rgb-teks) / 0.045);
+    pointer-events: none;
+    user-select: none;
+  }
+  .proyek > :not(.proyek__gema) {
+    position: relative;
+    z-index: 1;
+  }
+  .proyek {
+    position: relative;
+    display: grid;
+    gap: var(--s-7);
+    align-items: center;
+  }
+  /* --- Mockup: panggung bercahaya + laptop + iPhone --- */
+  .mock {
+    position: relative;
+    padding: clamp(1.5rem, 0.8rem + 3vw, 3.25rem) clamp(1rem, 0.5rem + 2.5vw, 2.75rem) clamp(1.25rem, 0.8rem + 2vw, 2.5rem);
+    border-radius: 24px;
+    border: 1px solid var(--c-line);
+    background:
+      radial-gradient(70% 60% at 50% 35%, rgb(var(--rgb-teks) / 0.09), transparent 70%),
+      var(--c-obsidian);
+    overflow: hidden;
+  }
+  .mock--hp {
+    padding-right: clamp(3.25rem, 1.8rem + 8vw, 7.5rem);
+  }
+  .mock__desktop {
+    filter: drop-shadow(0 28px 40px rgb(0 0 0 / 0.45));
+  }
+  /* Layar laptop: bezel hitam, sudut atas membulat, kamera kecil */
+  .laptop__layar {
+    position: relative;
+    padding: 2.4% 2.4% 1.6%;
+    border-radius: clamp(10px, 0.5rem + 0.6vw, 18px) clamp(10px, 0.5rem + 0.6vw, 18px) 4px 4px;
+    background: #050506;
+    box-shadow: inset 0 0 0 1px #2c2c30, 0 0 0 1px #3a3a3f;
+  }
+  .laptop__kamera {
+    position: absolute;
+    top: 0.9%;
+    left: 50%;
+    width: 5px;
+    height: 5px;
+    translate: -50% 0;
+    border-radius: 50%;
+    background: #1c2230;
+    box-shadow: inset 0 0 0 1px #2e3648;
+  }
+  .laptop__isi {
+    overflow: hidden;
+    border-radius: 3px;
+    background: #fff;
+  }
+  .laptop__isi img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    object-position: top;
+  }
+  /* Bilah browser bergaya Safari: tiga titik warna + kolom alamat */
+  .browser {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: 8px;
+    height: clamp(18px, 0.8rem + 0.9vw, 30px);
+    padding-inline: clamp(6px, 0.3rem + 0.5vw, 12px);
+    background: #1e1e21;
+    border-bottom: 1px solid #2c2c30;
+  }
+  .browser::after { content: ''; width: 34px; }
+  .browser__titik { display: flex; gap: 5px; }
+  .browser__titik i {
+    width: clamp(5px, 0.2rem + 0.3vw, 9px);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: #ff5f57;
+  }
+  .browser__titik i:nth-child(2) { background: #febc2e; }
+  .browser__titik i:nth-child(3) { background: #28c840; }
+  .browser__url {
+    justify-self: center;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    max-width: 100%;
+    padding: 2px 14px;
+    border-radius: 6px;
+    background: #2c2c30;
+    color: #c9c9cf;
+    font-size: clamp(8px, 0.4rem + 0.35vw, 12px);
+    letter-spacing: 0;
+    white-space: nowrap;
+    overflow: hidden;
+  }
+  /* Alas laptop: aluminium dengan cekungan pembuka */
+  .laptop__alas {
+    position: relative;
+    height: clamp(8px, 0.3rem + 0.7vw, 16px);
+    margin-inline: -7%;
+    border-radius: 2px 2px 14px 14px / 2px 2px 10px 10px;
+    background: linear-gradient(180deg, #d9dade 0%, #b4b6bc 45%, #8c8e94 100%);
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.7);
+  }
+  .laptop__alas i {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: 15%;
+    height: 45%;
+    translate: -50% 0;
+    border-radius: 0 0 8px 8px;
+    background: linear-gradient(180deg, #9a9ca2, #c4c6cb);
+  }
+  /* iPhone: bingkai titanium, tombol samping, Dynamic Island */
+  .mock__hp {
+    position: absolute;
+    right: clamp(0.75rem, 0.4rem + 1.5vw, 1.75rem);
+    bottom: clamp(0.9rem, 0.5rem + 1.6vw, 2rem);
+    width: clamp(5.5rem, 3rem + 11vw, 10.5rem);
+    aspect-ratio: 9 / 19.5;
+    padding: 3px;
+    border-radius: clamp(16px, 1rem + 1.2vw, 30px);
+    background: linear-gradient(135deg, #8d8e93, #3f4044 35%, #6b6c71 65%, #2e2f33);
+    box-shadow: 0 30px 50px -12px rgb(0 0 0 / 0.6), 0 0 0 1px rgb(0 0 0 / 0.5);
+    transition: translate var(--t-slow) var(--ease-out);
+  }
+  .hp__tombol,
+  .mock__hp::before,
+  .mock__hp::after {
+    content: '';
+    position: absolute;
+    width: 2px;
+    border-radius: 2px;
+    background: #5d5e63;
+  }
+  .mock__hp::before { left: -2px; top: 22%; height: 9%; }
+  .mock__hp::after { left: -2px; top: 33%; height: 9%; }
+  .hp__tombol { right: -2px; top: 27%; height: 13%; }
+  .hp__layar {
+    position: relative;
+    height: 100%;
+    padding: 3px;
+    border-radius: calc(clamp(16px, 1rem + 1.2vw, 30px) - 3px);
+    background: #000;
+  }
+  .mock__hp img {
+    width: 100%;
+    height: 100%;
+    border-radius: calc(clamp(16px, 1rem + 1.2vw, 30px) - 6px);
+    object-fit: cover;
+    object-position: top;
+  }
+  .mock__poni {
+    position: absolute;
+    z-index: 1;
+    top: 3.2%;
+    left: 50%;
+    width: 32%;
+    height: 3.6%;
+    translate: -50% 0;
+    border-radius: 999px;
+    background: #000;
+  }
+  .mock:hover .mock__hp {
+    translate: 0 -8px;
+  }
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .mock__hp {
+        animation: hp-naik linear both;
+        animation-timeline: view();
+        animation-range: entry 0% cover 60%;
+      }
+    }
+  }
+  @keyframes hp-naik {
+    from { transform: translateY(40px); }
+    to { transform: translateY(0); }
+  }
+  /* --- Info --- */
+  .proyek__kepala {
+    display: flex;
+    align-items: flex-end;
+    gap: var(--s-4);
+    padding-bottom: var(--s-4);
+    border-bottom: 1px solid var(--c-line-2);
+  }
+  .proyek__angka {
+    font-size: clamp(4rem, 2.5rem + 5vw, 7rem);
+  }
+  .proyek__no {
+    padding-bottom: 0.4rem;
+    color: var(--c-pearl);
+  }
+  .proyek__judul {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin-top: var(--s-5);
+    font-size: var(--fs-heading-lg);
+  }
+  .proyek__logo {
+    flex: none;
+    width: 0.8em;
+    height: 0.86em;
+    background: currentColor;
+    -webkit-mask: var(--logo) center / contain no-repeat;
+    mask: var(--logo) center / contain no-repeat;
+  }
+  .proyek__isi {
+    margin-top: var(--s-4);
+    max-width: 46ch;
+    font-size: var(--fs-lg);
+    color: var(--c-mist);
+  }
+  .proyek__tek {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-top: var(--s-5);
+  }
+  /* Chip teknologi: logo + nama */
+  .proyek__tek li {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.35rem 0.7rem;
+    border: 1px solid var(--c-line-2);
+    border-radius: 999px;
+    background: rgb(var(--rgb-teks) / 0.05);
+    font-size: var(--fs-caption);
+    font-weight: 500;
+    color: var(--c-pearl);
+  }
+  .proyek__tek :global(svg) {
+    flex: none;
+    color: var(--c-bone);
+  }
+  .proyek__tautan {
+    margin-top: var(--s-6);
+  }
+  .proyek__catatan {
+    margin-top: var(--s-6);
+    font-family: var(--font-mono);
+    text-transform: uppercase;
+    font-size: var(--fs-caption);
+    color: var(--c-fog);
+  }
+  @media (min-width: 900px) {
+    .proyek {
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.65fr);
+      gap: var(--s-10);
+    }
+    .proyek:nth-child(even) {
+      grid-template-columns: minmax(0, 0.65fr) minmax(0, 1.35fr);
+    }
+    .proyek:nth-child(even) .mock {
+      order: 2;
+    }
+  }
+</style>

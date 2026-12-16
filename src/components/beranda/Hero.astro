@@ -1,0 +1,93 @@
+---
+/*
+  HERO — bersih & profesional: nama monumen selebar layar, satu kalimat posisi,
+  satu paragraf pendek, dua tombol. Tanpa foto dan tanpa hiasan kecil.
+  Bagian ini selalu gelap di kedua tema. Judul (elemen LCP) tidak dianimasikan.
+*/
+import Sorot from '../Sorot.astro';
+import Ikon from '../Ikon.astro';
+import { hero, situs } from '../../content/situs';
+---
+<section class="hero selalu-gelap" aria-labelledby="hero-judul">
+  <div class="hero__aura" aria-hidden="true"></div>
+  <div class="container">
+    <h1 id="hero-judul" class="hero__nama">
+      <span class="monumen hero__monumen">{situs.nama.split(' ').map((k, i, a) => <span>{k}{i < a.length - 1 ? ' ' : ''}</span>)}</span>
+    </h1>
+    <div class="hero__grid">
+      <p class="hero__judul"><Sorot teks={hero.judul} /></p>
+      <div class="hero__kanan">
+        <p class="hero__sub">{hero.sub}</p>
+        <div class="hero__cta" data-hero>
+          <a href="#karya" class="btn btn--primary btn--lg">{hero.cta} <span class="btn__panah" aria-hidden="true">→</span></a>
+          <a href={situs.whatsapp} class="btn btn--ghost btn--lg" target="_blank" rel="noopener"><Ikon nama="wa" ukuran={18} />{hero.ctaKedua}</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero {
+    position: relative;
+    padding-top: clamp(6.5rem, 5rem + 5vw, 9rem);
+    padding-bottom: var(--s-12);
+    overflow: clip;
+  }
+  .hero__aura {
+    position: absolute;
+    inset: -10% -10% 0;
+    background: var(--grad-aura);
+    pointer-events: none;
+    /* tepi atas memudar supaya menyambung mulus dengan bagian bawah foto pembuka */
+    -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 35%);
+    mask-image: linear-gradient(180deg, transparent 0%, #000 35%);
+  }
+  .hero__nama {
+    display: grid;
+  }
+  .hero__monumen {
+    display: grid;
+    /* "FARHANNUR" (kata terpanjang) memenuhi lebar kontainer */
+    font-size: min(21.6vw, 17rem);
+  }
+  .hero__monumen span:nth-child(2) {
+    justify-self: end;
+  }
+  .hero__grid {
+    position: relative;
+    display: grid;
+    gap: var(--s-8);
+    margin-top: var(--s-12);
+    padding-top: var(--s-8);
+    border-top: 1px solid var(--c-line);
+  }
+  .hero__judul {
+    font-family: var(--font-display);
+    font-size: var(--fs-heading-lg);
+    font-weight: 500;
+    line-height: 1;
+    letter-spacing: -0.04em;
+    max-width: 16ch;
+    text-wrap: balance;
+  }
+  .hero__sub {
+    max-width: 46ch;
+    font-size: var(--fs-body-lg);
+    line-height: 1.5;
+    color: var(--c-mist);
+  }
+  .hero__cta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s-3);
+    margin-top: var(--s-8);
+  }
+  @media (min-width: 900px) {
+    .hero__grid {
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+      align-items: end;
+      gap: var(--s-12);
+    }
+  }
+</style>

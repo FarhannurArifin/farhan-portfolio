@@ -1,0 +1,11 @@
+# Konfigurasi Cloudflare Pages (proyek: farhanarifin). Dipakai otomatis oleh "wrangler pages deploy".
+name = "farhanarifin"
+pages_build_output_dir = "dist"
+compatibility_date = "2026-12-01"
+
+# Database guestbook (komentar pengunjung)
+[[d1_databases]]
+binding = "DB"
+database_name = "farhan-guestbook"
+database_id = "69c3e04d-cc3b-453a-9eab-072d4dea474a"
+migrations_dir = "migrations"

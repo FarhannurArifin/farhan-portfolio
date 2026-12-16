@@ -1,0 +1,57 @@
+---
+/*
+  Set ikon situs — digambar sendiri (bukan dari Flaticon/Canva, jadi tanpa urusan lisensi/atribusi).
+  Gaya tetap: kotak 24×24, garis 1,6 px, ujung membulat, tanpa isian. Warna mengikuti `currentColor`.
+*/
+interface Props { nama: string; ukuran?: number; class?: string }
+const { nama, ukuran = 20, class: kelas } = Astro.props;
+
+const ikon: Record<string, string> = {
+  jam: '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',
+  akun: '<circle cx="12" cy="8.5" r="3.5"/><path d="M5 19.5c.8-3.2 3.6-5 7-5s6.2 1.8 7 5"/><path d="M4 4l16 16"/>',
+  kunci: '<rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/><path d="M12 14.5v2"/>',
+  perisai: '<path d="M12 3.5l7 2.8v5.4c0 4.3-2.9 7.4-7 8.8-4.1-1.4-7-4.5-7-8.8V6.3z"/><path d="M9 12l2 2 4-4"/>',
+  skor: '<path d="M4.5 16.5a7.5 7.5 0 1 1 15 0"/><path d="M12 16.5l3.5-4.5"/><path d="M4.5 20h15"/>',
+  senyum: '<circle cx="12" cy="12" r="8.5"/><path d="M8.5 14c.9 1.3 2.1 2 3.5 2s2.6-.7 3.5-2"/><path d="M9 9.5h.01M15 9.5h.01"/>',
+  gelombang: '<path d="M3 9.5c1.5-1.5 3-1.5 4.5 0s3 1.5 4.5 0 3-1.5 4.5 0 3 1.5 4.5 0"/><path d="M3 15c1.5-1.5 3-1.5 4.5 0s3 1.5 4.5 0 3-1.5 4.5 0 3 1.5 4.5 0"/>',
+  centang: '<path d="M5 12.5l4.5 4.5L19 7.5"/>',
+  kalender: '<rect x="4" y="5.5" width="16" height="14.5" rx="2.5"/><path d="M4 10h16M9 3.5v4M15 3.5v4"/>',
+  dokumen: '<path d="M7 3.5h7l4.5 4.5v12.5H7z"/><path d="M14 3.5V8h4.5M10 13h5.5M10 16.5h5.5"/>',
+  telepon: '<path d="M6.6 4.5h2.6l1.3 3.6-1.8 1.2a10 10 0 0 0 4.9 5l1.2-1.8 3.7 1.3v2.6a1.8 1.8 0 0 1-2 1.8A14.5 14.5 0 0 1 4.8 6.5a1.8 1.8 0 0 1 1.8-2z"/>',
+  matahari: '<circle cx="12" cy="12" r="3.8"/><path d="M12 2.8v2M12 19.2v2M21.2 12h-2M4.8 12h-2M18.5 5.5l-1.4 1.4M6.9 17.1l-1.5 1.4M18.5 18.5l-1.4-1.4M6.9 6.9L5.5 5.5"/>',
+  bulan: '<path d="M19.5 14.6A7.8 7.8 0 0 1 9.4 4.5a7.8 7.8 0 1 0 10.1 10.1z"/>',
+  langkah: '<path d="M4 18.5h5v-4.5h5V9.5h5.5V5"/>',
+  tanya: '<circle cx="12" cy="12" r="8.5"/><path d="M9.6 9.6a2.5 2.5 0 1 1 3.4 2.3c-.6.3-1 .8-1 1.5v.3"/><path d="M12 16.8h.01"/>',
+  menu: '<path d="M4.5 9h15M4.5 15h15"/>',
+  atas: '<path d="M12 19V5M6.5 10.5L12 5l5.5 5.5"/>',
+  orang: '<circle cx="12" cy="8.5" r="3.5"/><path d="M5 19.5c.8-3.2 3.6-5 7-5s6.2 1.8 7 5"/>',
+  jendela: '<rect x="3.5" y="5" width="17" height="14" rx="2.5"/><path d="M3.5 9h17M6.5 7h.01M8.8 7h.01"/>',
+  kamera: '<path d="M4 8.5a2 2 0 0 1 2-2h2l1.5-2h5L16 6.5h2a2 2 0 0 1 2 2V17a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/><circle cx="12" cy="12.5" r="3.5"/>',
+  pesan: '<path d="M4.5 6.5a2 2 0 0 1 2-2h11a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H10l-4 3.5v-3.5h0a2 2 0 0 1-1.5-2z"/>',
+  wa: '<path d="M5 19l1.1-3.6A7.5 7.5 0 1 1 9 18.3z"/><path d="M9.5 9.2c0 2.6 2.3 5 5 5l1-1.3-1.8-.9-.8.8c-.9-.4-1.6-1.1-2-2l.8-.8-.9-1.8z"/>',
+  email: '<rect x="3.5" y="5.5" width="17" height="13" rx="2.5"/><path d="M4.5 7l7.5 6 7.5-6"/>',
+  ig: '<rect x="4" y="4" width="16" height="16" rx="4.5"/><circle cx="12" cy="12" r="3.6"/><path d="M16.8 7.2h.01"/>',
+  luar: '<path d="M9 5.5H6.5a1 1 0 0 0-1 1v11a1 1 0 0 0 1 1h11a1 1 0 0 0 1-1V15"/><path d="M13 5.5h5.5V11M18.5 5.5L11 13"/>',
+  putar: '<path d="M8 5.5v13l10.5-6.5z"/>',
+  tutup: '<path d="M6 6l12 12M18 6L6 18"/>',
+  jeda: '<path d="M9 6v12M15 6v12"/>',
+  toga: '<path d="M2.5 9.5L12 5l9.5 4.5L12 14z"/><path d="M6.5 11.5v4c1.5 1.6 3.4 2.4 5.5 2.4s4-.8 5.5-2.4v-4"/><path d="M21.5 9.5v5"/>',
+  github: '<path d="M9 19c-4 1.3-4-2-5.5-2.5M14.5 21v-3.2a2.8 2.8 0 0 0-.8-2.2c2.6-.3 5.3-1.3 5.3-5.8a4.5 4.5 0 0 0-1.2-3.1 4.2 4.2 0 0 0-.1-3.1s-1-.3-3.3 1.2a11.4 11.4 0 0 0-6 0C6.1 3.3 5.1 3.6 5.1 3.6a4.2 4.2 0 0 0-.1 3.1 4.5 4.5 0 0 0-1.2 3.1c0 4.5 2.7 5.5 5.3 5.8a2.8 2.8 0 0 0-.8 2.2V21"/>',
+  web: '<circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.3 2.4 3.5 5.2 3.5 8.5s-1.2 6.1-3.5 8.5c-2.3-2.4-3.5-5.2-3.5-8.5S9.7 5.9 12 3.5z"/>',
+  panah: '<path d="M5 12h14M13.5 6.5L19 12l-5.5 5.5"/>',
+};
+const isi = ikon[nama] ?? '';
+---
+<svg
+  class:list={['ikon', kelas]}
+  width={ukuran}
+  height={ukuran}
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.6"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  aria-hidden="true"
+  set:html={isi}
+/>

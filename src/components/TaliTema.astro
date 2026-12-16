@@ -1,0 +1,156 @@
+---
+/*
+  Tombol ganti tema berbentuk TALI LAMPU.
+  - Mouse/jari: tarik bandul ke bawah lalu lepas → tema berganti, tali memantul seperti pegas.
+    Ketuk/klik biasa juga berfungsi.
+  - Keyboard/pembaca layar: tombol biasa (Enter/Spasi), status lewat aria-pressed.
+  Logika ada di src/scripts/tema.ts.
+*/
+import Ikon from './Ikon.astro';
+interface Props { varian?: 'tali' | 'knop' }
+const { varian = 'tali' } = Astro.props;
+---
+<button class:list={['tali', `tali--${varian}`]} type="button" data-tali aria-pressed="false" aria-label="Mode terang">
+  <span class="tali__ayun" aria-hidden="true">
+    {varian === 'tali' && <span class="tali__benang"></span>}
+    <span class="tali__bandul">
+      <Ikon nama="bulan" ukuran={14} class="tali__bulan" />
+      <Ikon nama="matahari" ukuran={14} class="tali__matahari" />
+    </span>
+  </span>
+  {varian === 'tali' && <span class="tali__petunjuk" aria-hidden="true">Tarik</span>}
+</button>
+
+<style>
+  .tali {
+    --tarik: 0px;
+    position: relative;
+    flex: none;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    cursor: grab;
+    touch-action: none; /* tarik ke bawah tidak menggulir halaman */
+    -webkit-user-select: none;
+    user-select: none;
+  }
+  .tali:active {
+    cursor: grabbing;
+  }
+  .tali:focus-visible {
+    outline-offset: 0;
+    border-radius: var(--r-pill);
+  }
+  .tali__ayun {
+    position: absolute;
+    inset: 0;
+    transform-origin: 50% -24px; /* berayun dari atas layar */
+    animation: tali-sapa 2.4s var(--ease-out) 1.2s 1 both;
+  }
+  .tali:hover .tali__ayun {
+    animation: tali-ayun 1.6s var(--ease-out) 1;
+  }
+  /* Benang: dari tepi atas layar sampai bandul */
+  .tali__benang {
+    position: absolute;
+    left: 50%;
+    top: -24px;
+    width: 1.5px;
+    height: calc(30px + var(--tarik));
+    margin-left: -0.75px;
+    background: linear-gradient(to bottom, transparent, var(--c-mist) 40%);
+  }
+  .tali__bandul {
+    position: absolute;
+    left: 50%;
+    top: 6px;
+    display: grid;
+    place-items: center;
+    width: 30px;
+    height: 30px;
+    margin-left: -15px;
+    border-radius: 50%;
+    border: 1px solid var(--c-line-2);
+    background: var(--c-obsidian);
+    color: var(--c-pearl);
+    translate: 0 var(--tarik);
+    box-shadow: var(--shadow-float);
+    transition: background-color var(--t-base) var(--ease), color var(--t-base) var(--ease),
+      box-shadow var(--t-base) var(--ease), border-color var(--t-base) var(--ease);
+  }
+  .tali:hover .tali__bandul,
+  .tali.ditarik .tali__bandul {
+    border-color: rgb(var(--rgb-aksen) / 0.7);
+    color: var(--c-aksen);
+    box-shadow: 0 0 0 4px rgb(var(--rgb-aksen) / 0.12), var(--shadow-float);
+  }
+  .tali__bandul :global(.ikon) {
+    grid-area: 1 / 1;
+    transition: opacity 0.4s var(--ease), rotate 0.6s var(--ease-out), scale 0.6s var(--ease-out);
+  }
+  /* Gelap: tampil bulan. Terang: tampil matahari */
+  .tali__bandul :global(.tali__matahari) {
+    opacity: 0;
+    rotate: -90deg;
+    scale: 0.5;
+  }
+  :global([data-tema='terang']) .tali__bandul :global(.tali__matahari) {
+    opacity: 1;
+    rotate: 0deg;
+    scale: 1;
+  }
+  :global([data-tema='terang']) .tali__bandul :global(.tali__bulan) {
+    opacity: 0;
+    rotate: 90deg;
+    scale: 0.5;
+  }
+  .tali__petunjuk {
+    position: absolute;
+    top: calc(100% + 4px + var(--tarik));
+    left: 50%;
+    translate: -50% 0;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--c-mist);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s var(--ease);
+  }
+  @media (hover: hover) {
+    .tali:hover .tali__petunjuk {
+      opacity: 1;
+    }
+  }
+  .tali.ditarik .tali__petunjuk {
+    opacity: 0;
+  }
+
+  /* Varian knop (di dok bawah HP & rel kiri desktop): bandul saja, tanpa tali */
+  .tali--knop .tali__ayun,
+  .tali--knop:hover .tali__ayun {
+    animation: none;
+  }
+  .tali--knop .tali__bandul {
+    top: 7px;
+  }
+
+  @keyframes tali-sapa {
+    0% { rotate: 0deg; }
+    20% { rotate: 7deg; }
+    45% { rotate: -4deg; }
+    70% { rotate: 2deg; }
+    100% { rotate: 0deg; }
+  }
+  @keyframes tali-ayun {
+    0% { rotate: 0deg; }
+    25% { rotate: -5deg; }
+    55% { rotate: 3deg; }
+    80% { rotate: -1deg; }
+    100% { rotate: 0deg; }
+  }
+</style>

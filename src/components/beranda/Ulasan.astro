@@ -1,0 +1,428 @@
+---
+/*
+  ULASAN: komentar asli dari guestbook (/api/komentar) ditampilkan seperti papan ulasan.
+  - Bagian "terbalik" (kertas terang di mode gelap) dengan tepi blok piksel yang larut saat di-scroll.
+  - Cakram + cincin teks yang berputar mengikuti scroll; angka di tengah = jumlah ulasan sungguhan.
+  - Kartu bergaya log terminal; masuk dengan sapuan diagonal. Banyak ulasan (≥ 5) → dua baris berjalan.
+  Isi diambil & dipasang oleh src/scripts/ulasan.ts (selalu textContent, tidak pernah HTML).
+  Tidak ada ulasan contoh/karangan: kalau kosong, yang tampil hanya ajakan menulis.
+*/
+import KepalaBagian from '../KepalaBagian.astro';
+import Piksel from '../Piksel.astro';
+import Ikon from '../Ikon.astro';
+import { ulasan } from '../../content/situs';
+
+const cincin = [
+  { r: 186, teks: ulasan.cincin.repeat(3), ukuran: 15 },
+  { r: 150, teks: ulasan.cincin.repeat(2), ukuran: 13.5 },
+  { r: 117, teks: ulasan.cincin.repeat(2), ukuran: 12 },
+];
+---
+<section id="ulasan" class="ulasan terbalik" aria-labelledby="ulasan-judul" data-ulasan>
+  <div class="container ulasan__isi">
+    <div class="ulasan__kepala">
+      <KepalaBagian id="ulasan-judul" label={ulasan.label} judul={ulasan.judul} lead={ulasan.lead} />
+      <div class="cakram" aria-hidden="true">
+        <svg viewBox="0 0 400 400" class="cakram__svg">
+          <defs>
+            {cincin.map((c, i) => (
+              <path id={`cincin-${i}`} d={`M200,200 m-${c.r},0 a${c.r},${c.r} 0 1,1 ${c.r * 2},0 a${c.r},${c.r} 0 1,1 -${c.r * 2},0`} />
+            ))}
+          </defs>
+          {cincin.map((c, i) => (
+            <g class="cakram__cincin" data-cincin={i % 2 ? -1 : 1}>
+              <text font-size={c.ukuran} textLength={Math.floor(2 * Math.PI * c.r) - 4} lengthAdjust="spacing">
+                <textPath href={`#cincin-${i}`}>{c.teks}</textPath>
+              </text>
+            </g>
+          ))}
+          <circle class="cakram__isi" cx="200" cy="200" r="86" />
+        </svg>
+        <div class="cakram__angka">
+          <span class="cakram__nilai" data-ulasan-total>--</span>
+          <span class="cakram__label mono">Komentar</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="papan" role="region" aria-label="Daftar komentar pengunjung">
+      <div class="papan__bar mono" aria-hidden="true">
+        <span><i class="papan__titik"></i>Komentar terbaru</span>
+        <span class="papan__garis"></span>
+        <span data-ulasan-baris>memuat…</span>
+      </div>
+      <ol class="papan__daftar" data-ulasan-daftar aria-live="polite">
+        <li class="u-kartu u-kartu--muat" aria-hidden="true"><i></i><i></i><i></i></li>
+      </ol>
+      <p class="papan__gagal mono" data-ulasan-gagal hidden>{ulasan.gagal}</p>
+      <a class="papan__ajak" href="#guestbook" data-kursor="tempel">
+        <span class="papan__ajak-teks">
+          <span class="mono">&gt; {ulasan.ajak}</span>
+          <span class="papan__ajak-ket">{ulasan.ajakKet}</span>
+        </span>
+        <Ikon nama="panah" ukuran={20} />
+      </a>
+    </div>
+  </div>
+  <Piksel posisi="bawah" seed={23} />
+</section>
+
+<style>
+  .ulasan {
+    position: relative;
+    /* ruang untuk tepi piksel: 3 baris kotak selebar 1/32 layar */
+    padding-top: calc(var(--section-y) * 0.6);
+    padding-bottom: calc(100vw / 32 * 3 + var(--section-y) * 0.6);
+    overflow: clip;
+  }
+  .ulasan__isi {
+    position: relative;
+    z-index: 2;
+  }
+  .ulasan__kepala {
+    display: grid;
+    gap: var(--s-8);
+    align-items: center;
+  }
+  .ulasan__kepala :global(.kepala) {
+    margin-bottom: 0;
+  }
+  @media (min-width: 900px) {
+    .ulasan__kepala {
+      grid-template-columns: 1fr minmax(0, 26rem);
+    }
+  }
+
+  /* --- Cakram dengan cincin teks berputar --- */
+  .cakram {
+    position: relative;
+    width: min(100%, 26rem);
+    aspect-ratio: 1;
+    justify-self: center;
+    margin-block: calc(var(--s-8) * -0.5) var(--s-5);
+  }
+  .cakram__svg {
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+  }
+  .cakram__cincin text {
+    font-family: var(--font-mono);
+    font-weight: 500;
+    fill: var(--c-mist);
+    letter-spacing: 0.02em;
+  }
+  .cakram__cincin:first-of-type text {
+    fill: var(--c-bone);
+  }
+  .cakram__isi {
+    fill: var(--c-bone);
+  }
+  .cakram__angka {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-content: center;
+    justify-items: center;
+    gap: 0.15rem;
+    color: var(--c-void);
+    pointer-events: none;
+  }
+  .cakram__nilai {
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: clamp(3rem, 2rem + 3vw, 4.25rem);
+    line-height: 0.9;
+    letter-spacing: -0.05em;
+    font-variant-numeric: tabular-nums;
+  }
+  .cakram__label {
+    font-size: 0.6875rem;
+    letter-spacing: 0.08em;
+    color: color-mix(in srgb, var(--c-void) 72%, var(--c-bone));
+  }
+  .cakram__label::before {
+    content: '';
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    margin-right: 6px;
+    vertical-align: 1px;
+    border-radius: 50%;
+    background: var(--c-aksen);
+  }
+  :global(:root:not([data-tema='terang'])) .cakram__label::before {
+    background: #ff6436;
+  }
+
+  /* --- Papan: bingkai log terminal --- */
+  .papan {
+    margin-top: var(--kepala-jarak);
+    border: 1px dashed var(--c-line-2);
+    background: var(--c-graphite);
+  }
+  .papan__bar {
+    display: flex;
+    align-items: center;
+    gap: var(--s-4);
+    padding: var(--s-4) var(--s-5);
+    border-bottom: 1px dashed var(--c-line-2);
+    color: var(--c-mist);
+    font-size: 0.75rem;
+    letter-spacing: 0.04em;
+  }
+  .papan__bar > span:first-child {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--s-2);
+    color: var(--c-bone);
+  }
+  .papan__titik {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--c-aksen);
+    animation: kedip 1.6s steps(2, jump-none) infinite;
+  }
+  @keyframes kedip {
+    50% {
+      opacity: 0.25;
+    }
+  }
+  .papan__garis {
+    flex: 1;
+    border-top: 1px dotted var(--c-line-2);
+  }
+  @media (max-width: 599.98px) {
+    :global(.papan__baru) {
+      display: none;
+    }
+  }
+
+  .papan__daftar {
+    list-style: none;
+    margin: 0;
+    padding: var(--s-5);
+    display: grid;
+    gap: var(--s-4);
+  }
+  @media (min-width: 700px) {
+    .papan__daftar {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (min-width: 1100px) {
+    .papan__daftar {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+  /* Kalau ulasan sedikit, kartu dibuat lebih lebar supaya papan tidak terasa kosong */
+  .papan__daftar[data-jumlah='1'] {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  @media (min-width: 1100px) {
+    .papan__daftar[data-jumlah='2'] {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  /* Banyak ulasan → dua baris berjalan berlawanan arah (dibuat oleh ulasan.ts) */
+  .papan__daftar.jalan {
+    display: block;
+    padding-inline: 0;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+  }
+  :global(.papan__rel) {
+    display: flex;
+    gap: var(--s-4);
+    width: max-content;
+    animation: rel-jalan var(--durasi, 60s) linear infinite;
+  }
+  :global(.papan__rel + .papan__rel) {
+    margin-top: var(--s-4);
+    animation-direction: reverse;
+  }
+  :global(.papan__rel .u-kartu) {
+    width: min(22rem, 78vw);
+  }
+  .papan__daftar.jalan:hover :global(.papan__rel),
+  .papan__daftar.jalan:focus-within :global(.papan__rel) {
+    animation-play-state: paused;
+  }
+  @keyframes rel-jalan {
+    to {
+      translate: -50% 0;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .papan__daftar.jalan {
+      overflow-x: auto;
+    }
+    :global(.papan__rel) {
+      animation: none;
+    }
+  }
+
+  /* --- Kartu ulasan --- */
+  :global(.u-kartu) {
+    position: relative;
+    display: grid;
+    gap: var(--s-4);
+    align-content: start;
+    padding: var(--s-5);
+    border: 1px solid var(--c-line);
+    background: var(--c-void);
+    transition: border-color var(--t-base) var(--ease), background-color var(--t-base) var(--ease);
+  }
+  :global(.u-kartu:hover) {
+    border-color: var(--c-line-2);
+    background: var(--c-obsidian);
+  }
+  :global(.u-kartu__baris) {
+    display: flex;
+    align-items: baseline;
+    gap: var(--s-2);
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    color: var(--c-mist);
+    white-space: nowrap;
+    min-width: 0;
+  }
+  :global(.u-kartu__av) {
+    --uk: 30px;
+    align-self: center;
+    font-family: var(--font-display);
+  }
+  :global(.u-kartu__baris:has(.u-kartu__av)) {
+    align-items: center;
+  }
+  :global(.u-kartu__no) {
+    color: var(--c-aksen);
+  }
+  :global(.u-kartu__nama) {
+    color: var(--c-bone);
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  :global(.u-kartu__titik) {
+    flex: 1;
+    min-width: 1rem;
+    border-bottom: 1px dotted var(--c-line-2);
+    translate: 0 -0.25em;
+    transform-origin: left;
+    transition: scale 0.6s var(--ease-out);
+  }
+  :global(.u-kartu:hover .u-kartu__titik) {
+    scale: 1.04 1;
+  }
+  :global(.u-kartu__isi) {
+    margin: 0;
+    font-size: var(--fs-lg);
+    line-height: 1.45;
+    letter-spacing: -0.015em;
+    color: var(--c-bone);
+    overflow-wrap: anywhere;
+  }
+  :global(.u-kartu__isi::before) {
+    content: '“';
+    color: var(--c-mist);
+  }
+  :global(.u-kartu__isi::after) {
+    content: '”';
+    color: var(--c-mist);
+  }
+  .papan__daftar[data-jumlah='1'] :global(.u-kartu__isi) {
+    font-size: clamp(1.5rem, 1.1rem + 1.6vw, 2.25rem);
+    line-height: 1.2;
+    letter-spacing: -0.03em;
+  }
+  :global(.u-kartu.baru) {
+    border-color: var(--c-aksen);
+  }
+
+  /* Masuk: sapuan diagonal + sedikit miring (gaya Villainy), berurutan */
+  @media (prefers-reduced-motion: no-preference) {
+    :global(.js .u-kartu.siap) {
+      clip-path: polygon(0 60%, 100% 30%, 100% 100%, 0 100%);
+      translate: 0 2.5rem;
+      rotate: -2.5deg;
+      opacity: 0;
+    }
+    :global(.js .u-kartu.siap.masuk) {
+      clip-path: polygon(-5% -5%, 105% -5%, 105% 105%, -5% 105%);
+      translate: 0 0;
+      rotate: 0deg;
+      opacity: 1;
+      transition: clip-path 0.9s var(--ease-masuk), translate 0.9s var(--ease-masuk), rotate 0.9s var(--ease-masuk),
+        opacity 0.4s linear;
+      transition-delay: calc(var(--i, 0) * 90ms);
+    }
+  }
+
+  /* Rangka saat memuat */
+  .u-kartu--muat {
+    min-height: 9rem;
+    gap: var(--s-3);
+  }
+  .u-kartu--muat i {
+    display: block;
+    height: 0.8rem;
+    background: var(--c-slate);
+    animation: kedip 1.2s ease-in-out infinite;
+  }
+  .u-kartu--muat i:nth-child(1) {
+    width: 40%;
+  }
+  .u-kartu--muat i:nth-child(3) {
+    width: 70%;
+  }
+
+  .papan__gagal {
+    padding: 0 var(--s-5) var(--s-5);
+    color: var(--c-mist);
+    font-size: 0.75rem;
+  }
+
+  /* Ajakan menulis: baris perintah terminal yang bisa diklik */
+  .papan__ajak {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--s-5);
+    padding: var(--s-5);
+    border-top: 1px dashed var(--c-line-2);
+    color: var(--c-bone);
+    text-decoration: none;
+    transition: background-color var(--t-base) var(--ease), color var(--t-base) var(--ease);
+  }
+  .papan__ajak-teks {
+    display: grid;
+    gap: 0.25rem;
+  }
+  .papan__ajak .mono {
+    font-size: 0.875rem;
+    letter-spacing: 0.03em;
+  }
+  .papan__ajak-ket {
+    font-size: var(--fs-sm);
+    color: var(--c-mist);
+  }
+  .papan__ajak :global(svg) {
+    flex: none;
+    transition: translate var(--t-base) var(--ease-out);
+  }
+  .papan__ajak:hover {
+    background: var(--c-bone);
+    color: var(--c-void);
+  }
+  .papan__ajak:hover .papan__ajak-ket {
+    color: color-mix(in srgb, var(--c-void) 75%, var(--c-bone));
+  }
+  .papan__ajak:hover :global(svg) {
+    translate: 4px 0;
+  }
+</style>

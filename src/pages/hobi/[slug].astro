@@ -1,0 +1,277 @@
+---
+/*
+  Halaman cerita satu hobi (/hobi/fotografi, dst). Isi sama dengan story, dibaca sebagai bab yang di-scroll.
+  Bisa dibagikan & terbaca mesin pencari. Tombol "Play as story" membuka penampil story.
+*/
+import Dasar from '../../layouts/Dasar.astro';
+import HobiIlustrasi from '../../components/HobiIlustrasi.astro';
+import Ikon from '../../components/Ikon.astro';
+import Sorot from '../../components/Sorot.astro';
+import Galeri from '../../components/Galeri.astro';
+import { hobi, galeri, balikLensa, type Hobi } from '../../content/situs';
+
+export function getStaticPaths() {
+  return hobi.map((h, i) => ({ params: { slug: h.slug }, props: { h, berikut: hobi[(i + 1) % hobi.length], no: i + 1 } }));
+}
+interface Props { h: Hobi; berikut: Hobi; no: number }
+const { h, berikut, no } = Astro.props;
+---
+<Dasar judul={`Story ${h.nama}`} deskripsi={`${h.nama} (${h.sejak.toLowerCase()}): ${h.ringkas} Cerita hobi Farhannur Arifin.`}>
+  <article class="bab" style={`--rona:${h.warna}`}>
+    <header class="bab__kepala">
+      <div class="container bab__kepala-isi">
+        <a class="bab__balik" href="/#hobi"><Ikon nama="panah" ukuran={16} class="bab__balik-ik" />All hobbies</a>
+        <div class="bab__ilus"><HobiIlustrasi nama={h.ilustrasi} ukuran={120} /></div>
+        <p class="bab__label">Hobi {String(no).padStart(2, '0')} · {h.sejak}</p>
+        <h1>{h.nama}</h1>
+        <p class="bab__ringkas">{h.ringkas}</p>
+        <a class="btn btn--light btn--lg bab__putar" href={`#story-${h.slug}`} data-story={h.slug} data-hero>
+          <Ikon nama="putar" ukuran={18} />Play as story
+        </a>
+      </div>
+    </header>
+
+    <ol class="container bab__daftar">
+      {h.slides.map((s, i) => (
+        <li class="bab__item" data-muncul>
+          <span class="bab__no" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+          <div class="bab__isi">
+            <p class="bab__kicker">{s.kicker}</p>
+            <h2><Sorot teks={s.judul} /></h2>
+            <p>{s.isi}</p>
+            {s.foto && (
+              <figure class="bab__figur">
+                <img src={s.foto} alt="" loading="lazy" decoding="async" class="bab__foto" />
+                {s.keterangan && <figcaption>{s.keterangan}</figcaption>}
+              </figure>
+            )}
+          </div>
+        </li>
+      ))}
+    </ol>
+
+    {h.slug === 'fotografi' && (
+      <div class="container bab__galeri">
+        <section aria-labelledby="frames-judul">
+          <p class="bab__kicker">Selected frames</p>
+          <h2 id="frames-judul" class="bab__h2">Hasil jepretan saya.</h2>
+          <Galeri foto={galeri} filter label="Galeri foto karya Farhan" />
+        </section>
+        <section aria-labelledby="bts-judul" class="bab__bts">
+          <p class="bab__kicker">Behind the lens</p>
+          <h2 id="bts-judul" class="bab__h2">Begini suasananya saat hunting.</h2>
+          <p class="bab__bts-lead">Foto-foto ini diambil teman saya, <a href="https://www.instagram.com/nandika_wahab/" rel="noopener" target="_blank">@nandika_wahab</a>, waktu kami hunting bareng.</p>
+          <Galeri foto={balikLensa} label="Foto Farhan saat memotret" mulai={galeri.length + 1} />
+        </section>
+      </div>
+    )}
+
+    <div class="container">
+      <a class="berikut" href={`/hobi/${berikut.slug}`} style={`--rona:${berikut.warna}`} data-sorot-kartu>
+        <span class="berikut__label">Next story</span>
+        <span class="berikut__nama">{berikut.nama}</span>
+        <span class="berikut__ilus"><HobiIlustrasi nama={berikut.ilustrasi} ukuran={72} /></span>
+        <Ikon nama="panah" ukuran={24} class="berikut__panah" />
+      </a>
+    </div>
+  </article>
+</Dasar>
+
+<style>
+  .bab__kepala {
+    position: relative;
+    padding: clamp(7rem, 6rem + 5vw, 10rem) 0 var(--s-12);
+    background:
+      radial-gradient(70% 60% at 85% 0%, rgb(255 255 255 / 0.09), transparent 70%),
+      linear-gradient(180deg, var(--rona), var(--c-void));
+    color: #fff;
+  }
+  .bab__kepala-isi {
+    display: grid;
+    justify-items: start;
+  }
+  .bab__balik {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 44px;
+    margin-bottom: var(--s-8);
+    color: rgb(255 255 255 / 0.8);
+    font-size: var(--fs-sm);
+    text-decoration: none;
+  }
+  .bab__balik :global(.bab__balik-ik) {
+    rotate: 180deg;
+  }
+  .bab__ilus {
+    color: #fff;
+    margin-bottom: var(--s-6);
+  }
+  .bab__ilus :global(.a) {
+    stroke: #ff8a65;
+  }
+  .bab__label {
+    font-size: var(--fs-caption);
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: rgb(255 255 255 / 0.75);
+  }
+  .bab h1 {
+    margin-top: var(--s-3);
+    font-size: clamp(3.25rem, 2rem + 6vw, 6.5rem);
+    line-height: 0.95;
+    letter-spacing: -0.06em;
+    color: #fff;
+  }
+  .bab__ringkas {
+    margin-top: var(--s-4);
+    max-width: 40ch;
+    font-size: var(--fs-body-lg);
+    color: rgb(255 255 255 / 0.82);
+  }
+  .bab__putar {
+    margin-top: var(--s-8);
+    background: #fff;
+    color: #0a0a0b;
+  }
+  .bab__putar:hover {
+    background: #e8e8ea;
+  }
+  .bab__daftar {
+    list-style: none;
+    display: grid;
+    gap: 0;
+    padding-block: var(--section-y) var(--s-10);
+    max-width: calc(52rem + 2 * var(--gutter));
+  }
+  .bab__item {
+    display: grid;
+    grid-template-columns: 3.5rem 1fr;
+    gap: var(--s-4);
+    padding-block: var(--s-8);
+    border-top: 1px solid var(--c-line);
+  }
+  .bab__no {
+    font-family: var(--font-display);
+    font-size: 1.75rem;
+    font-weight: 500;
+    letter-spacing: -0.04em;
+    color: var(--c-aksen);
+  }
+  .bab__kicker {
+    font-size: var(--fs-caption);
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--c-fog);
+  }
+  .bab__isi h2 {
+    margin-top: var(--s-3);
+    font-size: var(--fs-heading);
+  }
+  .bab__isi > p:last-of-type {
+    margin-top: var(--s-4);
+    max-width: 56ch;
+    font-size: var(--fs-lg);
+    color: var(--c-pearl);
+  }
+  .bab__figur {
+    margin: var(--s-6) 0 0;
+  }
+  .bab__foto {
+    display: block;
+    max-width: 100%;
+    max-height: 34rem;
+    width: auto;
+    height: auto;
+    border-radius: var(--r-card);
+  }
+  .bab__figur figcaption {
+    margin-top: var(--s-2);
+    font-size: var(--fs-caption);
+    color: var(--c-fog);
+  }
+  .bab__galeri {
+    display: grid;
+    gap: var(--section-y);
+    padding-bottom: var(--section-y);
+  }
+  .bab__h2 {
+    margin: var(--s-3) 0 var(--s-6);
+    font-size: var(--fs-heading);
+  }
+  .bab__bts-lead {
+    margin: calc(-1 * var(--s-3)) 0 var(--s-6);
+    max-width: 56ch;
+    color: var(--c-pearl);
+  }
+  .bab__bts-lead a {
+    color: var(--c-aksen);
+  }
+  .berikut {
+    position: relative;
+    display: grid;
+    gap: var(--s-2);
+    margin-bottom: var(--section-y);
+    padding: var(--s-8) var(--s-7);
+    border-radius: var(--r-large);
+    background:
+      radial-gradient(80% 70% at 100% 0%, rgb(255 255 255 / 0.08), transparent 70%),
+      linear-gradient(135deg, var(--rona), #050506 90%);
+    color: #fff;
+    text-decoration: none;
+    overflow: hidden;
+  }
+  .berikut__label {
+    font-size: var(--fs-caption);
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: rgb(255 255 255 / 0.72);
+  }
+  .berikut__nama {
+    font-family: var(--font-display);
+    font-size: var(--fs-heading-lg);
+    font-weight: 500;
+    letter-spacing: -0.05em;
+    line-height: 1;
+  }
+  .berikut__ilus {
+    position: absolute;
+    right: var(--s-7);
+    top: 50%;
+    translate: 0 -50%;
+    color: rgb(255 255 255 / 0.25);
+    transition: rotate var(--t-slow) var(--ease-out), color var(--t-base) var(--ease);
+  }
+  .berikut:hover .berikut__ilus {
+    rotate: -10deg;
+    color: rgb(255 255 255 / 0.6);
+  }
+  .berikut :global(.berikut__panah) {
+    margin-top: var(--s-3);
+    transition: translate var(--t-base) var(--ease-out);
+  }
+  .berikut:hover :global(.berikut__panah) {
+    translate: 6px 0;
+  }
+  /* Mode terang: kepala halaman memakai rona yang dilunakkan, teks gelap */
+  :global([data-tema='terang']) .bab__kepala {
+    background: linear-gradient(180deg, color-mix(in srgb, var(--rona) 22%, #fff), var(--c-void));
+    color: var(--c-bone);
+  }
+  :global([data-tema='terang']) .bab__kepala :is(h1, .bab__ilus) {
+    color: var(--c-bone);
+  }
+  :global([data-tema='terang']) .bab__kepala :is(.bab__balik, .bab__label, .bab__ringkas) {
+    color: var(--c-pearl);
+  }
+  :global([data-tema='terang']) .bab__ilus :global(.a) {
+    stroke: var(--c-aksen);
+  }
+  :global([data-tema='terang']) .bab__putar {
+    background: var(--c-bone);
+    color: var(--c-void);
+  }
+</style>

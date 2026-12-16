@@ -1,0 +1,64 @@
+---
+/*
+  ZOOM KE KARYA — kata "PROJECT" raksasa di latar gelap. Saat di-scroll, kamera "masuk" ke
+  batang huruf P; sebuah lingkaran berwarna sama mekar dari titik itu sampai memenuhi layar,
+  lalu bagian Karya muncul dalam warna terbalik (terang di mode gelap, gelap di mode terang).
+  Teks diperbesar maks 14× tanpa will-change (digambar ulang → tajam), lingkaranlah yang
+  menutup layar (lapisan GPU, warna polos). Gerak diatur transisi.ts.
+  Murni hiasan (aria-hidden). Tanpa JS / reduced motion: kartu judul diam.
+*/
+---
+<section class="zoom" data-zoom aria-hidden="true">
+  <div class="zoom__panggung" data-zoom-panggung>
+    <p class="zoom__kata terbalik" data-zoom-kata><span data-zoom-titik>P</span><span>R</span><span>O</span><span>J</span><span>E</span><span>C</span><span>T</span></p>
+    <span class="zoom__bulat terbalik" data-zoom-bulat></span>
+  </div>
+</section>
+
+<style>
+  .zoom {
+    position: relative;
+    height: 200svh;
+    background: var(--c-void);
+  }
+  .zoom__panggung {
+    position: sticky;
+    top: 0;
+    height: 100svh;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+  }
+  .zoom__kata {
+    position: relative;
+    margin: 0;
+    background: none;
+    color: var(--c-void);
+    font-family: var(--font-monumen);
+    font-size: min(24vw, 62vh);
+    line-height: 0.8;
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+    /* SENGAJA tanpa will-change/3D: browser menggambar ulang huruf di setiap ukuran → tetap tajam (HD)
+       saat diperbesar. Dengan will-change, huruf digambar sekali lalu ditarik → pecah. */
+  }
+  .zoom__kata span {
+    display: inline-block;
+  }
+  .zoom__bulat {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 20vmax;
+    height: 20vmax;
+    margin: -10vmax 0 0 -10vmax;
+    border-radius: 50%;
+    background: var(--c-void);
+    transform: scale(0);
+    will-change: transform;
+    pointer-events: none;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .zoom { height: 100svh; }
+  }
+</style>

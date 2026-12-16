@@ -1,0 +1,32 @@
+---
+/* Footer ringkas: satu baris hak cipta di tengah (gaya bersih seperti referensi). */
+import { situs } from '../content/situs';
+const tahun = new Date().getFullYear();
+---
+<footer class="footer">
+  <p class="container footer__hak">
+    © {tahun} <span class="footer__nama">{situs.nama}™</span>. All Rights Reserved.
+  </p>
+</footer>
+
+<style>
+  .footer {
+    border-top: 1px solid var(--c-line);
+    padding-block: var(--s-8) calc(var(--s-8) + 5rem); /* ruang untuk dok bawah di HP */
+    text-align: center;
+  }
+  .footer__hak {
+    font-size: var(--fs-sm);
+    color: var(--c-mist);
+    text-wrap: balance;
+  }
+  .footer__nama {
+    color: var(--c-bone);
+    font-weight: 500;
+  }
+  @media (min-width: 900px) {
+    .footer {
+      padding-bottom: var(--s-8);
+    }
+  }
+</style>

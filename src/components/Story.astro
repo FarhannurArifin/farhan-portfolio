@@ -1,0 +1,465 @@
+---
+/*
+  PENAMPIL STORY (gaya story Instagram) — satu <dialog> untuk semua hobi.
+  Semua slide dirender di sini (HTML statis); src/scripts/story.ts hanya menampilkan & menggerakkan.
+  Dibuka dari tautan apa pun yang punya [data-story="slug"]. Tanpa JS, tautan menuju /hobi/slug.
+
+  Kontrol: ketuk kanan = lanjut, ketuk kiri = kembali, tahan = jeda, geser ke bawah / Esc = tutup,
+  panah kiri/kanan di keyboard. Setelah slide terakhir, lanjut ke hobi berikutnya.
+*/
+import Ikon from './Ikon.astro';
+import HobiIlustrasi from './HobiIlustrasi.astro';
+import Sorot from './Sorot.astro';
+import Logo from './Logo.astro';
+import { hobi } from '../content/situs';
+---
+<dialog class="story" data-story-dialog aria-label="Story hobi" tabindex="-1">
+  <div class="story__panggung">
+    {hobi.map((h, hi) => (
+      <section class="story__hobi" data-story-hobi={h.slug} style={`--rona:${h.warna}`} hidden aria-label={`Story ${h.nama}`}>
+        <div class="story__bar" aria-hidden="true">
+          {h.slides.map(() => <span class="story__seg"><i></i></span>)}
+        </div>
+        <header class="story__kepala">
+          <span class="story__avatar"><HobiIlustrasi nama={h.ilustrasi} ukuran={22} /></span>
+          <span class="story__nama">{h.nama}<small>{h.sejak}</small></span>
+          <button type="button" class="story__btn" data-story-jeda aria-label="Jeda">
+            <Ikon nama="jeda" ukuran={18} class="story__ik-jeda" /><Ikon nama="putar" ukuran={18} class="story__ik-putar" />
+          </button>
+          <button type="button" class="story__btn" data-story-tutup aria-label="Tutup story"><Ikon nama="tutup" ukuran={20} /></button>
+        </header>
+        {h.slides.map((s, si) => (
+          <article class="story__slide" data-slide={si} hidden aria-live="polite">
+            {s.foto ? (
+              <div class="story__media" aria-hidden="true">
+                <img class="story__latar" src={s.foto} alt="" loading="lazy" decoding="async" />
+                <span class="story__bingkai">
+                  <img class="story__foto" src={s.foto} alt="" loading="lazy" decoding="async" />
+                  {s.keterangan && <span class="story__ket">{s.keterangan}</span>}
+                </span>
+              </div>
+            ) : (
+              <div class="story__visual" aria-hidden="true">
+                <span class="story__angka">{String(si + 1).padStart(2, '0')}</span>
+                <HobiIlustrasi nama={h.ilustrasi} ukuran={150} class="story__ilus" />
+              </div>
+            )}
+            <div class="story__teks">
+              <p class="story__kicker">{s.kicker}</p>
+              <h3 class="story__judul"><Sorot teks={s.judul} /></h3>
+              <p class="story__isi">{s.isi}</p>
+              {si === h.slides.length - 1 && (
+                <a class="story__lengkap" href={`/hobi/${h.slug}`}>
+                  Baca full story <Ikon nama="panah" ukuran={16} />
+                </a>
+              )}
+            </div>
+          </article>
+        ))}
+        <footer class="story__kaki"><Logo size={18} /><span>{hi + 1} / {hobi.length}</span></footer>
+      </section>
+    ))}
+    <button type="button" class="story__zona story__zona--kiri" data-story-mundur aria-label="Slide sebelumnya"><span class="story__panah story__panah--kiri" aria-hidden="true"><Ikon nama="panah" ukuran={18} /></span></button>
+    <button type="button" class="story__zona story__zona--kanan" data-story-maju aria-label="Slide berikutnya"><span class="story__panah" aria-hidden="true"><Ikon nama="panah" ukuran={18} /></span></button>
+  </div>
+</dialog>
+
+<style>
+  .story {
+    --durasi: 6s;
+    width: 100%;
+    max-width: none;
+    height: 100%;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: #fff;
+    overflow: hidden;
+  }
+  .story::backdrop {
+    background: rgb(0 0 0 / 0.88);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+  }
+  .story[open] {
+    display: grid;
+    place-items: center;
+  }
+  .story[open] .story__panggung {
+    animation: story-buka 0.5s var(--ease-out);
+  }
+  .story.menutup .story__panggung {
+    animation: story-tutup 0.3s var(--ease) forwards;
+  }
+  .story__panggung {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: #000;
+    touch-action: none;
+    -webkit-user-select: none;
+    user-select: none;
+    container-type: size;
+    translate: 0 var(--tarik, 0px);
+    scale: var(--skala, 1);
+    border-radius: var(--radius-tarik, 0);
+  }
+  @media (min-width: 640px) {
+    .story__panggung {
+      width: min(440px, calc((100dvh - 3rem) * 9 / 16));
+      height: min(calc(100dvh - 3rem), 782px);
+      border-radius: var(--r-large);
+      box-shadow: 0 40px 120px -30px rgb(0 0 0 / 0.8);
+    }
+  }
+  .story__hobi {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    background:
+      radial-gradient(90% 55% at 80% 0%, rgb(255 255 255 / 0.1), transparent 70%),
+      linear-gradient(180deg, var(--rona) 0%, #000 100%);
+  }
+  .story__hobi[hidden] {
+    display: none;
+  }
+  /* --- Bar progres --- */
+  .story__bar {
+    position: relative;
+    z-index: 3;
+    display: flex;
+    gap: 4px;
+    padding: calc(0.75rem + env(safe-area-inset-top)) 0.75rem 0;
+  }
+  .story__seg {
+    flex: 1;
+    height: 2.5px;
+    border-radius: 2px;
+    background: rgb(255 255 255 / 0.3);
+    overflow: hidden;
+  }
+  .story__seg i {
+    display: block;
+    height: 100%;
+    background: #fff;
+    transform-origin: 0 50%;
+    scale: 0 1;
+  }
+  .story__seg.lewat i {
+    scale: 1 1;
+  }
+  .story__seg.jalan i {
+    animation: story-isi var(--durasi) linear forwards;
+  }
+  .story.jeda .story__seg.jalan i {
+    animation-play-state: paused;
+  }
+  /* --- Kepala --- */
+  .story__kepala {
+    position: relative;
+    z-index: 3;
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.6rem 0.4rem 0 0.75rem;
+  }
+  .story__avatar {
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: rgb(255 255 255 / 0.12);
+    box-shadow: 0 0 0 2px #fff;
+  }
+  .story__avatar :global(.a) {
+    stroke: #fff;
+  }
+  .story__nama {
+    flex: 1;
+    display: grid;
+    font-size: var(--fs-sm);
+    font-weight: 600;
+    line-height: 1.2;
+  }
+  .story__nama small {
+    font-weight: 400;
+    font-size: var(--fs-caption);
+    color: rgb(255 255 255 / 0.75);
+  }
+  .story__btn {
+    position: relative;
+    z-index: 4;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border: 0;
+    border-radius: 50%;
+    background: none;
+    color: #fff;
+    cursor: pointer;
+  }
+  .story__btn:active {
+    scale: 0.92;
+  }
+  .story__btn :global(.story__ik-putar),
+  .story.jeda .story__btn :global(.story__ik-jeda) {
+    display: none;
+  }
+  .story.jeda .story__btn :global(.story__ik-putar) {
+    display: block;
+  }
+  /* --- Slide --- */
+  .story__slide {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 0 1.5rem calc(4.5rem + env(safe-area-inset-bottom));
+  }
+  .story__slide[hidden] {
+    display: none;
+  }
+  /* Foto asli: latar = foto yang sama diburamkan, foto utama utuh (tidak terpotong) seperti cetakan */
+  .story__media {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+  }
+  .story__latar {
+    position: absolute;
+    inset: -12%;
+    width: 124%;
+    height: 124%;
+    object-fit: cover;
+    filter: blur(30px) saturate(1.25) brightness(0.5);
+  }
+  .story__bingkai {
+    position: absolute;
+    left: 50%;
+    top: calc(5.75rem + env(safe-area-inset-top));
+    translate: -50% 0;
+    width: max-content;
+    max-width: calc(100% - 2rem);
+    line-height: 0;
+    animation: story-cetak 0.8s var(--ease-out) both;
+  }
+  .story__foto {
+    display: block;
+    max-width: 100%;
+    max-height: calc(52cqh - 5.75rem);
+    width: auto;
+    height: auto;
+    border-radius: 0.55rem;
+    box-shadow: 0 0 0 1px rgb(255 255 255 / 0.1), 0 28px 60px -18px rgb(0 0 0 / 0.95);
+    animation: story-zoom calc(var(--durasi) + 1s) linear forwards;
+  }
+  .story__ket {
+    position: absolute;
+    left: 0.55rem;
+    bottom: 0.55rem;
+    padding: 0.3rem 0.6rem;
+    border-radius: var(--r-pill);
+    background: rgb(0 0 0 / 0.55);
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+    font-size: 0.7rem;
+    font-weight: 500;
+    line-height: 1.2;
+    color: rgb(255 255 255 / 0.92);
+    white-space: nowrap;
+  }
+  .story__media + .story__teks {
+    position: relative;
+  }
+  .story__visual {
+    position: absolute;
+    inset: 18% 0 auto;
+    display: grid;
+    place-items: center;
+  }
+  .story__angka {
+    position: absolute;
+    font-family: var(--font-display);
+    font-size: 13rem;
+    font-weight: 600;
+    letter-spacing: -0.08em;
+    line-height: 1;
+    color: rgb(255 255 255 / 0.06);
+  }
+  .story__visual :global(.story__ilus) {
+    color: rgb(255 255 255 / 0.9);
+    animation: story-ilus 0.9s var(--ease-out) both;
+  }
+  .story__visual :global(.story__ilus .a) {
+    stroke: #ff8a65;
+  }
+  .story__teks > * {
+    animation: story-naik 0.7s var(--ease-out) both;
+  }
+  .story__teks > :nth-child(2) { animation-delay: 0.08s; }
+  .story__teks > :nth-child(3) { animation-delay: 0.16s; }
+  .story__teks > :nth-child(4) { animation-delay: 0.24s; }
+  .story__kicker {
+    display: inline-flex;
+    align-self: flex-start;
+    width: fit-content;
+    padding: 0.3rem 0.7rem;
+    border-radius: var(--r-pill);
+    background: rgb(255 255 255 / 0.14);
+    font-size: var(--fs-caption);
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  .story__judul {
+    margin-top: 0.9rem;
+    font-size: clamp(2rem, 1.6rem + 2vw, 2.5rem);
+    line-height: 1.02;
+    letter-spacing: -0.045em;
+    color: #fff;
+  }
+  .story__isi {
+    margin-top: 0.9rem;
+    font-size: var(--fs-base);
+    line-height: 1.55;
+    color: rgb(255 255 255 / 0.82);
+  }
+  .story__lengkap {
+    position: relative;
+    z-index: 4;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    width: fit-content;
+    min-height: 44px;
+    margin-top: 1.1rem;
+    padding: 0 1.1rem;
+    border-radius: var(--r-pill);
+    background: #fff;
+    color: #0a0a0b;
+    font-size: var(--fs-sm);
+    font-weight: 600;
+    text-decoration: none;
+  }
+  .story__kaki {
+    position: absolute;
+    z-index: 3;
+    left: 1.5rem;
+    right: 1.5rem;
+    bottom: calc(1.25rem + env(safe-area-inset-bottom));
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: var(--fs-caption);
+    color: rgb(255 255 255 / 0.7);
+  }
+  .story__kaki :global(.logo) {
+    color: #fff;
+    font-size: 0.95rem;
+  }
+  .story__kaki :global(.logo__titik),
+  .story__kaki :global(.logo path:last-child) {
+    color: #ff8a65;
+    stroke: #ff8a65;
+  }
+  /* Zona ketuk kiri/kanan (di bawah kepala, di atas slide) */
+  .story__zona {
+    position: absolute;
+    z-index: 2;
+    top: 0;
+    bottom: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .story__zona--kiri {
+    left: 0;
+    width: 32%;
+  }
+  .story__zona--kanan {
+    right: 0;
+    width: 68%;
+  }
+  .story__zona:focus-visible {
+    outline-offset: -6px;
+  }
+
+  @keyframes story-isi {
+    to { scale: 1 1; }
+  }
+  @keyframes story-buka {
+    from { opacity: 0; scale: 0.9; }
+  }
+  @keyframes story-tutup {
+    to { opacity: 0; scale: 0.92; }
+  }
+  @keyframes story-naik {
+    from { opacity: 0; translate: 0 18px; }
+  }
+  @keyframes story-ilus {
+    from { opacity: 0; scale: 0.8; rotate: -8deg; }
+  }
+  @keyframes story-zoom {
+    from { scale: 1.04; }
+    to { scale: 1; }
+  }
+  @keyframes story-cetak {
+    from { opacity: 0; translate: -50% 16px; rotate: -1.5deg; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .story__teks > *,
+    .story__visual :global(.story__ilus),
+    .story__foto,
+    .story__bingkai,
+    .story[open] .story__panggung {
+      animation: none;
+    }
+  }
+
+  /* --- Panah petunjuk (desktop): kelihatan saat mouse di atas story, terang saat di atas zonanya --- */
+  .story__panah {
+    position: absolute;
+    top: 50%;
+    translate: 0 -50%;
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: rgb(0 0 0 / 0.45);
+    border: 1px solid rgb(255 255 255 / 0.25);
+    color: #fff;
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+    opacity: 0;
+    transition: opacity 0.25s ease, scale 0.25s ease;
+    pointer-events: none;
+  }
+  .story__zona--kiri .story__panah { left: 10px; }
+  .story__zona--kanan .story__panah { right: 10px; }
+  .story__panah--kiri :global(svg) { rotate: 180deg; }
+  @media (hover: hover) and (pointer: fine) {
+    .story__panggung:hover .story__panah { opacity: 0.55; }
+    .story__zona:hover .story__panah { opacity: 1; scale: 1.08; }
+  }
+  /* Kursor bawaan dimunculkan lagi di dalam story (kursor kustom tertutup lapisan dialog) */
+  :global(.kursor-aktif) .story,
+  :global(.kursor-aktif) .story * { cursor: auto !important; }
+  :global(.kursor-aktif) .story :is(button, a),
+  :global(.kursor-aktif) .story .story__zona { cursor: pointer !important; }
+  /* HP: tanpa garis kotak fokus / sorot ketuk saat story dibuka */
+  .story, .story * { -webkit-tap-highlight-color: transparent; }
+  .story:focus { outline: none; }
+  @media (hover: none) {
+    .story :focus, .story :focus-visible { outline: none; }
+  }
+</style>

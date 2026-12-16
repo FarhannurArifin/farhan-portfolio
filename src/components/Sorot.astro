@@ -1,0 +1,7 @@
+---
+// Mengubah "teks *penekanan* teks" menjadi teks dengan <em class="sorot"> (warna biru).
+// Satu cara penekanan untuk seluruh situs: warna, bukan huruf tebal.
+interface Props { teks: string }
+const bagian = Astro.props.teks.split('*');
+---
+{bagian.map((t, i) => (i % 2 ? <em class="sorot">{t}</em> : t))}

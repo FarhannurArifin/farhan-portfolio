@@ -1,0 +1,312 @@
+/*
+  Token desain portofolio Farhan (diturunkan dari resep Tenara) — SATU tempat untuk warna, huruf, jarak, sudut, dan gerak.
+  Gaya: monokrom brutalist + arsitektur konten (Geist Sans/Mono, tabel terminal, transisi piksel) — huruf monumen bergradasi, garis rambut, sudut tajam, satu aksen ember oranye untuk hal kecil. Mode terang di blok paling bawah.
+  Diadaptasi: warna teks kecil minimal #888 agar lolos kontras WCAG AA di permukaan gelap.
+*/
+
+@font-face {
+  font-family: 'Geist';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('/fonts/geist-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
+    U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2190-2193, U+2212, U+2215,
+    U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Geist Mono';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('/fonts/geist-mono-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
+    U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2190-2193, U+2212, U+2215,
+    U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Anton';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/anton-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+2000-206F, U+2190-2193;
+}
+
+:root {
+  color-scheme: dark;
+
+  /* --- Permukaan: monokrom datar, kedalaman dari tangga kecerahan + garis rambut (tanpa bayangan) --- */
+  --c-void: #111111;      /* kanvas halaman */
+  --c-graphite: #161616;  /* onyx: kartu besar, hero */
+  --c-obsidian: #1b1b1c;
+  --c-iron: #222123;
+  --c-slate: #29282a;
+  --c-ash: #3c3a3e;
+
+  /* --- Teks (kontras di atas void / slate) --- */
+  --c-bone: #f1f1f1;      /* 16,7 / 13 */
+  --c-pearl: #c9c7cc;     /* 11,3 / 8,8 */
+  --c-mist: #a2a2a2;      /* 7,4 / 5,8 */
+  --c-fog: #929194;       /* 6 / 4,7 */
+  --c-line: rgb(241 241 241 / 0.1);
+  --c-line-2: rgb(241 241 241 / 0.18);
+
+  /* --- Aksen: ember oranye, HANYA untuk hal kecil (titik status, penanda, angka kecil) --- */
+  --c-aksen: #ff6436;          /* 6,4 di void, 5 di slate */
+  --c-aksen-cta: #f1f1f1;      /* tombol utama = monokrom (tidak ada warna CTA) */
+  --c-aksen-cta-hover: #c9c7cc;
+  --c-deep-current: #2a1a14;
+  --c-midnight-tide: #1a1310;
+  --neon: none;
+
+  /* Sisa gaya 3D lama → dinetralkan (desain ini datar) */
+  --kilap: linear-gradient(transparent, transparent);
+  --shadow-kartu: none;
+  --shadow-timbul: none;
+  --shadow-tekan: none;
+  --shadow-tombol: none;
+  --glow-aksen: none;
+
+  /* Gradasi huruf monumen: muncul dari gelap ke terang (hanya untuk teks display besar) */
+  --grad-monumen: linear-gradient(180deg, #6e6c70 0%, #b9b7bb 38%, #dcd6d6 68%, #f1f1f1 100%);
+  --grad-cakrawala: linear-gradient(90deg, #7b7a7c, #3c3a3e);
+
+  /* Versi RGB (tanpa alpha) supaya bisa dipakai transparan: rgb(var(--rgb-teks) / 0.08) */
+  --rgb-teks: 241 241 241;
+  --rgb-latar: 17 17 17;
+  --rgb-kaca: 22 22 22;
+  --rgb-aksen: 255 100 54;
+  --rgb-aksen-cta: 241 241 241;
+  --c-naik: #ff6436;      /* ▲ di ticker */
+
+  --grad-aksen-wash: linear-gradient(90deg, rgb(var(--rgb-teks) / 0.05) 0%, transparent 61%);
+  --grad-aura: radial-gradient(60% 55% at 70% 0%, rgb(241 241 241 / 0.06) 0%, transparent 70%);
+
+  /* --- Huruf --- */
+  --font-display: 'Geist', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-monumen: 'Anton', 'Bebas Neue', Impact, 'Arial Narrow', sans-serif; /* HANYA teks raksasa ≥ 64px */
+  --font-mono: 'Geist Mono', ui-monospace, 'SF Mono', 'Cascadia Mono', Consolas, monospace; /* metadata, selalu KAPITAL */
+  --font-sans: 'Geist', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --fs-caption: 0.75rem;   /* 12 */
+  --fs-sm: 0.875rem;       /* 14 */
+  --fs-base: 1rem;         /* 16 */
+  --fs-lg: 1.125rem;       /* 18 */
+  --fs-sub: 1.25rem;       /* 20 */
+  --fs-body-lg: clamp(1.125rem, 1rem + 0.5vw, 1.375rem); /* 18→22 */
+  --fs-heading: clamp(2.125rem, 1.4rem + 2.6vw, 2.75rem); /* 34→44 */
+  --fs-heading-lg: clamp(2.375rem, 1.4rem + 3.6vw, 3.375rem); /* 38→54 */
+  --fs-display: clamp(2.75rem, 1.5rem + 5vw, 4.25rem); /* 44→68 */
+
+  /* --- Jarak --- */
+  --s-1: 4px;
+  --s-2: 8px;
+  --s-3: 10px;
+  --s-4: 14px;
+  --s-5: 20px;
+  --s-6: 25px;
+  --s-7: 30px;
+  --s-8: 40px;
+  --s-10: 60px;
+  --s-12: 80px;
+  --s-16: 120px;
+  --section-y: clamp(4.5rem, 3rem + 5vw, 7.5rem);
+  --card-pad: clamp(1.5rem, 1rem + 2.2vw, 2.8rem);
+  --kepala-jarak: clamp(2.5rem, 2rem + 2vw, 3.75rem); /* jarak kepala bagian → isi, sama di semua bagian */
+
+  /* --- Bentuk (skala 8 → 15 → 20 → 25 → pil) --- */
+  --r-icon: 2px;      /* sudut tajam untuk kartu & panel; pil hanya untuk yang bisa diklik */
+  --r-feature: 0px;
+  --r-card: 0px;
+  --r-large: 0px;
+  --r-pill: 9999px;
+  --r-tombol: 4px;   /* tombol & kolom isian: kotak bersudut tipis seperti tombol terminal */
+  --shadow-float: none;
+
+  /* --- Tata letak --- */
+  --w-content: 75rem; /* 1200 px */
+  --w-prose: 38rem;
+  /* MARGIN TETAP: satu nilai untuk kiri-kanan di semua bagian (20 px di HP → 40 px di desktop).
+     Grid bantu: tekan Shift+G saat `npm run dev` untuk melihat kolom & margin. */
+  --gutter: clamp(1.25rem, 0.75rem + 2.2vw, 2.5rem);
+  --kolom: 4;
+
+  /* --- Gerak: pelan, tanpa pantulan --- */
+  --ease: cubic-bezier(0.25, 0.1, 0.25, 1); /* 'ease' */
+  --ease-out: cubic-bezier(0.19, 1, 0.22, 1);  /* keluar/berubah: mulai pelan, selesai tegas */
+  --ease-masuk: cubic-bezier(0.32, 0.72, 0, 1); /* masuk: cepat lalu mendarat */
+  --t-fast: 0.2s;
+  --t-base: 0.4s;
+  --t-slow: 0.75s;
+}
+
+/*
+  MODE TERANG — kanvas kertas, teks grafit. Hero tetap gelap (ritme gelap → terang).
+  Kontras dicek (WCAG AA ≥ 4,5:1): bone 14–18, pearl 9–11, mist 5,1–6,5, fog 4,7–5,5 (jangan di slate), aksen 4,6–5,7.
+*/
+:root[data-tema='terang'] {
+  color-scheme: light;
+
+  --c-void: #f8f8f8;
+  --c-graphite: #ffffff;
+  --c-obsidian: #f1f1f1;
+  --c-iron: #ebebeb;
+  --c-slate: #e6e5e7;
+  --c-ash: #c9c7cc;
+
+  --c-bone: #161616;
+  --c-pearl: #3c3a3e;
+  --c-mist: #5f5e60;
+  --c-fog: #69686a;
+  --c-line: rgb(60 58 62 / 0.15);
+  --c-line-2: rgb(60 58 62 / 0.26);
+
+  --c-aksen: #b93a0e;
+  --c-aksen-cta: #161616;
+  --c-aksen-cta-hover: #3c3a3e;
+  --c-deep-current: #ffe6dc;
+  --c-midnight-tide: #fff3ee;
+
+  --grad-monumen: linear-gradient(180deg, #000 0%, #3c3a3e 45%, #6e6c70 100%);
+
+  --rgb-teks: 22 22 22;
+  --rgb-latar: 248 248 248;
+  --rgb-kaca: 255 255 255;
+  --rgb-aksen: 185 58 14;
+  --rgb-aksen-cta: 22 22 22;
+  --c-naik: #b93a0e;
+
+  --grad-aura: radial-gradient(60% 55% at 70% 0%, rgb(255 255 255 / 0.9) 0%, transparent 70%);
+}
+
+/* Bagian yang selalu gelap di kedua tema (hero): pakai token mode gelap secara lokal */
+.selalu-gelap {
+  color-scheme: dark;
+  --c-void: #111111;
+  --c-graphite: #161616;
+  --c-obsidian: #1b1b1c;
+  --c-iron: #222123;
+  --c-slate: #29282a;
+  --c-ash: #3c3a3e;
+  --c-bone: #f1f1f1;
+  --c-pearl: #c9c7cc;
+  --c-mist: #a2a2a2;
+  --c-fog: #929194;
+  --c-line: rgb(241 241 241 / 0.1);
+  --c-line-2: rgb(241 241 241 / 0.18);
+  --c-aksen: #ff6436;
+  --c-aksen-cta: #f1f1f1;
+  --c-aksen-cta-hover: #c9c7cc;
+  --rgb-teks: 241 241 241;
+  --rgb-latar: 17 17 17;
+  --rgb-aksen: 255 100 54;
+  --grad-monumen: linear-gradient(180deg, #6e6c70 0%, #b9b7bb 38%, #dcd6d6 68%, #f1f1f1 100%);
+  background: var(--c-graphite);
+  color: var(--c-bone);
+}
+
+/*
+  Bagian TERBALIK (ulasan): kertas terang di mode gelap, arang di mode terang — ritme gelap ↔ terang
+  seperti halaman "arsitektur konten". Warna tetap monokrom + ember (bukan krem/tembaga referensi).
+  --c-luar = warna kanvas halaman di luar bagian ini (dipakai blok piksel di tepinya).
+*/
+:root {
+  --c-luar: var(--c-void);
+}
+.terbalik {
+  color-scheme: light;
+  --c-void: #f8f8f8;
+  --c-graphite: #ffffff;
+  --c-obsidian: #f1f1f1;
+  --c-iron: #ebebeb;
+  --c-slate: #e6e5e7;
+  --c-ash: #c9c7cc;
+  --c-bone: #161616;
+  --c-pearl: #3c3a3e;
+  --c-mist: #5f5e60;
+  --c-fog: #69686a;
+  --c-line: rgb(60 58 62 / 0.15);
+  --c-line-2: rgb(60 58 62 / 0.26);
+  --c-aksen: #b93a0e;
+  --c-aksen-cta: #161616;
+  --c-aksen-cta-hover: #3c3a3e;
+  --rgb-teks: 22 22 22;
+  --rgb-latar: 248 248 248;
+  --rgb-aksen: 185 58 14;
+  --grad-monumen: linear-gradient(180deg, #000 0%, #3c3a3e 45%, #6e6c70 100%);
+  background: var(--c-void);
+  color: var(--c-bone);
+}
+:root[data-tema='terang'] .terbalik {
+  color-scheme: dark;
+  --c-void: #111111;
+  --c-graphite: #161616;
+  --c-obsidian: #1b1b1c;
+  --c-iron: #222123;
+  --c-slate: #29282a;
+  --c-ash: #3c3a3e;
+  --c-bone: #f1f1f1;
+  --c-pearl: #c9c7cc;
+  --c-mist: #a2a2a2;
+  --c-fog: #929194;
+  --c-line: rgb(241 241 241 / 0.1);
+  --c-line-2: rgb(241 241 241 / 0.18);
+  --c-aksen: #ff6436;
+  --c-aksen-cta: #f1f1f1;
+  --c-aksen-cta-hover: #c9c7cc;
+  --rgb-teks: 241 241 241;
+  --rgb-latar: 17 17 17;
+  --rgb-aksen: 255 100 54;
+  --grad-monumen: linear-gradient(180deg, #6e6c70 0%, #b9b7bb 38%, #dcd6d6 68%, #f1f1f1 100%);
+}
+
+/*
+  NADA MENGIKUTI LATAR — dipasang oleh src/scripts/nada.ts pada elemen yang MELAYANG di atas
+  halaman (header, rel kiri, dok bawah, kursor). Elemen itu membaca warna latar tepat di bawahnya,
+  lalu memakai set warna yang kontras, apa pun temanya. Contoh: mode terang tapi header sedang
+  di atas pembuka/hero yang selalu gelap → header memakai warna gelap (tulisan terang).
+*/
+.nada-gelap {
+  color-scheme: dark;
+  --c-void: #111111;
+  --c-graphite: #161616;
+  --c-obsidian: #1b1b1c;
+  --c-iron: #222123;
+  --c-slate: #29282a;
+  --c-ash: #3c3a3e;
+  --c-bone: #f1f1f1;
+  --c-pearl: #c9c7cc;
+  --c-mist: #a2a2a2;
+  --c-fog: #929194;
+  --c-line: rgb(241 241 241 / 0.1);
+  --c-line-2: rgb(241 241 241 / 0.18);
+  --c-aksen: #ff6436;
+  --c-aksen-cta: #f1f1f1;
+  --c-aksen-cta-hover: #c9c7cc;
+  --rgb-teks: 241 241 241;
+  --rgb-latar: 17 17 17;
+  --rgb-aksen: 255 100 54;
+  --rgb-kaca: 22 22 22;
+}
+.nada-terang {
+  color-scheme: light;
+  --c-void: #f8f8f8;
+  --c-graphite: #ffffff;
+  --c-obsidian: #f1f1f1;
+  --c-iron: #ebebeb;
+  --c-slate: #e6e5e7;
+  --c-ash: #c9c7cc;
+  --c-bone: #161616;
+  --c-pearl: #3c3a3e;
+  --c-mist: #5f5e60;
+  --c-fog: #69686a;
+  --c-line: rgb(60 58 62 / 0.15);
+  --c-line-2: rgb(60 58 62 / 0.26);
+  --c-aksen: #b93a0e;
+  --c-aksen-cta: #161616;
+  --c-aksen-cta-hover: #3c3a3e;
+  --rgb-teks: 22 22 22;
+  --rgb-latar: 248 248 248;
+  --rgb-aksen: 185 58 14;
+  --rgb-kaca: 255 255 255;
+}

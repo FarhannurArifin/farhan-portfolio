@@ -1,0 +1,215 @@
+---
+/*
+  Galeri foto bergaya "contact sheet": susunan masonry, label bingkai (FR 01), tempat & tahun.
+  Klik foto → lightbox (Lightbox.astro + scripts/galeri.ts). Tanpa JS, tautan membuka file fotonya.
+  filter=true menampilkan tombol kategori (All, Portrait, Wildlife, ...).
+*/
+import type { Foto } from '../content/situs';
+interface Props { foto: Foto[]; filter?: boolean; label: string; mulai?: number }
+const { foto, filter = false, label, mulai = 1 } = Astro.props;
+const kategori = [...new Set(foto.map((f) => f.kategori))];
+const src = (f: Foto) => `/img/foto/${f.file}.webp`;
+---
+<div class="galeri" data-galeri aria-label={label} role="region">
+  {filter && kategori.length > 1 && (
+    <div class="galeri__filter" role="group" aria-label="Filter kategori foto" data-muncul>
+      <button type="button" class="galeri__chip" aria-pressed="true" data-filter="*">All <span>{foto.length}</span></button>
+      {kategori.map((k) => (
+        <button type="button" class="galeri__chip" aria-pressed="false" data-filter={k}>
+          {k} <span>{foto.filter((f) => f.kategori === k).length}</span>
+        </button>
+      ))}
+    </div>
+  )}
+  <ul class="galeri__daftar">
+    {foto.map((f, i) => (
+      <li class="galeri__item" data-kategori={f.kategori} data-muncul style={`--urut:${i % 3}`}>
+        <a
+          class="galeri__tautan"
+          href={src(f)}
+          data-foto
+          data-judul={f.judul}
+          data-info={[f.tempat, f.tahun].filter(Boolean).join(' · ')}
+          data-kredit={f.kredit ? `Foto oleh ${f.kredit}` : 'Foto: Farhannur Arifin'}
+          data-alt={f.alt}
+          data-w={f.w}
+          data-h={f.h}
+          aria-label={`${f.judul}, ${f.tempat}${f.tahun ? ' ' + f.tahun : ''}. Buka foto besar`}
+        >
+          <img
+            src={`/img/foto/${f.file}-640.webp`}
+            srcset={`/img/foto/${f.file}-640.webp 640w, ${src(f)} ${f.w}w`}
+            sizes="(min-width: 1100px) 360px, (min-width: 640px) 33vw, 50vw"
+            width={f.w}
+            height={f.h}
+            alt={f.alt}
+            loading="lazy"
+            decoding="async"
+          />
+          <span class="galeri__fr" aria-hidden="true">FR {String(mulai + i).padStart(2, '0')}</span>
+          <span class="galeri__cap" aria-hidden="true">
+            <span class="galeri__kat">{f.kategori}</span>
+            <span class="galeri__judul">{f.judul}</span>
+            <span class="galeri__info">{[f.tempat, f.tahun].filter(Boolean).join(' · ')}{f.kredit && <> · 📷 {f.kredit}</>}</span>
+          </span>
+        </a>
+      </li>
+    ))}
+  </ul>
+</div>
+
+<style>
+  .galeri__filter {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s-2);
+    margin-bottom: var(--s-6);
+  }
+  .galeri__chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    min-height: 40px;
+    padding: 0 1rem;
+    border: 1px solid var(--c-line);
+    border-radius: var(--r-pill);
+    background: transparent;
+    color: var(--c-pearl);
+    font: inherit;
+    font-size: var(--fs-sm);
+    cursor: pointer;
+    transition: background var(--t-fast) var(--ease), color var(--t-fast) var(--ease), border-color var(--t-fast) var(--ease);
+  }
+  .galeri__chip span {
+    font-size: var(--fs-caption);
+    color: var(--c-fog);
+    font-variant-numeric: tabular-nums;
+  }
+  .galeri__chip:hover {
+    border-color: rgb(var(--rgb-teks) / 0.3);
+    color: var(--c-bone);
+  }
+  .galeri__chip[aria-pressed='true'] {
+    background: var(--c-bone);
+    border-color: var(--c-bone);
+    color: var(--c-void);
+  }
+  .galeri__chip[aria-pressed='true'] span {
+    color: inherit;
+    opacity: 0.6;
+  }
+  .galeri__chip:active {
+    scale: 0.97;
+  }
+
+  /* Masonry dengan kolom CSS: foto tetap pada rasio aslinya */
+  .galeri__daftar {
+    list-style: none;
+    columns: 2;
+    column-gap: var(--s-3);
+  }
+  @media (min-width: 640px) {
+    .galeri__daftar { columns: 3; column-gap: var(--s-4); }
+  }
+  .galeri__item {
+    break-inside: avoid;
+    margin-bottom: var(--s-3);
+  }
+  @media (min-width: 640px) {
+    .galeri__item { margin-bottom: var(--s-4); }
+  }
+  .galeri__item[hidden] {
+    display: none;
+  }
+  .galeri__tautan {
+    position: relative;
+    display: block;
+    border-radius: var(--r-card);
+    overflow: hidden;
+    background: rgb(var(--rgb-teks) / 0.06);
+    color: #fff;
+    text-decoration: none;
+    isolation: isolate;
+    outline-offset: 3px;
+  }
+  .galeri__tautan img {
+    display: block;
+    width: 100%;
+    height: auto;
+    transition: scale 0.9s var(--ease-out), filter var(--t-base) var(--ease);
+  }
+  .galeri__tautan::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.08);
+    background: linear-gradient(180deg, transparent 45%, rgb(0 0 0 / 0.78));
+    opacity: 0.85;
+    transition: opacity var(--t-base) var(--ease);
+    pointer-events: none;
+  }
+  .galeri__fr {
+    position: absolute;
+    z-index: 1;
+    top: 0.6rem;
+    left: 0.6rem;
+    padding: 0.2rem 0.5rem;
+    border-radius: 0.4rem;
+    background: rgb(0 0 0 / 0.45);
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.08em;
+    color: rgb(255 255 255 / 0.9);
+  }
+  .galeri__cap {
+    position: absolute;
+    z-index: 1;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    display: grid;
+    gap: 0.15rem;
+    padding: 0.8rem 0.9rem;
+  }
+  .galeri__kat {
+    display: none;
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #ff8a65;
+  }
+  .galeri__judul {
+    font-family: var(--font-display);
+    font-size: 1rem;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+  }
+  .galeri__info {
+    font-size: 0.72rem;
+    color: rgb(255 255 255 / 0.78);
+  }
+  @media (min-width: 640px) {
+    .galeri__kat { display: block; }
+    .galeri__judul { font-size: 1.15rem; }
+    .galeri__info { font-size: var(--fs-caption); }
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .galeri__cap {
+      translate: 0 0.6rem;
+      opacity: 0;
+      transition: translate var(--t-base) var(--ease-out), opacity var(--t-base) var(--ease);
+    }
+    .galeri__tautan::after { opacity: 0; }
+    .galeri__tautan:is(:hover, :focus-visible)::after { opacity: 1; }
+    .galeri__tautan:is(:hover, :focus-visible) .galeri__cap { translate: 0 0; opacity: 1; }
+    .galeri__tautan:hover img { scale: 1.04; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .galeri__tautan img, .galeri__cap { transition: none; }
+  }
+</style>

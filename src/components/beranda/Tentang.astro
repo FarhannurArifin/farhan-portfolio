@@ -1,0 +1,97 @@
+---
+import KepalaBagian from '../KepalaBagian.astro';
+import { tentang } from '../../content/situs';
+---
+<section id="tentang" class="section" aria-labelledby="tentang-judul">
+  <div class="container">
+    <KepalaBagian id="tentang-judul" label={tentang.label} judul={tentang.judul} />
+    <div class="tentang">
+      <div class="tentang__teks">
+        {tentang.paragraf.map((p, i) => <p data-muncul style={`--urut:${i}`}>{p}</p>)}
+      </div>
+      <dl class="angka">
+        {tentang.angka.map((a, i) => (
+          <div class="angka__item" data-muncul style={`--urut:${i}`}>
+            <dt>{a.label}</dt>
+            <dd><span data-hitung={a.nilai}>{a.nilai}</span><small>{a.akhiran}</small></dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  </div>
+</section>
+
+<style>
+  .tentang {
+    display: grid;
+    gap: var(--s-10);
+  }
+  .tentang__teks {
+    display: grid;
+    gap: var(--s-5);
+    max-width: 60ch;
+    font-size: var(--fs-lg);
+    color: var(--c-pearl);
+  }
+  .tentang__teks p:first-child {
+    font-size: var(--fs-body-lg);
+    color: var(--c-bone);
+  }
+  .angka {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    margin: 0;
+    border-top: 1px solid var(--c-line);
+  }
+  .angka__item {
+    display: flex;
+    flex-direction: column-reverse;
+    justify-content: flex-end;
+    gap: 0.4rem;
+    padding: var(--s-6) var(--s-4) var(--s-6) 0;
+    border-bottom: 1px solid var(--c-line);
+  }
+  .angka__item:nth-child(odd) {
+    border-right: 1px solid var(--c-line);
+  }
+  .angka__item:nth-child(even) {
+    padding-left: var(--s-5);
+  }
+  .angka dt {
+    font-size: var(--fs-sm);
+    color: var(--c-mist);
+  }
+  .angka dd {
+    margin: 0;
+    font-family: var(--font-monumen);
+    font-size: clamp(3.5rem, 2.4rem + 4vw, 5.5rem);
+    font-weight: 400;
+    line-height: 0.85;
+    letter-spacing: -0.01em;
+    color: var(--c-bone);
+    font-variant-numeric: tabular-nums;
+  }
+  .angka dd small {
+    font-size: 0.45em;
+    letter-spacing: -0.02em;
+    color: var(--c-mist);
+  }
+  /* angka pertama: titik ember kecil sebagai penanda "hidup" */
+  .angka__item:first-child dt::before {
+    content: '';
+    display: inline-block;
+    width: 7px;
+    height: 7px;
+    margin-right: 0.45rem;
+    border-radius: 50%;
+    background: var(--c-aksen);
+    vertical-align: 0.1em;
+  }
+  @media (min-width: 900px) {
+    .tentang {
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: var(--s-12);
+      align-items: start;
+    }
+  }
+</style>

@@ -1,0 +1,154 @@
+---
+/*
+  JOURNEY sebagai LORONG FOTO 3D (cara kerja dipelajari dari web ekawahyu, kode ditulis sendiri):
+  - Panggung setinggi layar menempel (sticky) di dalam wadah yang tinggi; ada perspektif 900px.
+  - Semua foto ditumpuk di tengah, tiap foto bergeser sedikit (x, y) dan miring.
+  - Saat discroll, tiap foto maju dari kejauhan (translateZ negatif, transparan), membesar,
+    lalu memudar setelah lewat kamera → foto berikutnya terus muncul dari belakang.
+  - Di ujung lorong muncul penutup (plot twist).
+  - Tanpa JS / prefers-reduced-motion: foto tampil sebagai baris biasa (tanpa 3D).
+  - Klik foto = lightbox (galeri.ts lewat [data-galeri] a[data-foto]).
+  Logika gerak: src/scripts/perjalanan.ts
+*/
+import KepalaBagian from '../KepalaBagian.astro';
+import Sorot from '../Sorot.astro';
+import { perjalanan } from '../../content/situs';
+const n = perjalanan.arsip.length;
+---
+<section id="perjalanan" class="section perjalanan" aria-labelledby="perjalanan-judul">
+  <div class="container">
+    <KepalaBagian id="perjalanan-judul" label={perjalanan.label} judul={perjalanan.judul} />
+    <p class="lorong__ket mono">{perjalanan.arsipKet}</p>
+  </div>
+
+  <div class="lorong" data-lorong style={`--n:${n}`}>
+    <div class="lorong__panggung">
+      <ul class="lorong__tumpuk" data-galeri aria-label="Foto perjalanan, urut waktu">
+        {perjalanan.arsip.map((f) => (
+          <li class="lorong__item" data-lorong-item>
+            <a class="lorong__kartu" href={`${f.src}.webp`} data-foto data-judul={f.teks} data-info={f.kapan} data-kredit="Dok. pribadi" data-alt={`${f.kapan}: ${f.teks}`} data-w={f.w} data-h={f.h}>
+              <img src={`${f.src}-640.webp`} width={f.w} height={f.h} alt="" loading="lazy" decoding="async" />
+              <span class="lorong__teks"><b class="mono">{f.kapan}</b>{f.teks}<span class="visually-hidden"> (perbesar foto)</span></span>
+            </a>
+          </li>
+        ))}
+      </ul>
+
+      <div class="lorong__akhir" data-lorong-akhir>
+        <p class="lorong__kecil mono">{perjalanan.penutup.kecil}</p>
+        <p class="lorong__judul"><Sorot teks={perjalanan.penutup.judul} /></p>
+        <p class="lorong__isi">{perjalanan.penutup.isi}</p>
+      </div>
+
+      <div class="lorong__hud mono" aria-hidden="true">
+        <span data-lorong-tahun>{perjalanan.arsip[0].kapan}</span>
+        <span class="lorong__jalur"><i data-lorong-jalur></i></span>
+        <span><span data-lorong-no>01</span> / {String(n).padStart(2, '0')}</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .perjalanan { padding-bottom: 0; }
+  .lorong__ket { color: var(--c-fog); font-size: 0.78rem; letter-spacing: 0.06em; text-transform: uppercase; margin: 0.5rem 0 0; }
+
+  /* ---------- Kartu (dipakai di kedua mode) ---------- */
+  .lorong__tumpuk { list-style: none; margin: 0; padding: 0; }
+  .lorong__kartu {
+    display: block;
+    background: #f5f3ef;
+    color: #1b1b1b;
+    padding: 8px 8px 0;
+    border-radius: 6px;
+    box-shadow: 0 1px 2px rgb(0 0 0 / 0.25), 0 18px 40px -14px rgb(0 0 0 / 0.6);
+    text-decoration: none;
+  }
+  .lorong__kartu img { display: block; width: 100%; height: auto; border-radius: 3px; background: #ddd; }
+  .lorong__teks { display: block; padding: 0.55rem 0.2rem 0.7rem; font-size: 0.82rem; line-height: 1.35; }
+  .lorong__teks b { display: block; font-weight: 500; font-size: 0.7rem; letter-spacing: 0.06em; color: #5a5650; margin-bottom: 0.15rem; }
+  .lorong__kartu:focus-visible { outline: 2px solid var(--c-aksen); outline-offset: 4px; }
+
+  /* ---------- Mode biasa (tanpa JS / gerak dikurangi): baris geser ---------- */
+  .lorong { padding: 2rem 0 var(--s-8, 4rem); }
+  .lorong__tumpuk {
+    display: flex;
+    gap: 1.25rem;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    padding: 1rem var(--gutter, 1.25rem) 1.5rem;
+    scrollbar-width: none;
+  }
+  .lorong__item { flex: 0 0 min(68vw, 280px); scroll-snap-align: center; align-self: center; }
+  .lorong__akhir { max-width: 40rem; margin: 2rem auto 0; padding-inline: var(--gutter, 1.25rem); }
+  .lorong__hud { display: none; }
+  .lorong__kecil { color: var(--c-aksen); font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; margin: 0 0 0.75rem; }
+  .lorong__judul { font-family: var(--font-display); font-size: clamp(2rem, 5vw, 3.75rem); line-height: 1.02; text-transform: uppercase; margin: 0 0 1rem; color: var(--c-bone); }
+  .lorong__isi { color: var(--c-mist); margin: 0; max-width: 34rem; }
+
+  /* ---------- Mode lorong 3D (JS menambah .lorong--3d) ---------- */
+  .lorong--3d { padding: 0; height: calc((var(--n) + 3) * 48svh); }
+  .lorong--3d .lorong__panggung {
+    position: sticky;
+    top: 0;
+    height: 100svh;
+    overflow: hidden;
+    perspective: 900px;
+    perspective-origin: 50% 50%;
+  }
+  .lorong--3d .lorong__tumpuk { display: block; overflow: visible; padding: 0; position: absolute; inset: 0; transform-style: preserve-3d; pointer-events: none; }
+  .lorong--3d .lorong__item {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: clamp(190px, 21vw, 300px);
+    translate: -50% -50%;
+    will-change: transform, opacity;
+    opacity: 0;
+    pointer-events: none;
+    backface-visibility: hidden;
+  }
+  .lorong--3d .lorong__item.dekat { pointer-events: auto; }
+  .lorong--3d .lorong__kartu { transition: box-shadow 0.3s ease, scale 0.3s ease; }
+  .lorong--3d .lorong__item.dekat .lorong__kartu:hover { scale: 1.04; }
+
+  .lorong--3d .lorong__akhir {
+    position: absolute;
+    inset: 0;
+    margin: 0;
+    max-width: none;
+    display: grid;
+    place-content: center;
+    justify-items: center;
+    text-align: center;
+    padding-inline: var(--gutter, 1.25rem);
+    opacity: 0;
+    pointer-events: none;
+  }
+  .lorong--3d .lorong__akhir.ada { pointer-events: auto; }
+  .lorong--3d .lorong__judul { max-width: 14ch; }
+
+  .lorong--3d .lorong__hud {
+    position: absolute;
+    left: var(--gutter, 1.25rem);
+    right: var(--gutter, 1.25rem);
+    bottom: max(1.25rem, env(safe-area-inset-bottom));
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    color: var(--c-fog);
+    max-width: 1200px;
+    margin-inline: auto;
+  }
+  .lorong__jalur { flex: 1; height: 1px; background: var(--c-line-2); overflow: hidden; }
+  .lorong__jalur i { display: block; height: 100%; background: var(--c-aksen); transform-origin: left; transform: scaleX(0); }
+  [data-lorong-tahun] { color: var(--c-bone); min-width: 5.5em; }
+
+  @media (max-width: 899px) {
+    /* HP: dok melayang di bawah, jadi HUD dinaikkan */
+    .lorong--3d .lorong__hud { bottom: calc(5.5rem + env(safe-area-inset-bottom)); }
+    .lorong--3d .lorong__item { width: min(62vw, 260px); }
+  }
+</style>

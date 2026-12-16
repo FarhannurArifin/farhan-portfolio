@@ -1,0 +1,150 @@
+---
+// Header: bar mengambang. Sembunyi saat scroll turun, muncul saat naik (diatur interaksi.ts).
+// Menu HP memakai <details> bawaan HTML: tetap berfungsi walau JavaScript gagal.
+import Logo from './Logo.astro';
+import TaliTema from './TaliTema.astro';
+import MenuPanel from './MenuPanel.astro';
+import { nav, situs } from '../content/situs';
+---
+<header class="header" data-header>
+  <div class="header__bar">
+    <a href="/" class="header__logo" aria-label="Farhan, ke beranda"><Logo /></a>
+
+    <nav class="header__nav" aria-label="Utama">
+      {nav.map((n) => <a href={n.href}>{n.label}</a>)}
+    </nav>
+
+    <div class="header__aksi">
+      <TaliTema />
+      <a href={situs.whatsapp} class="btn btn--primary btn--sm header__cta" target="_blank" rel="noopener">Ajak kerja sama</a>
+      <details class="menu">
+        <summary class="burger" aria-label="Buka menu">
+          <span class="burger__garis" aria-hidden="true"><i></i><i></i></span>
+        </summary>
+        <MenuPanel arah="bawah" label="Menu" />
+      </details>
+    </div>
+  </div>
+</header>
+
+<style>
+  .header {
+    position: fixed;
+    inset: 0 0 auto 0;
+    z-index: 80;
+    padding: 0.75rem var(--gutter) 0;
+    pointer-events: none;
+    transition: translate 0.6s var(--ease-out) 0.1s, opacity 0.5s var(--ease) 0.1s, scale 0.6s var(--ease-out) 0.1s,
+      visibility 0s;
+  }
+  /*
+    Setelah hero terlewati (class nav-tergulir di <html>, diatur interaksi.ts):
+    - HP (< 900 px): header pergi ke atas, navigasi pindah ke dok bawah.
+    - Desktop sempit (900–1399 px): header TETAP melayang di atas (tidak ada ruang untuk rel kiri).
+    - Desktop lebar (≥ 1400 px): header bergeser keluar ke kiri-atas, navigasi pindah ke rel kiri.
+  */
+  @media (max-width: 899.98px) {
+    :global(.nav-tergulir) .header {
+      translate: 0 -130%;
+      visibility: hidden;
+      transition: translate 0.5s var(--ease-out), visibility 0s linear 0.5s;
+    }
+  }
+  @media (min-width: 1400px) {
+    .header {
+      transform-origin: 0 0;
+    }
+    :global(.nav-tergulir) .header {
+      translate: -4rem -120%;
+      scale: 0.94;
+      opacity: 0;
+      visibility: hidden;
+      transition: translate 0.6s var(--ease-out), opacity 0.35s var(--ease), scale 0.6s var(--ease-out),
+        visibility 0s linear 0.6s;
+    }
+  }
+  .header__bar {
+    position: relative;
+    pointer-events: auto;
+    max-width: var(--w-content);
+    margin-inline: auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--s-4);
+    min-height: 3.5rem;
+    padding: 0.5rem 0.5rem 0.5rem 1rem;
+    border: 1px solid transparent;
+    border-radius: var(--r-feature);
+    transition: background-color var(--t-base) var(--ease), border-color var(--t-base) var(--ease),
+      backdrop-filter var(--t-base) var(--ease);
+  }
+  .header:global(.tergulir) .header__bar,
+  .header:has(.menu[open]) .header__bar {
+    background: rgb(var(--rgb-kaca) / 0.78);
+    border-color: var(--c-line);
+    -webkit-backdrop-filter: blur(14px) saturate(1.4);
+    backdrop-filter: blur(14px) saturate(1.4);
+  }
+  .header__logo {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    text-decoration: none;
+  }
+  .header__nav {
+    display: none;
+    gap: 2rem;
+    font-size: var(--fs-sm);
+  }
+  .header__nav a {
+    color: var(--c-mist);
+    text-decoration: none;
+    transition: color var(--t-base) var(--ease);
+  }
+  .header__nav a:hover,
+  .header__nav a[aria-current='true'] {
+    color: var(--c-bone);
+  }
+  .header__nav a {
+    position: relative;
+  }
+  .header__nav a::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    bottom: -0.45rem;
+    width: 4px;
+    height: 4px;
+    margin-left: -2px;
+    border-radius: 50%;
+    background: var(--c-aksen);
+    opacity: 0;
+    scale: 0;
+    transition: opacity 0.3s var(--ease), scale 0.4s var(--ease-out);
+  }
+  .header__nav a[aria-current='true']::after {
+    opacity: 1;
+    scale: 1;
+  }
+  .header__aksi {
+    display: flex;
+    align-items: center;
+    gap: var(--s-2);
+  }
+  .header__cta {
+    display: none;
+  }
+
+  @media (min-width: 900px) {
+    .header__nav {
+      display: flex;
+    }
+    .header__cta {
+      display: inline-flex;
+    }
+    .menu {
+      display: none;
+    }
+  }
+</style>

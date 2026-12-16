@@ -1,0 +1,186 @@
+---
+// Satu lightbox untuk semua galeri di halaman (logika: src/scripts/galeri.ts).
+// Kontrol: panah kiri/kanan (tombol & keyboard), geser kiri/kanan di HP, Esc / klik latar = tutup.
+import Ikon from './Ikon.astro';
+---
+<dialog class="lb" data-lightbox aria-label="Foto besar">
+  <div class="lb__isi">
+    <header class="lb__kepala">
+      <span class="lb__hitung" data-lb-hitung>01 / 09</span>
+      <button type="button" class="lb__btn" data-lb-tutup aria-label="Tutup foto"><Ikon nama="tutup" ukuran={22} /></button>
+    </header>
+    <figure class="lb__figur">
+      <div class="lb__bingkai">
+        <img class="lb__img" data-lb-img alt="" decoding="async" />
+        <span class="lb__af" aria-hidden="true"></span>
+      </div>
+      <figcaption class="lb__cap">
+        <span class="lb__judul" data-lb-judul></span>
+        <span class="lb__info" data-lb-info></span>
+        <span class="lb__kredit" data-lb-kredit></span>
+      </figcaption>
+    </figure>
+    <button type="button" class="lb__btn lb__nav lb__nav--kiri" data-lb-mundur aria-label="Foto sebelumnya"><Ikon nama="panah" ukuran={22} /></button>
+    <button type="button" class="lb__btn lb__nav lb__nav--kanan" data-lb-maju aria-label="Foto berikutnya"><Ikon nama="panah" ukuran={22} /></button>
+  </div>
+</dialog>
+
+<style>
+  .lb {
+    width: 100%;
+    max-width: none;
+    height: 100%;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: #fff;
+    overflow: hidden;
+  }
+  .lb::backdrop {
+    background: rgb(4 4 6 / 0.94);
+  }
+  .lb[open] {
+    display: block;
+  }
+  .lb__isi {
+    position: relative;
+    height: 100%;
+    display: grid;
+    grid-template-rows: auto 1fr;
+    padding: env(safe-area-inset-top) 0 env(safe-area-inset-bottom);
+    animation: lb-buka 0.35s var(--ease-out);
+  }
+  .lb__kepala {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.75rem 0.75rem 0 1.25rem;
+  }
+  .lb__hitung {
+    font-family: var(--font-mono);
+    font-size: var(--fs-caption);
+    letter-spacing: 0.1em;
+    color: rgb(255 255 255 / 0.75);
+  }
+  .lb__btn {
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    border: 1px solid rgb(255 255 255 / 0.14);
+    border-radius: 50%;
+    background: rgb(255 255 255 / 0.06);
+    color: #fff;
+    cursor: pointer;
+    transition: background var(--t-fast) var(--ease);
+  }
+  .lb__btn:hover {
+    background: rgb(255 255 255 / 0.16);
+  }
+  .lb__btn:active {
+    scale: 0.94;
+  }
+  .lb__figur {
+    display: grid;
+    align-content: center;
+    justify-items: center;
+    gap: 1rem;
+    min-height: 0;
+    padding: 0.5rem 1rem 1.25rem;
+    touch-action: pan-y;
+  }
+  .lb__bingkai {
+    position: relative;
+    max-width: 100%;
+    line-height: 0;
+  }
+  .lb__img {
+    max-width: min(100%, 923px);
+    max-height: calc(100dvh - 12rem);
+    width: auto;
+    height: auto;
+    border-radius: 0.6rem;
+    box-shadow: 0 30px 90px -20px rgb(0 0 0 / 0.9);
+    transition: opacity 0.25s var(--ease), translate 0.35s var(--ease-out);
+  }
+  .lb.ganti .lb__img {
+    opacity: 0;
+    translate: var(--arah, 0) 0;
+  }
+  /* Kotak fokus kamera muncul sebentar setiap foto berganti */
+  .lb__af {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 64px;
+    height: 64px;
+    translate: -50% -50%;
+    border: 1.5px solid #4ade80;
+    border-radius: 4px;
+    opacity: 0;
+    pointer-events: none;
+  }
+  .lb.fokus .lb__af {
+    animation: lb-af 0.7s var(--ease-out);
+  }
+  .lb__cap {
+    display: grid;
+    justify-items: center;
+    gap: 0.2rem;
+    text-align: center;
+    max-width: 40rem;
+  }
+  .lb__judul {
+    font-family: var(--font-display);
+    font-size: var(--fs-lg);
+    font-weight: 500;
+    letter-spacing: -0.02em;
+  }
+  .lb__info,
+  .lb__kredit {
+    font-size: var(--fs-caption);
+    color: rgb(255 255 255 / 0.72);
+  }
+  .lb__nav {
+    position: absolute;
+    top: 50%;
+    translate: 0 -50%;
+  }
+  .lb__nav--kiri {
+    left: 1rem;
+  }
+  .lb__nav--kiri :global(svg) {
+    rotate: 180deg;
+  }
+  .lb__nav--kanan {
+    right: 1rem;
+  }
+  @media (max-width: 639.98px) {
+    .lb__nav {
+      top: auto;
+      bottom: calc(1rem + env(safe-area-inset-bottom));
+      translate: none;
+    }
+    .lb__figur {
+      padding-bottom: 5rem;
+    }
+    .lb__img {
+      max-height: calc(100dvh - 15rem);
+    }
+  }
+  @keyframes lb-buka {
+    from { opacity: 0; scale: 0.97; }
+  }
+  @keyframes lb-af {
+    0% { opacity: 0; scale: 1.6; }
+    35% { opacity: 1; scale: 1; }
+    80% { opacity: 1; }
+    100% { opacity: 0; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .lb__isi, .lb.fokus .lb__af { animation: none; }
+    .lb__img { transition: none; }
+  }
+</style>
