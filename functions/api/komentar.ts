@@ -6,12 +6,16 @@
     (dicek dari isi file, bukan dari namanya). Ditampilkan lewat /api/foto/<id>.
   - "situs" adalah jebakan bot (kolom tersembunyi): kalau terisi, pura-pura sukses.
   - Batas: nama 2–40 huruf, komentar 2–400 huruf, tanpa tautan, 1 komentar / 45 detik, 8 / hari per pengunjung.
-  - IP tidak disimpan; yang disimpan hanya hash-nya (untuk batas kirim).
+  - IP tidak disimpan; yang disimpan hanya hash-nya (untuk batas kirim). Hash memakai garam rahasia
+    GARAM_IP (secret Cloudflare), supaya IP tidak bisa ditebak ulang walau isi database bocor.
+    Pasang sekali: npx wrangler pages secret put GARAM_IP --project-name farhanarifin
+  - Batas kirim dicek DI DALAM perintah INSERT (satu langkah), jadi kiriman serentak tidak bisa lolos.
   Sembunyikan foto saja: ... --command "UPDATE komentar SET ada_foto=0 WHERE id=123"
   Sembunyikan komentar: npx wrangler d1 execute farhan-guestbook --remote --command "UPDATE komentar SET tampil=0 WHERE id=123"
 */
 interface Env {
   DB?: D1Database;
+  GARAM_IP?: string;
 }
 type Ctx = { request: Request; env: Env };
 
@@ -38,8 +42,8 @@ const rapikan = (s: unknown, maks: number) =>
     .trim()
     .slice(0, maks + 1);
 
-async function hash(teks: string) {
-  const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode('farhan-guestbook:' + teks));
+async function hash(teks: string, garam = 'farhan-guestbook:') {
+  const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(garam + teks));
   return [...new Uint8Array(b)].map((x) => x.toString(16).padStart(2, '0')).join('');
 }
 
@@ -59,7 +63,10 @@ export const onRequestPost = async ({ request, env }: Ctx) => {
   if (!env.DB) return json({ error: 'Guestbook belum aktif.' }, 503);
   const asal = request.headers.get('origin');
   if (asal && new URL(asal).host !== new URL(request.url).host) return json({ error: 'Asal tidak dikenal.' }, 403);
-  if (Number(request.headers.get('content-length') || 0) > MAKS_FOTO + 8000) return json({ error: 'Fotonya terlalu besar.' }, 413);
+  // Browser selalu mengirim content-length; tanpa itu ukuran kiriman tidak bisa dibatasi sebelum dibaca.
+  const panjang = Number(request.headers.get('content-length'));
+  if (!panjang) return json({ error: 'Format salah.' }, 411);
+  if (panjang > MAKS_FOTO + 8000) return json({ error: 'Fotonya terlalu besar.' }, 413);
 
   let body: Record<string, unknown> = {};
   let foto: Uint8Array | null = null;
@@ -87,7 +94,7 @@ export const onRequestPost = async ({ request, env }: Ctx) => {
   if (/(https?:\/\/|www\.|\b[a-z0-9-]+\.(com|net|org|xyz|io|id|ly|me)\b)/i.test(nama + ' ' + isi))
     return json({ error: 'Tautan belum boleh dikirim di sini.' }, 422);
 
-  const ip = await hash(request.headers.get('cf-connecting-ip') || 'lokal');
+  const ip = await hash(request.headers.get('cf-connecting-ip') || 'lokal', env.GARAM_IP);
   const kini = Date.now();
   const hitung = await env.DB.prepare(
     'SELECT SUM(waktu > ?) AS baru, SUM(waktu > ?) AS hari FROM komentar WHERE ip = ? AND waktu > ?',
@@ -97,10 +104,18 @@ export const onRequestPost = async ({ request, env }: Ctx) => {
   if ((hitung?.baru ?? 0) > 0) return json({ error: 'Pelan-pelan 🙂 tunggu sebentar sebelum kirim lagi.' }, 429);
   if ((hitung?.hari ?? 0) >= 8) return json({ error: 'Batas komentar hari ini sudah tercapai. Makasih banyak!' }, 429);
 
-  const r = await env.DB.prepare('INSERT INTO komentar (nama, isi, waktu, ip, ada_foto) VALUES (?, ?, ?, ?, ?) RETURNING id')
-    .bind(nama, isi, kini, ip, foto ? 1 : 0)
+  // Batas dicek lagi di dalam INSERT: D1 menjalankan penulisan satu per satu, jadi kiriman serentak tidak lolos.
+  const r = await env.DB.prepare(
+    `INSERT INTO komentar (nama, isi, waktu, ip, ada_foto)
+     SELECT ?, ?, ?, ?, ?
+     WHERE (SELECT COUNT(*) FROM komentar WHERE ip = ? AND waktu > ?) = 0
+       AND (SELECT COUNT(*) FROM komentar WHERE ip = ? AND waktu > ?) < 8
+     RETURNING id`,
+  )
+    .bind(nama, isi, kini, ip, foto ? 1 : 0, ip, kini - 45_000, ip, kini - 86_400_000)
     .first<{ id: number }>();
   const id = r?.id ?? 0;
+  if (!id) return json({ error: 'Pelan-pelan 🙂 tunggu sebentar sebelum kirim lagi.' }, 429);
   if (foto && id) await env.DB.prepare('INSERT INTO foto (id, tipe, data) VALUES (?, ?, ?)').bind(id, tipeFoto, foto).run();
   return json({ ok: true, data: { id, nama, isi, waktu: kini, foto: foto ? 1 : 0 } }, 201);
 };

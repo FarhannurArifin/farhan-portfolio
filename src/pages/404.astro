@@ -1,0 +1,38 @@
+---
+/* Halaman tidak ditemukan. Cloudflare Pages memakai dist/404.html dengan status 404 (bukan 200),
+   jadi alamat yang tidak ada (mis. /.env) tidak lagi terlihat seperti halaman yang "berhasil". */
+import Dasar from '../layouts/Dasar.astro';
+import Kembali from '../components/Kembali.astro';
+---
+<Dasar judul="Halaman tidak ditemukan" deskripsi="Halaman yang kamu cari tidak ada.">
+  <section class="hilang container">
+    <p class="hilang__kode">404</p>
+    <h1>Halaman ini tidak ada.</h1>
+    <p class="hilang__teks">Mungkin alamatnya salah ketik, atau halamannya sudah dipindah.</p>
+    <Kembali href="/" label="Kembali ke beranda" />
+  </section>
+</Dasar>
+
+<style>
+  .hilang {
+    min-height: 80svh;
+    display: grid;
+    place-content: center;
+    justify-items: start;
+    gap: var(--s-4);
+    padding-block: 8rem 4rem;
+  }
+  .hilang__kode {
+    font-family: var(--font-mono);
+    color: var(--c-aksen);
+    letter-spacing: 0.1em;
+  }
+  .hilang h1 {
+    font-size: clamp(2rem, 6vw, 3.5rem);
+    line-height: 1.05;
+  }
+  .hilang__teks {
+    color: var(--c-fog);
+    max-width: 40ch;
+  }
+</style>
