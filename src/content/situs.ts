@@ -38,6 +38,7 @@ export const nav = [
   { label: 'Education', href: '/#pendidikan', ikon: 'toga' },
   { label: 'Hobbies', href: '/#hobi', ikon: 'kamera' },
   { label: 'Contact', href: '/#kontak', ikon: 'pesan' },
+  { label: 'Products', href: '/produk', ikon: 'dokumen' },
 ];
 
 /** Layar pembuka berlapis: judul naik lewat di belakang badan. */

@@ -1,0 +1,126 @@
+---
+/*
+  Produk gratis #1: ceklis keamanan website UMKM.
+  Isinya diambil dari audit yang benar-benar dijalankan pada website ini (Desember 2026).
+  Centang tersimpan di perangkat pengunjung (localStorage), tombol "Simpan PDF" memakai dialog cetak browser.
+*/
+import Dasar from '../../layouts/Dasar.astro';
+import Ikon from '../../components/Ikon.astro';
+import Kembali from '../../components/Kembali.astro';
+import { ceklisKeamanan } from '../../content/produk';
+import { situs } from '../../content/situs';
+const total = ceklisKeamanan.reduce((n, b) => n + b.isi.length, 0);
+let no = 0;
+---
+<Dasar judul="Ceklis keamanan website UMKM" deskripsi={`Ceklis gratis ${total} hal untuk mengecek keamanan website UMKM: akun, header, formulir, dan file. Dari audit website saya sendiri.`}>
+  <header class="ck__kepala">
+    <div class="container">
+      <div class="ck__balik"><Kembali href="/produk" label="Semua produk" /></div>
+      <p class="ck__label"><span>Gratis</span> Ceklis · {total} poin</p>
+      <h1>Ceklis keamanan website UMKM.</h1>
+      <p class="ck__ringkas">
+        Ini hal-hal yang saya periksa saat website saya sendiri diaudit dengan bantuan AI. Centang yang sudah aman di webmu.
+        Centangnya tersimpan di perangkatmu, jadi bisa dilanjutkan kapan saja.
+      </p>
+      <div class="ck__aksi">
+        <p class="ck__progres" aria-live="polite"><strong data-ck-jumlah>0</strong> dari {total} sudah aman</p>
+        <button type="button" class="btn btn--ghost btn--sm" data-ck-cetak hidden><Ikon nama="dokumen" ukuran={16} />Simpan PDF</button>
+      </div>
+      <div class="ck__bar" aria-hidden="true"><span data-ck-bar></span></div>
+    </div>
+  </header>
+
+  <div class="container ck__isi" data-ck>
+    {ceklisKeamanan.map((b, bi) => (
+      <section class="ck__bagian" aria-labelledby={`b-${bi}`}>
+        <p class="ck__kicker">{String(bi + 1).padStart(2, '0')} · {b.isi.length} poin</p>
+        <h2 id={`b-${bi}`}>{b.nama}</h2>
+        <ol class="ck__daftar">
+          {b.isi.map((c) => {
+            no += 1;
+            const id = `cek-${no}`;
+            return (
+              <li>
+                <input type="checkbox" id={id} data-ck-kotak />
+                <label for={id}>
+                  <span class="ck__kotak" aria-hidden="true"><Ikon nama="centang" ukuran={16} /></span>
+                  <span class="ck__teks">
+                    <strong><span class="ck__no">{String(no).padStart(2, '0')}</span>{c.judul}</strong>
+                    <span>{c.kenapa}</span>
+                    <span class="ck__cara"><em>Cara cek:</em> {c.cara}</span>
+                  </span>
+                </label>
+              </li>
+            );
+          })}
+        </ol>
+      </section>
+    ))}
+
+    <aside class="ck__penutup">
+      <h2>Butuh dibantu mengecek webmu?</h2>
+      <p>Kirim DM "WEB" di Instagram. Ceklis berikutnya saya bagikan dulu di sana.</p>
+      <div class="ck__tombol">
+        <a class="btn btn--primary" href={situs.instagram} target="_blank" rel="noopener"><Ikon nama="ig" ukuran={18} />@farhannur.arifin</a>
+        <a class="btn btn--ghost" href="/produk">Produk lainnya</a>
+      </div>
+      <p class="ck__catatan">Ceklis ini pegangan dasar, bukan pengganti audit keamanan profesional.</p>
+    </aside>
+  </div>
+</Dasar>
+
+<script>
+  import '../../scripts/ceklis';
+</script>
+
+<style>
+  .ck__kepala { padding: clamp(7rem, 6rem + 5vw, 10rem) 0 var(--s-8); }
+  .ck__balik { margin-bottom: var(--s-6); }
+  .ck__label, .ck__kicker { font-family: var(--font-mono); font-size: var(--fs-caption); text-transform: uppercase; letter-spacing: 0.08em; color: var(--c-fog); }
+  .ck__label { display: flex; align-items: center; gap: 0.6rem; margin-bottom: var(--s-3); }
+  .ck__label span { padding: 0.2rem 0.6rem; border-radius: 999px; background: var(--c-aksen); color: var(--c-void); }
+  .ck__kepala h1 { font-size: clamp(2.5rem, 1.7rem + 4.5vw, 5rem); line-height: 1; letter-spacing: -0.04em; max-width: 15ch; }
+  .ck__ringkas { margin-top: var(--s-5); max-width: 58ch; color: var(--c-pearl); line-height: 1.65; }
+  .ck__aksi { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s-3); margin-top: var(--s-6); max-width: 760px; }
+  .ck__progres { color: var(--c-pearl); }
+  .ck__progres strong { color: var(--c-bone); font-size: var(--fs-lg); }
+  .ck__aksi .btn { display: inline-flex; align-items: center; gap: 0.45rem; }
+  .ck__bar { margin-top: var(--s-3); max-width: 760px; height: 6px; border-radius: 999px; background: var(--c-line); overflow: hidden; }
+  .ck__bar span { display: block; height: 100%; width: 0; background: var(--c-aksen); transition: width var(--t-base) var(--ease); }
+
+  .ck__isi { display: grid; gap: clamp(2.5rem, 2rem + 2vw, 4rem); max-width: 760px; padding-bottom: clamp(4rem, 3rem + 4vw, 7rem); }
+  .ck__kicker { margin-bottom: var(--s-2); }
+  .ck__bagian h2, .ck__penutup h2 { font-size: clamp(1.6rem, 1.3rem + 1.5vw, 2.4rem); letter-spacing: -0.03em; margin-bottom: var(--s-5); }
+  .ck__daftar { list-style: none; display: grid; gap: var(--s-3); }
+  .ck__daftar input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+  .ck__daftar label {
+    display: flex; gap: var(--s-4); padding: var(--s-5); border: 1px solid var(--c-line); border-radius: 18px;
+    background: var(--c-obsidian); cursor: pointer; transition: border-color var(--t-base) var(--ease), background-color var(--t-base) var(--ease);
+  }
+  .ck__daftar label:hover { border-color: var(--c-line-2); }
+  .ck__daftar input:focus-visible + label { outline: 2px solid var(--c-aksen); outline-offset: 2px; }
+  .ck__kotak {
+    flex: none; display: grid; place-items: center; width: 26px; height: 26px; margin-top: 0.1rem;
+    border: 1.5px solid var(--c-fog); border-radius: 8px; color: transparent; transition: all var(--t-fast) var(--ease);
+  }
+  .ck__daftar input:checked + label { border-color: rgb(var(--rgb-aksen) / 0.5); }
+  .ck__daftar input:checked + label .ck__kotak { background: var(--c-aksen); border-color: var(--c-aksen); color: var(--c-void); }
+  .ck__teks { display: grid; gap: 0.35rem; }
+  .ck__teks strong { display: flex; gap: 0.6rem; letter-spacing: -0.01em; line-height: 1.4; }
+  .ck__no { font-family: var(--font-mono); font-size: var(--fs-caption); color: var(--c-fog); padding-top: 0.2rem; }
+  .ck__teks > span { color: var(--c-pearl); font-size: var(--fs-sm); line-height: 1.6; }
+  .ck__cara { color: var(--c-mist) !important; }
+  .ck__cara em { font-style: normal; color: var(--c-bone); font-weight: 500; }
+
+  .ck__penutup { padding-top: var(--s-8); border-top: 1px solid var(--c-line); }
+  .ck__penutup > p { color: var(--c-pearl); line-height: 1.6; }
+  .ck__tombol { display: flex; flex-wrap: wrap; gap: var(--s-3); margin-top: var(--s-5); }
+  .ck__tombol .btn { display: inline-flex; align-items: center; gap: 0.5rem; }
+  .ck__catatan { margin-top: var(--s-6); font-size: var(--fs-sm); color: var(--c-mist) !important; }
+
+  @media print {
+    :global(header.header), :global(.dok), :global(.rel), :global(.footer), :global(.kembali), :global(.kembali-melayang), :global(.kursor), :global(.tali), .ck__aksi .btn, .ck__tombol { display: none !important; }
+    .ck__kepala { padding-top: 0; }
+    .ck__daftar label { break-inside: avoid; }
+  }
+</style>
