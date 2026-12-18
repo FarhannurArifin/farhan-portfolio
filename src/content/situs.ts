@@ -171,7 +171,7 @@ export const perjalanan = {
   /** Muncul di ujung lorong, setelah foto terakhir lewat. */
   penutup: {
     kecil: 'Plot twist',
-    judul: 'Ditawari kontrak esport Dewa United, saya memilih *kuliah*.',
+    judul: 'Ditawari kontrak tim esport MDL, saya memilih *kuliah*.',
     isi: 'S1 Informatika di Universitas Widyatama, lalu 3 tahun di PT Trader Teknikal. Sekarang semua itu saya satukan untuk membangun website.',
   },
   langkah: [
@@ -181,7 +181,7 @@ export const perjalanan = {
     { kapan: '2014', judul: 'Juara Harapan I, lomba foto', isi: 'Lomba fotografi Diskominfo Kota Tarakan. Waktu itu saya bersaing dengan peserta yang sudah SMA.', hobi: 'fotografi', foto: '/img/foto/sertifikat-2014.webp' },
     { kapan: 'SMPN 1 Tarakan', judul: 'Juara teater', isi: 'Belajar tampil, menghafal naskah, dan bekerja sama dengan tim panggung.', hobi: 'teater' },
     { kapan: 'MAN Tarakan', judul: 'Paduan suara & MLBB', isi: 'Ikut paduan suara gabungan SMA se-Tarakan, dan membawa nama Kalimantan Utara di MLBB tingkat nasional.', hobi: 'esport' },
-    { kapan: 'Plot twist', judul: 'Tawaran Dewa United', isi: 'Saya sempat ditawari kontrak esport. Setelah menimbang, saya memilih kuliah.', hobi: 'esport', sorot: true },
+    { kapan: 'Plot twist', judul: 'Tawaran tim esport MDL', isi: 'Saya sempat ditawari kontrak tim esport MDL. Setelah menimbang, saya memilih kuliah.', hobi: 'esport', sorot: true },
     { kapan: 'Kuliah', judul: 'S1 Informatika, Universitas Widyatama', isi: 'Merantau ke Bandung dan lulus sebagai S.Kom. Di sela kuliah, saya mulai serius bermain billiard.', hobi: 'billiard' },
     { kapan: '3 tahun', judul: 'PT Trader Teknikal', isi: 'Social media strategist sekaligus pembicara kelas: konten, iklan Instagram dan TikTok, serta data pasar.' },
     { kapan: 'Now', judul: 'Membangun website', isi: 'Semua pengalaman tadi saya satukan di sini: disiplin, naluri konten, dan vibe coding, dikerjakan dengan konsisten sampai tuntas.' },
@@ -323,7 +323,7 @@ export const hobi: Hobi[] = [
       { kicker: 'MAN Tarakan', judul: 'Dari main bareng ke turnamen.', isi: 'Saya mulai serius di Mobile Legends saat di MAN Tarakan, dan tim kami terus juara di turnamen yang kami ikuti.', foto: '/img/journey/aw-radar-2018.webp', keterangan: 'Juara 1 bersama tim AW · Radar Tarakan · Apr 2018' },
       { kicker: '2018', judul: 'Trofi demi trofi.', isi: 'Bersama tim AW (Auto Win), trofi ke-11 kami dapat pada November 2018.', foto: '/img/journey/aw-trofi-11-2018.webp', keterangan: 'Trofi ke-11 tim AW · Nov 2018' },
       { kicker: 'National stage', judul: 'Bawa nama Kalimantan Utara.', isi: 'Kami mewakili Kalimantan Utara dan bertanding melawan tim dari seluruh Indonesia. Di Tokopedia IENC 2019 kami juara 2 regional Kalimantan Utara & Sulawesi Tengah.', foto: '/img/journey/ienc-2019.webp', keterangan: 'Tokopedia IENC 2019 · Jun 2019' },
-      { kicker: 'Plot twist', judul: 'Ditawari Dewa United, saya pilih *kuliah*.', isi: 'Saya sempat ditawari kontrak esport. Bukan keputusan mudah, tapi saya memilih S1 Informatika sampai lulus. Strategi dan kerja tim dari MLBB tetap terbawa sampai sekarang.', foto: '/img/journey/wisuda.webp', keterangan: 'Wisuda · Universitas Widyatama · 2026' },
+      { kicker: 'Plot twist', judul: 'Ditawari tim esport MDL, saya pilih *kuliah*.', isi: 'Saya sempat ditawari kontrak tim esport MDL. Bukan keputusan mudah, tapi saya memilih S1 Informatika sampai lulus. Strategi dan kerja tim dari MLBB tetap terbawa sampai sekarang.', foto: '/img/journey/wisuda.webp', keterangan: 'Wisuda · Universitas Widyatama · 2026' },
     ],
   },
   {
