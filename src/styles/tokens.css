@@ -1,6 +1,6 @@
 /*
   Token desain portofolio Farhan (diturunkan dari resep Tenara) — SATU tempat untuk warna, huruf, jarak, sudut, dan gerak.
-  Gaya: monokrom brutalist + arsitektur konten (Geist Sans/Mono, tabel terminal, transisi piksel) — huruf monumen bergradasi, garis rambut, sudut tajam, satu aksen ember oranye untuk hal kecil. Mode terang di blok paling bawah.
+  Gaya: monokrom brutalist + arsitektur konten (Geist Sans/Mono, tabel terminal, transisi piksel) — huruf monumen bergradasi, garis rambut, sudut tajam, aksen monokrom ink/krem (tanpa oranye). Mode terang di blok paling bawah.
   Diadaptasi: warna teks kecil minimal #888 agar lolos kontras WCAG AA di permukaan gelap.
 */
 
@@ -53,7 +53,7 @@
   --c-line-2: rgb(241 241 241 / 0.18);
 
   /* --- Aksen: ember oranye, HANYA untuk hal kecil (titik status, penanda, angka kecil) --- */
-  --c-aksen: #ff6436;          /* 6,4 di void, 5 di slate */
+  --c-aksen: #f0ede7;          /* krem kertas (identitas studio: ink #231f20 + cream #f0ede7) */
   --c-aksen-cta: #f1f1f1;      /* tombol utama = monokrom (tidak ada warna CTA) */
   --c-aksen-cta-hover: #c9c7cc;
   --c-deep-current: #2a1a14;
@@ -76,9 +76,9 @@
   --rgb-teks: 241 241 241;
   --rgb-latar: 17 17 17;
   --rgb-kaca: 22 22 22;
-  --rgb-aksen: 255 100 54;
+  --rgb-aksen: 240 237 231;
   --rgb-aksen-cta: 241 241 241;
-  --c-naik: #ff6436;      /* ▲ di ticker */
+  --c-naik: #f0ede7;      /* ▲ di ticker */
 
   --grad-aksen-wash: linear-gradient(90deg, rgb(var(--rgb-teks) / 0.05) 0%, transparent 61%);
   --grad-aura: radial-gradient(60% 55% at 70% 0%, rgb(241 241 241 / 0.06) 0%, transparent 70%);
@@ -161,7 +161,7 @@
   --c-line: rgb(60 58 62 / 0.15);
   --c-line-2: rgb(60 58 62 / 0.26);
 
-  --c-aksen: #b93a0e;
+  --c-aksen: #231f20;
   --c-aksen-cta: #161616;
   --c-aksen-cta-hover: #3c3a3e;
   --c-deep-current: #ffe6dc;
@@ -172,9 +172,9 @@
   --rgb-teks: 22 22 22;
   --rgb-latar: 248 248 248;
   --rgb-kaca: 255 255 255;
-  --rgb-aksen: 185 58 14;
+  --rgb-aksen: 35 31 32;
   --rgb-aksen-cta: 22 22 22;
-  --c-naik: #b93a0e;
+  --c-naik: #231f20;
 
   --grad-aura: radial-gradient(60% 55% at 70% 0%, rgb(255 255 255 / 0.9) 0%, transparent 70%);
 }
@@ -194,12 +194,12 @@
   --c-fog: #929194;
   --c-line: rgb(241 241 241 / 0.1);
   --c-line-2: rgb(241 241 241 / 0.18);
-  --c-aksen: #ff6436;
+  --c-aksen: #f0ede7;
   --c-aksen-cta: #f1f1f1;
   --c-aksen-cta-hover: #c9c7cc;
   --rgb-teks: 241 241 241;
   --rgb-latar: 17 17 17;
-  --rgb-aksen: 255 100 54;
+  --rgb-aksen: 240 237 231;
   --grad-monumen: linear-gradient(180deg, #6e6c70 0%, #b9b7bb 38%, #dcd6d6 68%, #f1f1f1 100%);
   background: var(--c-graphite);
   color: var(--c-bone);
@@ -227,12 +227,12 @@
   --c-fog: #69686a;
   --c-line: rgb(60 58 62 / 0.15);
   --c-line-2: rgb(60 58 62 / 0.26);
-  --c-aksen: #b93a0e;
+  --c-aksen: #231f20;
   --c-aksen-cta: #161616;
   --c-aksen-cta-hover: #3c3a3e;
   --rgb-teks: 22 22 22;
   --rgb-latar: 248 248 248;
-  --rgb-aksen: 185 58 14;
+  --rgb-aksen: 35 31 32;
   --grad-monumen: linear-gradient(180deg, #000 0%, #3c3a3e 45%, #6e6c70 100%);
   background: var(--c-void);
   color: var(--c-bone);
@@ -251,12 +251,12 @@
   --c-fog: #929194;
   --c-line: rgb(241 241 241 / 0.1);
   --c-line-2: rgb(241 241 241 / 0.18);
-  --c-aksen: #ff6436;
+  --c-aksen: #f0ede7;
   --c-aksen-cta: #f1f1f1;
   --c-aksen-cta-hover: #c9c7cc;
   --rgb-teks: 241 241 241;
   --rgb-latar: 17 17 17;
-  --rgb-aksen: 255 100 54;
+  --rgb-aksen: 240 237 231;
   --grad-monumen: linear-gradient(180deg, #6e6c70 0%, #b9b7bb 38%, #dcd6d6 68%, #f1f1f1 100%);
 }
 
@@ -280,12 +280,12 @@
   --c-fog: #929194;
   --c-line: rgb(241 241 241 / 0.1);
   --c-line-2: rgb(241 241 241 / 0.18);
-  --c-aksen: #ff6436;
+  --c-aksen: #f0ede7;
   --c-aksen-cta: #f1f1f1;
   --c-aksen-cta-hover: #c9c7cc;
   --rgb-teks: 241 241 241;
   --rgb-latar: 17 17 17;
-  --rgb-aksen: 255 100 54;
+  --rgb-aksen: 240 237 231;
   --rgb-kaca: 22 22 22;
 }
 .nada-terang {
@@ -302,11 +302,11 @@
   --c-fog: #69686a;
   --c-line: rgb(60 58 62 / 0.15);
   --c-line-2: rgb(60 58 62 / 0.26);
-  --c-aksen: #b93a0e;
+  --c-aksen: #231f20;
   --c-aksen-cta: #161616;
   --c-aksen-cta-hover: #3c3a3e;
   --rgb-teks: 22 22 22;
   --rgb-latar: 248 248 248;
-  --rgb-aksen: 185 58 14;
+  --rgb-aksen: 35 31 32;
   --rgb-kaca: 255 255 255;
 }

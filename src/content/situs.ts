@@ -32,13 +32,13 @@ export const kontakIkon = [
 ].filter((k) => k.href);
 
 export const nav = [
+  { label: 'Beranda', href: '/', ikon: 'rumah' },
   { label: 'About', href: '/portofolio#tentang', ikon: 'orang' },
   { label: 'Projects', href: '/portofolio#karya', ikon: 'jendela' },
   { label: 'Journey', href: '/portofolio#perjalanan', ikon: 'langkah' },
   { label: 'Education', href: '/portofolio#pendidikan', ikon: 'toga' },
   { label: 'Hobbies', href: '/portofolio#hobi', ikon: 'kamera' },
   { label: 'Contact', href: '/portofolio#kontak', ikon: 'pesan' },
-  { label: 'Products', href: '/', ikon: 'dokumen' },
 ];
 
 /** Layar pembuka berlapis: judul naik lewat di belakang badan. */

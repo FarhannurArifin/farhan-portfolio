@@ -13,8 +13,10 @@ interface Props {
   judul?: string;
   deskripsi?: string;
   gambar?: string;
+  /** true = tanpa navigasi situs (header, rel, dok) — dipakai beranda katalog & halaman produk. */
+  polos?: boolean;
 }
-const { judul, deskripsi = situs.deskripsi, gambar = '/img/og.jpg' } = Astro.props;
+const { judul, deskripsi = situs.deskripsi, gambar = '/img/og.jpg', polos = false } = Astro.props;
 const title = judul ? `${judul} · ${situs.namaPendek}` : `${situs.nama}, ${situs.gelar} · ${situs.tagline}`;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const og = new URL(gambar, Astro.site);
@@ -30,7 +32,9 @@ const og = new URL(gambar, Astro.site);
     <meta name="theme-color" content="#0d0b0c" />
     <meta name="color-scheme" content="dark light" />
     <script is:inline src="/tema.js"></script>
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
+    <link rel="icon" href="/favicon-48.png" type="image/png" sizes="48x48" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="preload" href="/fonts/anton-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin />
     <slot name="head" />
@@ -43,15 +47,15 @@ const og = new URL(gambar, Astro.site);
     {gambar === '/img/og.jpg' && <><meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" /></>}
     <meta name="twitter:card" content="summary_large_image" />
   </head>
-  <body>
+  <body class:list={{ 'halaman-polos': polos }}>
     <a class="skip-link" href="#isi">Lewati ke isi</a>
-    <Header />
+    {!polos && <Header />}
     <main id="isi">
       <slot />
     </main>
     <Footer />
-    <Rel />
-    <Dok />
+    {!polos && <Rel />}
+    {!polos && <Dok />}
     <Story />
     <Lightbox />
     <script>

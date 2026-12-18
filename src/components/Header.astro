@@ -8,10 +8,13 @@ import { nav, situs } from '../content/situs';
 ---
 <header class="header" data-header>
   <div class="header__bar">
+    <div class="header__kiri">
     <a href="/" class="header__logo" aria-label="Farhan, ke beranda"><Logo /></a>
+    <a href="/" class="header__beranda"><span aria-hidden="true">←</span><span class="header__beranda-teks">Beranda</span></a>
+    </div>
 
     <nav class="header__nav" aria-label="Utama">
-      {nav.map((n) => <a href={n.href}>{n.label}</a>)}
+      {nav.filter((n) => n.href !== '/').map((n) => <a href={n.href}>{n.label}</a>)}
     </nav>
 
     <div class="header__aksi">
@@ -28,6 +31,14 @@ import { nav, situs } from '../content/situs';
 </header>
 
 <style>
+  .header__kiri { display: flex; align-items: center; }
+  .header__beranda {
+    display: inline-flex; align-items: center; gap: 0.4rem; min-height: 36px; padding: 0 0.85rem; margin-left: 0.6rem;
+    border: 1px solid var(--c-line-2); border-radius: var(--r-pill); color: var(--c-bone);
+    font-size: var(--fs-sm); font-weight: 500; text-decoration: none; white-space: nowrap;
+    transition: background-color var(--t-base) var(--ease);
+  }
+  .header__beranda:hover { background: rgb(var(--rgb-teks) / 0.06); }
   .header {
     position: fixed;
     inset: 0 0 auto 0;
