@@ -3,7 +3,9 @@
 > Portofolio pribadi Farhan: web builder (vibe coding bareng AI) dan social media strategist dari Tarakan, Kalimantan Utara. Lulusan S1 Informatika, Universitas Widyatama, Bandung.
 
 ## Halaman
-- [Beranda](https://farhanarifin.pages.dev/): karya (farpum.id, portofolio ini, Saku, Studio Wallpaper), perjalanan, pendidikan, hobi, galeri foto, kontak & guestbook
+- [Beranda](https://farhanarifin.pages.dev/): katalog produk digital gratis + tautan ke portofolio
+- [Ceklis keamanan website UMKM](https://farhanarifin.pages.dev/produk/ceklis-keamanan): 17 poin, gratis
+- [Portofolio](https://farhanarifin.pages.dev/portofolio): karya (farpum.id, portofolio ini, Saku, Studio Wallpaper), perjalanan, pendidikan, hobi, galeri foto, kontak & guestbook
 - [Story Fotografi](https://farhanarifin.pages.dev/hobi/fotografi): motret sejak 2011, penghargaan 2012 & 2014, galeri foto
 - [Story Esport MLBB](https://farhanarifin.pages.dev/hobi/esport)
 - [Story Basket](https://farhanarifin.pages.dev/hobi/basket)

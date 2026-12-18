@@ -32,13 +32,13 @@ export const kontakIkon = [
 ].filter((k) => k.href);
 
 export const nav = [
-  { label: 'About', href: '/#tentang', ikon: 'orang' },
-  { label: 'Projects', href: '/#karya', ikon: 'jendela' },
-  { label: 'Journey', href: '/#perjalanan', ikon: 'langkah' },
-  { label: 'Education', href: '/#pendidikan', ikon: 'toga' },
-  { label: 'Hobbies', href: '/#hobi', ikon: 'kamera' },
-  { label: 'Contact', href: '/#kontak', ikon: 'pesan' },
-  { label: 'Products', href: '/produk', ikon: 'dokumen' },
+  { label: 'About', href: '/portofolio#tentang', ikon: 'orang' },
+  { label: 'Projects', href: '/portofolio#karya', ikon: 'jendela' },
+  { label: 'Journey', href: '/portofolio#perjalanan', ikon: 'langkah' },
+  { label: 'Education', href: '/portofolio#pendidikan', ikon: 'toga' },
+  { label: 'Hobbies', href: '/portofolio#hobi', ikon: 'kamera' },
+  { label: 'Contact', href: '/portofolio#kontak', ikon: 'pesan' },
+  { label: 'Products', href: '/', ikon: 'dokumen' },
 ];
 
 /** Layar pembuka berlapis: judul naik lewat di belakang badan. */
@@ -116,7 +116,7 @@ export const karya = {
       jenis: 'Landing page · Live',
       isi: 'Website yang sedang kamu baca ini. Ada layar pembuka dengan foto yang bergerak saat di-scroll, story hobi ala Instagram, mode gelap/terang lewat tali lampu, dan skor Lighthouse 100.',
       teknologi: ['Astro', 'TypeScript', 'GSAP', 'Cloudflare'],
-      url: 'https://farhanarifin.pages.dev',
+      url: 'https://farhanarifin.pages.dev/portofolio',
       desktop: '/img/karya/portofolio-desktop.webp',
       hp: '/img/karya/portofolio-hp.webp',
     },

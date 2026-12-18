@@ -21,7 +21,7 @@ const { h, berikut, no } = Astro.props;
   <article class="bab" style={`--rona:${h.warna}`}>
     <header class="bab__kepala">
       <div class="container bab__kepala-isi">
-        <div class="bab__balik"><Kembali href="/#hobi" label="Kembali ke Hobbies" /></div>
+        <div class="bab__balik"><Kembali href="/portofolio#hobi" label="Kembali ke Hobbies" /></div>
         <div class="bab__ilus"><HobiIlustrasi nama={h.ilustrasi} ukuran={120} /></div>
         <p class="bab__label">Hobi {String(no).padStart(2, '0')} · {h.sejak}</p>
         <h1>{h.nama}</h1>

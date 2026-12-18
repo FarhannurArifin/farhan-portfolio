@@ -1,5 +1,5 @@
 /*
-  Katalog produk digital (/produk). Mulai dari yang gratis.
+  Katalog produk digital = BERANDA (/). Mulai dari yang gratis.
   Tambah produk baru: tambah objek di `kelompok[...].isi`. Kalau produknya punya halaman sendiri, pakai href '/produk/<slug>'.
   Isi harus jujur: hanya yang benar-benar sudah ada & sudah dipakai sendiri.
 */
@@ -7,6 +7,8 @@ export interface Produk {
   judul: string;
   ket: string;
   href: string;
+  jenis: string; // label mono, mis. "Ceklis"
+  ukuran: string; // mis. "17 poin"
   label?: string; // mis. "Baru"
   luar?: boolean; // tautan ke situs lain
 }
@@ -14,7 +16,7 @@ export interface Kelompok {
   id: string;
   nama: string;
   satuan: string;
-  ikon: string;
+  emoji: string;
   isi: Produk[];
 }
 
@@ -22,28 +24,32 @@ export const katalog: { kelompok: Kelompok[] } = {
   kelompok: [
     {
       id: 'gratis',
-      nama: 'Gratis',
+      nama: 'Ceklis gratis',
       satuan: 'ceklis',
-      ikon: 'perisai',
+      emoji: '🛡️',
       isi: [
         {
           judul: 'Ceklis keamanan website UMKM',
-          ket: '17 hal yang saya periksa saat mengaudit website saya sendiri, lengkap dengan cara mengeceknya.',
+          ket: '17 hal yang aku periksa waktu mengaudit website-ku sendiri, lengkap dengan cara mengeceknya.',
           href: '/produk/ceklis-keamanan',
+          jenis: 'Ceklis',
+          ukuran: '17 poin',
           label: 'Baru',
         },
       ],
     },
     {
       id: 'belajar',
-      nama: 'Belajar',
+      nama: 'Belajar web',
       satuan: 'panduan',
-      ikon: 'kode',
+      emoji: '📚',
       isi: [
         {
           judul: 'Belajar teknologi web',
-          ket: 'Penjelasan sederhana 10 teknologi yang saya pakai membangun website, dengan contoh kode.',
+          ket: 'Penjelasan sederhana 10 teknologi yang aku pakai membangun website, plus contoh kode.',
           href: '/teknologi',
+          jenis: 'Panduan',
+          ukuran: '10 teknologi',
         },
       ],
     },

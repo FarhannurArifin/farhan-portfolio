@@ -1,0 +1,27 @@
+---
+import Dasar from '../layouts/Dasar.astro';
+import Pembuka from '../components/beranda/Pembuka.astro';
+import Hero from '../components/beranda/Hero.astro';
+import Tentang from '../components/beranda/Tentang.astro';
+import ZoomKarya from '../components/beranda/ZoomKarya.astro';
+import Karya from '../components/beranda/Karya.astro';
+import Ulasan from '../components/beranda/Ulasan.astro';
+import Perjalanan from '../components/beranda/Perjalanan.astro';
+import Pendidikan from '../components/beranda/Pendidikan.astro';
+import Hobi from '../components/beranda/Hobi.astro';
+import Kontak from '../components/beranda/Kontak.astro';
+---
+<Dasar judul="Portofolio">
+  <link slot="head" rel="preload" as="image" href="/img/pembuka-orang-1920.webp" imagesrcset="/img/pembuka-orang-800.webp 800w, /img/pembuka-orang-1280.webp 1280w, /img/pembuka-orang-1920.webp 1920w" imagesizes="(min-aspect-ratio: 3/4) 100vw, 75svh" fetchpriority="high" />
+  <link slot="head" rel="preload" as="image" href="/img/pembuka-latar-1920.webp" imagesrcset="/img/pembuka-latar-800.webp 800w, /img/pembuka-latar-1280.webp 1280w, /img/pembuka-latar-1920.webp 1920w" imagesizes="(min-aspect-ratio: 3/4) 100vw, 75svh" />
+  <Pembuka />
+  <Hero />
+  <Tentang />
+  <ZoomKarya />
+  <Karya />
+  <Ulasan />
+  <Perjalanan />
+  <Pendidikan />
+  <Hobi />
+  <Kontak />
+</Dasar>

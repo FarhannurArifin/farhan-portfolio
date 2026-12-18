@@ -99,7 +99,7 @@ function siapkanNavigasi() {
 /* ---------- 3. Penanda bagian yang sedang dibaca ---------- */
 function siapkanPenanda() {
   if (!('IntersectionObserver' in window)) return;
-  const tautan = document.querySelectorAll<HTMLAnchorElement>('a[href^="/#"], a[href^="#"]');
+  const tautan = document.querySelectorAll<HTMLAnchorElement>('a[href*="#"]');
   const bagian = [...new Set([...tautan].map((a) => a.hash.slice(1)))]
     .map((id) => document.getElementById(id))
     .filter((el): el is HTMLElement => !!el && el.tagName === 'SECTION');
