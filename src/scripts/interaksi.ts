@@ -125,7 +125,7 @@ function siapkanPenanda() {
      sedikit miring searah gerakan.
    - Jari dilepas: karakter diam di tempat lalu memudar & hilang dalam 0,7 dtk (CSS .lepas).
    - Event sentuh PASIF: tidak pernah menahan atau memperlambat scroll. */
-const GAMBAR_KARAKTER = '/img/kursor-karakter.webp';
+const GAMBAR_KARAKTER = '/img/kursor-isagi.webp'; // Isagi menunjuk (125×144, ujung jari di 34% / 62% tinggi)
 
 function siapkanKursorJari() {
   const TINGGI = 64; // tinggi karakter (px)
@@ -147,7 +147,7 @@ function siapkanKursorJari() {
   let lalu = 0;
 
   const gambar = () => {
-    el.style.translate = `${(x - (TINGGI * 0.62) / 2).toFixed(1)}px ${(y - TINGGI - JARAK).toFixed(1)}px`;
+    el.style.translate = `${(x - (TINGGI * 0.868) / 2).toFixed(1)}px ${(y - TINGGI - JARAK).toFixed(1)}px`;
     el.style.rotate = `${miring.toFixed(2)}deg`;
   };
 
@@ -249,7 +249,6 @@ function siapkanKursor() {
   cincin.className = 'kursor__cincin';
   const label = document.createElement('span');
   label.className = 'kursor__label';
-  cincin.append(label);
   wadahCincin.append(cincin);
 
   const wadahTitik = document.createElement('div');
@@ -259,7 +258,8 @@ function siapkanKursor() {
   titik.className = 'kursor__titik';
   wadahTitik.append(titik);
 
-  // karakter maskot yang menemani kursor (di kanan-bawah titik, mengikuti dengan sedikit tertinggal)
+  // DESKTOP: Isagi ADALAH kursornya (cincin & titik bulat disembunyikan lewat CSS).
+  // Ujung jari telunjuk Isagi = titik klik; label (mis. "Geser") muncul sebagai pil di samping jarinya.
   const wadahKarakter = document.createElement('div');
   wadahKarakter.className = 'kursor';
   wadahKarakter.setAttribute('aria-hidden', 'true');
@@ -268,7 +268,7 @@ function siapkanKursor() {
   karakter.src = GAMBAR_KARAKTER;
   karakter.alt = '';
   karakter.decoding = 'async';
-  wadahKarakter.append(karakter);
+  wadahKarakter.append(karakter, label);
 
   document.body.append(wadahCincin, wadahKarakter, wadahTitik);
   root.classList.add('kursor-aktif');
@@ -327,6 +327,8 @@ function siapkanKursor() {
     cincin.classList.toggle('berlabel', !!labelTeks);
     titik.classList.toggle('sembunyi', !!t || !!b || !!labelTeks);
     wadahCincin.style.opacity = t ? '0' : '';
+    wadahKarakter.classList.toggle('di-tautan', !!a || !!b);
+    wadahKarakter.classList.toggle('berlabel', !!labelTeks);
     wadahKarakter.style.opacity = t ? '0' : '';
     mulai();
   };
@@ -397,10 +399,11 @@ function siapkanKursor() {
 
     // Karakter: mengejar mouse sedikit tertinggal, miring searah gerak (maks 12°)
     const lkx = kx;
-    kx = redam(kx, mx, 12, dt);
-    ky = redam(ky, my, 12, dt);
+    kx = redam(kx, mx, 38, dt); // menempel ketat ke mouse: jari Isagi = titik klik
+    ky = redam(ky, my, 38, dt);
     kMiring = redam(kMiring, Math.max(-12, Math.min(12, (kx - lkx) / Math.max(dt, 0.001) / 70)), 10, dt);
-    karakter.style.transform = `translate3d(${kx.toFixed(1)}px, ${ky.toFixed(1)}px, 0) rotate(${kMiring.toFixed(2)}deg)`;
+    wadahKarakter.style.transform = `translate3d(${kx.toFixed(1)}px, ${ky.toFixed(1)}px, 0)`;
+    karakter.style.rotate = `${kMiring.toFixed(2)}deg`;
 
     // Magnet tombol
     let magnetBergerak = false;
@@ -478,10 +481,12 @@ function siapkanKursor() {
   addEventListener('pointerdown', (e) => {
     if (e.pointerType !== 'mouse') return;
     cincin.classList.add('ditekan');
+    wadahKarakter.classList.add('ditekan');
     titik.style.scale = '0.6';
   });
   addEventListener('pointerup', () => {
     cincin.classList.remove('ditekan');
+    wadahKarakter.classList.remove('ditekan');
     titik.style.scale = '';
   });
 }

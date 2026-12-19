@@ -481,14 +481,33 @@ details[open] > .burger .burger__garis i:last-child {
   background: rgb(var(--rgb-aksen) / 0.18);
 }
 .kursor__karakter {
+  /* Isagi = kursor desktop. Tinggi 56px; ujung jari (34% , 62% tinggi) tepat di titik mouse */
   display: block;
-  height: 52px;
+  height: 56px;
   width: auto;
-  margin: 12px 0 0 10px; /* di kanan-bawah ujung kursor, tidak menutupi yang diklik */
-  transform-origin: 50% 100%;
-  filter: drop-shadow(0 3px 6px rgb(0 0 0 / 0.3));
+  margin: -35px 0 0 -19px;
+  transform-origin: 34% 62%;
+  filter: drop-shadow(0 4px 8px rgb(0 0 0 / 0.3));
   user-select: none;
+  transition: scale 0.25s var(--ease-out);
 }
+/* di atas tautan/tombol: Isagi sedikit membesar; ditekan: mengecil (umpan balik klik) */
+.kursor.di-tautan .kursor__karakter { scale: 1.12; }
+.kursor.ditekan .kursor__karakter { scale: 0.9; }
+/* label (mis. "Geser") jadi pil kecil di kanan jari */
+.kursor > .kursor__label {
+  position: absolute;
+  left: 14px;
+  top: -12px;
+  padding: 0.3rem 0.6rem;
+  border-radius: 999px;
+  background: var(--c-bone);
+  white-space: nowrap;
+}
+.kursor.berlabel > .kursor__label { opacity: 1; scale: 1; }
+/* cincin & titik bulat tidak dipakai lagi: kursor hanya Isagi (tidak bercampur) */
+.kursor:has(> .kursor__cincin),
+.kursor:has(> .kursor__titik) { display: none; }
 .kursor__titik.sembunyi {
   opacity: 0;
   scale: 0;
