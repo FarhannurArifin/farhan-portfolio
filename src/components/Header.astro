@@ -29,8 +29,48 @@ import { nav, situs } from '../content/situs';
     </div>
   </div>
 </header>
+<!-- Tombol Beranda melayang: muncul di kiri atas setelah header pergi saat scroll (HP & desktop lebar).
+     Warnanya ikut latar di bawahnya (nada.ts → .nada-gelap / .nada-terang). -->
+<a href="/" class="beranda-melayang" data-beranda-melayang>
+  <span class="beranda-melayang__ik" aria-hidden="true">←</span>Beranda
+</a>
 
 <style>
+  .beranda-melayang {
+    position: fixed;
+    z-index: 79;
+    top: calc(0.75rem + env(safe-area-inset-top));
+    left: var(--gutter);
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    min-height: 44px; padding: 0 1rem 0 0.35rem;
+    border-radius: var(--r-pill);
+    border: 1px solid var(--c-line-2);
+    background: rgb(var(--rgb-kaca) / 0.72);
+    color: var(--c-bone);
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.12), 0 12px 30px -14px rgb(0 0 0 / 0.5);
+    -webkit-backdrop-filter: blur(14px) saturate(1.4);
+    backdrop-filter: blur(14px) saturate(1.4);
+    font-size: var(--fs-sm); font-weight: 600; text-decoration: none; white-space: nowrap;
+    opacity: 0; visibility: hidden; translate: 0 -16px;
+    transition: opacity 0.25s var(--ease), translate 0.35s var(--ease-out), visibility 0s linear 0.35s,
+      background-color 0.3s var(--ease), color 0.3s var(--ease), border-color 0.3s var(--ease);
+  }
+  .beranda-melayang__ik {
+    display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%;
+    background: rgb(var(--rgb-teks) / 0.1);
+  }
+  .beranda-melayang:active { scale: 0.96; }
+  @media (hover: hover) { .beranda-melayang:hover .beranda-melayang__ik { translate: -2px 0; } }
+  /* tampil hanya saat header sedang pergi: HP (< 900) & desktop lebar (≥ 1400) */
+  @media (max-width: 899.98px), (min-width: 1400px) {
+    :global(.nav-tergulir) .beranda-melayang {
+      opacity: 1; visibility: visible; translate: 0 0;
+      transition: opacity 0.3s var(--ease) 0.15s, translate 0.45s var(--ease-out) 0.15s, visibility 0s,
+        background-color 0.3s var(--ease), color 0.3s var(--ease), border-color 0.3s var(--ease);
+    }
+  }
+  /* halaman dalam (hobi, teknologi) sudah punya tombol Kembali melayang sendiri */
+  :global(html:has(.kembali-melayang)) .beranda-melayang { display: none; }
   .header__kiri { display: flex; align-items: center; }
   .header__beranda {
     display: inline-flex; align-items: center; gap: 0.4rem; min-height: 36px; padding: 0 0.85rem; margin-left: 0.6rem;
