@@ -15,6 +15,7 @@
   (hemat baterai), dan semua dimatikan bila pengguna memilih "kurangi gerakan".
 */
 
+import { buatPanah } from './panah-kaca';
 import { siapkanTema } from './tema';
 import { dialogAtas } from './nada';
 
@@ -121,23 +122,19 @@ function siapkanPenanda() {
 }
 
 /* ---------- 4. Kursor jari (HP / layar sentuh) ----------
-   - Karakter maskot muncul tepat di atas jari (tidak tertutup jempol) dan mengikuti jari dengan halus,
-     sedikit miring searah gerakan.
-   - Jari dilepas: karakter diam di tempat lalu memudar & hilang dalam 0,7 dtk (CSS .lepas).
+   - Panah kaca + petir (panah-kaca.ts) muncul tepat di atas jari (tidak tertutup jempol) dan mengikuti
+     jari dengan halus, sedikit miring searah gerakan.
+   - Jari dilepas: panah diam di tempat lalu memudar & hilang dalam 0,7 dtk (CSS .lepas).
    - Event sentuh PASIF: tidak pernah menahan atau memperlambat scroll. */
-const GAMBAR_KARAKTER = '/img/kursor-isagi.webp'; // Isagi menunjuk (125×144, ujung jari di 34% / 62% tinggi)
 
 function siapkanKursorJari() {
-  const TINGGI = 64; // tinggi karakter (px)
-  const JARAK = 14; // jarak kaki karakter di atas titik sentuh (px)
+  const TINGGI = 45; // tinggi panah di HP (30px × zoom 1,5)
+  const JARAK = 16; // jarak ujung bawah panah di atas titik sentuh (px)
 
-  const el = document.createElement('img');
-  el.className = 'jari';
-  el.src = GAMBAR_KARAKTER;
-  el.alt = '';
-  el.decoding = 'async';
-  el.setAttribute('aria-hidden', 'true');
+  const panah = buatPanah('jari');
+  const el = panah.el;
   document.body.append(el);
+  let pudar = 0;
 
   let fx = 0, fy = 0; // posisi jari
   let x = 0, y = 0; // posisi karakter (mengejar jari)
@@ -147,7 +144,7 @@ function siapkanKursorJari() {
   let lalu = 0;
 
   const gambar = () => {
-    el.style.translate = `${(x - (TINGGI * 0.868) / 2).toFixed(1)}px ${(y - TINGGI - JARAK).toFixed(1)}px`;
+    el.style.translate = `${(x - 10).toFixed(1)}px ${(y - TINGGI - JARAK).toFixed(1)}px`;
     el.style.rotate = `${miring.toFixed(2)}deg`;
   };
 
@@ -190,6 +187,8 @@ function siapkanKursorJari() {
       void el.offsetWidth;
       el.style.transition = '';
       el.classList.add('tampil');
+      clearTimeout(pudar);
+      panah.mulaiPetir();
     },
     { passive: true },
   );
@@ -214,6 +213,7 @@ function siapkanKursorJari() {
     raf = 0;
     el.classList.remove('tampil');
     el.classList.add('lepas');
+    pudar = window.setTimeout(panah.hentikanPetir, 750);
   };
   document.addEventListener('touchend', lepas, { passive: true });
   document.addEventListener('touchcancel', lepas, { passive: true });
@@ -258,16 +258,13 @@ function siapkanKursor() {
   titik.className = 'kursor__titik';
   wadahTitik.append(titik);
 
-  // DESKTOP: Isagi ADALAH kursornya (cincin & titik bulat disembunyikan lewat CSS).
-  // Ujung jari telunjuk Isagi = titik klik; label (mis. "Geser") muncul sebagai pil di samping jarinya.
+  // DESKTOP: kursornya panah kaca 3D + petir (panah-kaca.ts); cincin & titik bulat disembunyikan lewat CSS.
+  // Ujung panah = titik klik; label (mis. "Geser") muncul sebagai pil di samping panah.
   const wadahKarakter = document.createElement('div');
   wadahKarakter.className = 'kursor';
   wadahKarakter.setAttribute('aria-hidden', 'true');
-  const karakter = document.createElement('img');
-  karakter.className = 'kursor__karakter';
-  karakter.src = GAMBAR_KARAKTER;
-  karakter.alt = '';
-  karakter.decoding = 'async';
+  const panah = buatPanah('kursor__panah');
+  const karakter = panah.el;
   wadahKarakter.append(karakter, label);
 
   document.body.append(wadahCincin, wadahKarakter, wadahTitik);
@@ -399,8 +396,8 @@ function siapkanKursor() {
 
     // Karakter: mengejar mouse sedikit tertinggal, miring searah gerak (maks 12°)
     const lkx = kx;
-    kx = redam(kx, mx, 38, dt); // menempel ketat ke mouse: jari Isagi = titik klik
-    ky = redam(ky, my, 38, dt);
+    kx = redam(kx, mx, 45, dt); // menempel ketat ke mouse: ujung panah = titik klik
+    ky = redam(ky, my, 45, dt);
     kMiring = redam(kMiring, Math.max(-12, Math.min(12, (kx - lkx) / Math.max(dt, 0.001) / 70)), 10, dt);
     wadahKarakter.style.transform = `translate3d(${kx.toFixed(1)}px, ${ky.toFixed(1)}px, 0)`;
     karakter.style.rotate = `${kMiring.toFixed(2)}deg`;
@@ -446,6 +443,7 @@ function siapkanKursor() {
         wadahCincin.classList.add('tampil');
         wadahKarakter.classList.add('tampil');
         wadahTitik.classList.add('tampil');
+        panah.mulaiPetir();
       }
       const el = e.target instanceof Element ? e.target : null;
       if (el !== target) tentukanTarget(el);
@@ -471,11 +469,13 @@ function siapkanKursor() {
     wadahCincin.classList.remove('tampil');
     wadahKarakter.classList.remove('tampil');
     wadahTitik.classList.remove('tampil');
+    panah.hentikanPetir();
   });
   addEventListener('blur', () => {
     wadahCincin.classList.remove('tampil');
     wadahKarakter.classList.remove('tampil');
     wadahTitik.classList.remove('tampil');
+    panah.hentikanPetir();
     terlihat = false;
   });
   addEventListener('pointerdown', (e) => {
