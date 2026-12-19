@@ -263,7 +263,13 @@ const besar = (t: string) => t.charAt(0).toUpperCase() + t.slice(1);
   .lk__kolom > :nth-child(n + 9) { animation-delay: 0.5s; }
   .lk__lambai { display: inline-block; transform-origin: 70% 80%; animation: lk-lambai 2.6s ease-in-out infinite 1s; }
   .lk__baru { animation: lk-denyut 2.4s ease-in-out infinite; }
-  .lk__tombol--utama { animation: lk-ajak 3.2s ease-in-out infinite 1.5s; }
+  /* kilau ajakan: cincin ::after yang membesar & memudar (scale/opacity → GPU) */
+  .lk__tombol--utama { position: relative; }
+  .lk__tombol--utama::after {
+    content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+    box-shadow: 0 0 0 6px rgb(var(--rgb-teks) / 0.12); opacity: 0;
+    animation: lk-ajak 3.2s ease-in-out infinite 1.5s;
+  }
   .lk__kartu:hover .lk__emoji, .lk__item:hover strong { animation: lk-goyang 0.5s ease-in-out; }
 
   @keyframes lk-muncul { from { opacity: 0; translate: 0 14px; } }
@@ -280,9 +286,9 @@ const besar = (t: string) => t.charAt(0).toUpperCase() + t.slice(1);
   @keyframes lk-denyut { 0%, 100% { opacity: 1; } 50% { opacity: 0.65; } }
   @keyframes lk-goyang { 30% { rotate: -2deg; } 70% { rotate: 1.5deg; } }
   /* Tombol utama "menyapa" sesekali: kilau tipis, tidak mengganggu */
-  @keyframes lk-ajak { 0%, 80%, 100% { box-shadow: 0 0 0 0 rgb(var(--rgb-teks) / 0); } 88% { box-shadow: 0 0 0 6px rgb(var(--rgb-teks) / 0.12); } }
+  @keyframes lk-ajak { 0%, 80%, 100% { opacity: 0; scale: 0.9; } 88% { opacity: 1; scale: 1; } }
   @media (prefers-reduced-motion: reduce) {
-    .lk__kolom > *, .lk__isagi, .lk__bayang, .lk__bola, .lk__kabut, .lk__lambai, .lk__baru, .lk__tombol--utama { animation: none !important; }
+    .lk__kolom > *, .lk__isagi, .lk__bayang, .lk__bola, .lk__kabut, .lk__lambai, .lk__baru, .lk__tombol--utama::after { animation: none !important; }
   }
 
   .lk__kaki { margin-top: 1.5rem; text-align: center; font-size: var(--fs-caption); color: var(--c-fog); }

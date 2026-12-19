@@ -188,8 +188,13 @@ const huruf = (k: string) => [...k].map((c, j) => `<i style="--j:${j}">${c}</i>`
     width: 7px;
     height: 7px;
     border-radius: 50%;
+    position: relative;
     background: var(--c-naik, #4ade80);
-    box-shadow: 0 0 0 0 rgb(74 222 128 / 0.6);
+  }
+  /* cincin denyut: scale + opacity saja (dijalankan GPU, tidak membebani scroll) */
+  .et-titik-hidup::after {
+    content: ''; position: absolute; inset: 0; border-radius: 50%;
+    background: rgb(74 222 128 / 0.6);
     animation: et-denyut 2s infinite;
   }
   .et-judul {
@@ -635,11 +640,11 @@ const huruf = (k: string) => [...k].map((c, j) => `<i style="--j:${j}">${c}</i>`
     from { opacity: 0; transform: translateY(14px); }
   }
   @keyframes et-denyut {
-    70% { box-shadow: 0 0 0 8px transparent; }
-    100% { box-shadow: 0 0 0 0 transparent; }
+    0% { scale: 1; opacity: 0.6; }
+    70%, 100% { scale: 3.3; opacity: 0; }
   }
   @media (prefers-reduced-motion: reduce) {
     .et-layar, .et-hp, .et-latar { transition: none; }
-    .et-kata.ganti :global(i), .et-info-item.ganti > *, .et-titik-hidup { animation: none; }
+    .et-kata.ganti :global(i), .et-info-item.ganti > *, .et-titik-hidup::after { animation: none; }
   }
 </style>
