@@ -115,12 +115,13 @@
   --kepala-jarak: clamp(2.5rem, 2rem + 2vw, 3.75rem); /* jarak kepala bagian → isi, sama di semua bagian */
 
   /* --- Bentuk (skala 8 → 15 → 20 → 25 → pil) --- */
-  --r-icon: 2px;      /* sudut tajam untuk kartu & panel; pil hanya untuk yang bisa diklik */
-  --r-feature: 0px;
-  --r-card: 0px;
-  --r-large: 0px;
+  /* Sudut TUMPUL di seluruh situs (Farhan: sudut tajam terasa kaku). Bertingkat: kecil → kartu → panel besar → pil. */
+  --r-icon: 10px;
+  --r-feature: 22px;  /* bar header, panel melayang */
+  --r-card: 18px;
+  --r-large: 28px;
   --r-pill: 9999px;
-  --r-tombol: 4px;   /* tombol & kolom isian: kotak bersudut tipis seperti tombol terminal */
+  --r-tombol: 14px;   /* tombol & kolom isian */
   --shadow-float: none;
 
   /* --- Tata letak --- */

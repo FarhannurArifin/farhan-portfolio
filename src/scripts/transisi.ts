@@ -28,7 +28,23 @@ async function siapkan() {
     tl.to(l('latar'), { scale: 1.05, duration: 1 }, 0)
       .to(l('orang'), { scale: 1.12, duration: 1 }, 0)
       .to(l('redup'), { opacity: 0.6, duration: 0.3 }, 0.7);
+    // kartu kaca: makin "dekat" (kedalaman besar) makin cepat naik → parallax berlapis
+    pembuka.querySelectorAll<HTMLElement>('[data-kedalaman]').forEach((k) => {
+      const d = Number(k.dataset.kedalaman) || 0.5;
+      tl.to(k, { y: () => -innerHeight * 0.55 * d, duration: 1 }, 0);
+    });
+    tl.to(pembuka.querySelectorAll('[data-kedalaman]'), { opacity: 0, duration: 0.25 }, 0.72);
   }
+
+  // 0b. Bola kaca di hero: tiap bola bergeser beda kecepatan saat hero lewat
+  document.querySelectorAll<HTMLElement>('[data-bola]').forEach((b) => {
+    const d = Number(b.dataset.bola) || 0.5;
+    gsap.to(b, {
+      y: () => -innerHeight * 0.45 * d,
+      ease: 'none',
+      scrollTrigger: { trigger: b.closest('section')!, start: 'top bottom', end: 'bottom top', scrub: 0.5 },
+    });
+  });
 
   // 1. Hero pergi: nama monumen mengecil & meredup saat bagian berikutnya datang
   const namaHero = document.querySelector<HTMLElement>('.hero__monumen');

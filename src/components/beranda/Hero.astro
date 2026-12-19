@@ -1,7 +1,8 @@
 ---
 /*
   HERO — bersih & profesional: nama monumen selebar layar, satu kalimat posisi,
-  satu paragraf pendek, dua tombol. Tanpa foto dan tanpa hiasan kecil.
+  satu paragraf pendek, dua tombol, di dalam panel kaca buram (glassmorphism).
+  Di belakangnya bola kaca 3D yang bergeser beda kecepatan saat scroll (parallax, transisi.ts → [data-bola]).
   Bagian ini selalu gelap di kedua tema. Judul (elemen LCP) tidak dianimasikan.
 */
 import Sorot from '../Sorot.astro';
@@ -10,11 +11,16 @@ import { hero, situs } from '../../content/situs';
 ---
 <section class="hero selalu-gelap" aria-labelledby="hero-judul">
   <div class="hero__aura" aria-hidden="true"></div>
+  <div class="hero__bola-wadah" aria-hidden="true">
+    <span class="hero__bola hb1" data-bola="0.9"></span>
+    <span class="hero__bola hb2" data-bola="0.4"></span>
+    <span class="hero__bola hb3" data-bola="0.65"></span>
+  </div>
   <div class="container">
     <h1 id="hero-judul" class="hero__nama">
       <span class="monumen hero__monumen">{situs.nama.split(' ').map((k, i, a) => <span>{k}{i < a.length - 1 ? ' ' : ''}</span>)}</span>
     </h1>
-    <div class="hero__grid">
+    <div class="hero__grid hero__kaca">
       <p class="hero__judul"><Sorot teks={hero.judul} /></p>
       <div class="hero__kanan">
         <p class="hero__sub">{hero.sub}</p>
@@ -45,8 +51,24 @@ import { hero, situs } from '../../content/situs';
     mask-image: linear-gradient(180deg, transparent 0%, #000 35%);
   }
   .hero__nama {
+    position: relative;
     display: grid;
   }
+  /* Bola kaca 3D di belakang panel */
+  .hero__bola-wadah { position: absolute; inset: 0; pointer-events: none; }
+  .hero__bola {
+    position: absolute; border-radius: 50%;
+    background:
+      radial-gradient(circle at 32% 26%, rgb(255 255 255 / 0.55) 0 5%, rgb(255 255 255 / 0.12) 22%, transparent 46%),
+      radial-gradient(circle at 70% 80%, rgb(255 255 255 / 0.14), transparent 40%),
+      radial-gradient(circle at 50% 50%, rgb(255 255 255 / 0.02) 55%, rgb(255 255 255 / 0.10) 100%);
+    border: 1px solid rgb(255 255 255 / 0.14);
+    box-shadow: inset -12px -18px 40px rgb(0 0 0 / 0.35), inset 10px 12px 30px rgb(255 255 255 / 0.10), 0 40px 70px -30px rgb(0 0 0 / 0.6);
+    will-change: transform;
+  }
+  .hb1 { width: clamp(160px, 22vw, 320px); aspect-ratio: 1; right: 4%; top: 38%; }
+  .hb2 { width: clamp(70px, 8vw, 130px); aspect-ratio: 1; left: 6%; top: 52%; }
+  .hb3 { width: clamp(110px, 13vw, 200px); aspect-ratio: 1; left: 38%; bottom: -4%; }
   .hero__monumen {
     display: grid;
     /* "FARHANNUR" (kata terpanjang) memenuhi lebar kontainer */
@@ -60,8 +82,16 @@ import { hero, situs } from '../../content/situs';
     display: grid;
     gap: var(--s-8);
     margin-top: var(--s-12);
-    padding-top: var(--s-8);
-    border-top: 1px solid var(--c-line);
+  }
+  /* Panel kaca buram: bola di belakangnya terlihat samar menembus */
+  .hero__kaca {
+    padding: clamp(1.5rem, 1rem + 2.5vw, 3rem);
+    border-radius: 28px;
+    background: linear-gradient(135deg, rgb(255 255 255 / 0.09), rgb(255 255 255 / 0.03));
+    border: 1px solid rgb(255 255 255 / 0.14);
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.16), 0 40px 80px -40px rgb(0 0 0 / 0.7);
+    -webkit-backdrop-filter: blur(22px) saturate(1.3);
+    backdrop-filter: blur(22px) saturate(1.3);
   }
   .hero__judul {
     font-family: var(--font-display);

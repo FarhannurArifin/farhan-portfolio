@@ -9,5 +9,8 @@ export default defineConfig({
   vite: {
     // Jangan sisipkan script sebagai inline: Content-Security-Policy kita hanya mengizinkan file dari domain sendiri
     build: { assetsInlineLimit: 0 },
+    // Pratinjau lokal (npm run dev): /api/* (komentar, foto) diteruskan ke server Cloudflare lokal
+    // (launch.json "farhan-api" = wrangler pages dev, D1 lokal). Tidak berpengaruh ke situs live.
+    server: { proxy: { '/api': 'http://127.0.0.1:8792' } },
   },
 });

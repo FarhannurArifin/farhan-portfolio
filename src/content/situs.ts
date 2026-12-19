@@ -45,6 +45,13 @@ export const nav = [
 export const pembuka = {
   kecil: 'Portofolio',
   nama: 'Farhan',
+  /** Kartu kaca yang melayang di depan foto. FAKTA saja. kedalaman = seberapa cepat naik saat scroll (0–1). */
+  fakta: [
+    { ikon: 'toga', teks: 'Informatics Engineering', kedalaman: 0.35 },
+    { ikon: 'pin', teks: 'Tarakan, North Kalimantan', kedalaman: 0.6 },
+    { ikon: 'hp', kecil: 'Since 2022', teks: 'Social Media Specialist, Stock Market Analyst, Public Speaker & Mentor', kedalaman: 0.85 },
+    { ikon: 'kamera', teks: 'Photography since 2011', kedalaman: 0.5 },
+  ],
 };
 
 export const hero = {
