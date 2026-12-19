@@ -1,0 +1,1 @@
+document.querySelectorAll(".salin").forEach(function(b){b.addEventListener("click",function(){var t=b.closest(".prompt").querySelector("pre").innerText;navigator.clipboard.writeText(t).then(function(){b.textContent="Tersalin ✓";b.classList.add("ok");setTimeout(function(){b.textContent="Salin";b.classList.remove("ok")},1600)})})});

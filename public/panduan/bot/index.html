@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bikin Bot Asisten Pribadi pakai Claude — Panduan Gratis dari Nol</title>
+<meta name="description" content="Panduan gratis dari Farhan: bikin bot Telegram pribadi untuk mengumpulkan referensi, aset, dan voice note, lalu biarkan Claude merapikannya. Dijelaskan dari nol, dengan prompt siap salin.">
+<link rel="preload" href="fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:G;src:url(fonts/geist-latin.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:M;src:url(fonts/geist-mono-latin.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{--latar:#f8f8f8;--tinta:#161616;--abu:#69686a;--abu2:#3c3a3e;--garis:rgb(22 22 22/.09);--kaca:rgb(255 255 255/.62);--lembut:rgb(22 22 22/.045)}
+*{box-sizing:border-box;margin:0}
+img{max-width:100%;height:auto}
+html{scroll-behavior:smooth}
+body{font-family:G,system-ui,sans-serif;background:var(--latar);color:var(--tinta);line-height:1.65;font-size:17px;-webkit-font-smoothing:antialiased;overflow-x:clip;position:relative}
+/* latar: kabut lembut + dua bola kaca, sama dengan katalog */
+.latar{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.latar i{position:absolute;border-radius:50%}
+.latar .kabut1{width:70vmax;height:70vmax;left:-25vmax;top:-30vmax;background:radial-gradient(circle,rgb(22 22 22/.07),transparent 62%)}
+.latar .kabut2{width:60vmax;height:60vmax;right:-28vmax;bottom:-25vmax;background:radial-gradient(circle,rgb(22 22 22/.06),transparent 62%)}
+.latar .bola{background:radial-gradient(circle at 32% 26%,rgb(255 255 255/.95) 0 6%,rgb(255 255 255/.35) 22%,transparent 46%),radial-gradient(circle at 50% 50%,rgb(22 22 22/.02) 55%,rgb(22 22 22/.10) 100%);box-shadow:inset -10px -16px 34px rgb(22 22 22/.08),0 40px 60px -34px rgb(0 0 0/.22);border:1px solid rgb(255 255 255/.6)}
+.latar .b1{width:200px;height:200px;left:calc(50% - 560px);top:120px}
+.latar .b2{width:110px;height:110px;left:calc(50% + 430px);top:420px}
+@media (max-width:900px){.latar .b1{width:120px;height:120px;left:-50px;top:90px}.latar .b2{width:70px;height:70px;left:auto;right:-20px;top:520px}}
+.wadah{max-width:720px;margin:0 auto;padding:0 22px}
+.mono{font-family:M,ui-monospace,monospace}
+.kaca{background:var(--kaca);border:1px solid var(--garis);box-shadow:inset 0 1px 0 rgb(255 255 255/.8),0 18px 40px -30px rgb(0 0 0/.35);-webkit-backdrop-filter:blur(18px) saturate(1.3);backdrop-filter:blur(18px) saturate(1.3)}
+svg.ik{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex:none}
+/* hero */
+.hero{padding-top:44px}
+.balik{display:inline-flex;align-items:center;gap:6px;font:500 14px G;color:var(--tinta);text-decoration:none;border-radius:999px;padding:8px 14px 8px 10px;margin-bottom:26px}
+.balik svg{width:16px;height:16px}
+.chip{display:inline-block;font:600 12px M;letter-spacing:.04em;background:var(--tinta);color:#f8f8f8;padding:6px 12px;border-radius:10px 10px 10px 2px}
+.hero h1{font-size:clamp(36px,7vw,58px);line-height:1.08;letter-spacing:-.04em;font-weight:500;margin:18px 0 16px;text-wrap:balance}
+.hero h1 b{font-weight:700}
+mark{background:none;color:inherit;font-weight:700;background-image:linear-gradient(transparent 62%,rgb(22 22 22/.13) 62%);padding:0 .04em}
+.hero p.lead{font-size:18px;color:var(--abu2);max-width:580px}
+.hero .gambar{margin-top:30px;width:100%;display:block;-webkit-mask-image:linear-gradient(#000 78%,transparent);mask-image:linear-gradient(#000 78%,transparent)}
+.fakta{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0 0}
+.fakta div{border-radius:18px;padding:14px 16px}
+.fakta b{display:block;font-size:28px;letter-spacing:-.04em;font-weight:600;line-height:1.1}
+.fakta span{font:500 12px/1.4 M;color:var(--abu);display:block;margin-top:4px}
+/* daftar isi */
+nav.isi{margin:40px auto;max-width:676px;width:calc(100% - 44px);border-radius:22px;padding:20px 22px}
+nav.isi h2{font:500 12px M;color:var(--abu);margin-bottom:10px}
+nav.isi ol{padding-left:0;list-style:none;counter-reset:n;display:grid;gap:2px}
+nav.isi li{counter-increment:n}
+nav.isi a{display:flex;gap:14px;align-items:baseline;color:var(--tinta);text-decoration:none;padding:7px 10px;border-radius:10px}
+nav.isi a::before{content:counter(n,decimal-leading-zero);font:500 12px M;color:var(--abu)}
+nav.isi a:hover{background:var(--lembut)}
+/* bagian */
+section{padding:40px 0 8px}
+.no{font:500 12px M;color:var(--abu)}
+.no::before{content:"# "}
+section h2{font-size:clamp(26px,4.6vw,36px);line-height:1.12;letter-spacing:-.035em;font-weight:600;margin:6px 0 14px}
+section h3{font-size:19px;letter-spacing:-.02em;font-weight:600;margin:26px 0 8px}
+section p{margin:10px 0;color:var(--abu2)}
+section p b,section li b{color:var(--tinta)}
+ul.cek{list-style:none;padding:0;display:grid;gap:8px;margin:14px 0}
+ul.cek li{background:var(--kaca);border:1px solid var(--garis);border-radius:14px;padding:12px 14px 12px 46px;position:relative;color:var(--abu2)}
+ul.cek li::before{content:"";position:absolute;left:15px;top:15px;width:18px;height:18px;border-radius:6px;background:var(--lembut);box-shadow:inset 0 0 0 1.5px rgb(22 22 22/.35)}
+.biaya{font:500 11.5px M;padding:2px 8px;border-radius:999px;background:var(--lembut);margin-left:6px;white-space:nowrap;color:var(--tinta)}
+.biaya.gratis{background:var(--tinta);color:#f8f8f8}
+figure{margin:20px 0}
+figure img{width:100%;display:block;border-radius:20px;border:1px solid var(--garis);background:#fff;box-shadow:0 18px 40px -30px rgb(0 0 0/.35)}
+figure.polos img{border:0;background:none;box-shadow:none}
+figcaption{font:500 12px M;color:var(--abu);margin-top:10px}
+/* prompt */
+.prompt{background:#161616;color:#e9e9e9;border-radius:18px;margin:14px 0;overflow:hidden;box-shadow:0 22px 44px -30px rgb(0 0 0/.55)}
+.prompt .kepala{display:flex;justify-content:space-between;align-items:center;padding:10px 12px 10px 16px;border-bottom:1px solid #2a2a2a;font:500 12px M;color:#9a999c}
+.prompt pre{white-space:pre-wrap;word-break:break-word;font:13.5px/1.65 M;padding:14px 16px 16px;margin:0}
+.salin{font:600 12px G;background:#f1f1f1;color:#161616;border:0;border-radius:999px;padding:7px 14px;cursor:pointer;min-height:32px}
+.salin.ok{background:#fff}
+.catatan{background:var(--kaca);border:1px solid var(--garis);border-radius:16px;padding:14px 16px 14px 18px;margin:16px 0;position:relative;overflow:hidden;color:var(--abu2)}
+.catatan::before{content:"";position:absolute;left:0;top:12px;bottom:12px;width:3px;border-radius:3px;background:var(--tinta)}
+.catatan b:first-child{font:500 12px M;color:var(--abu);display:block;margin-bottom:4px}
+.langkah{display:grid;grid-template-columns:32px 1fr;gap:12px;margin:12px 0;color:var(--abu2)}
+.langkah .bulat{width:32px;height:32px;border-radius:11px;background:var(--tinta);color:#f8f8f8;display:grid;place-items:center;font:600 13px M}
+.dua{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}
+footer{padding:48px 0 70px}
+footer .ajak{background:#161616;color:#f1f1f1;border-radius:24px;padding:26px;position:relative;overflow:hidden}
+footer .ajak::after{content:"";position:absolute;right:-60px;top:-60px;width:200px;height:200px;border-radius:50%;background:radial-gradient(circle at 35% 30%,rgb(255 255 255/.22),transparent 60%);border:1px solid rgb(255 255 255/.08)}
+footer .ajak h2{font-size:28px;letter-spacing:-.03em;line-height:1.1;font-weight:600;margin-bottom:8px}
+footer .ajak p{color:#c9c7cc}
+footer a{color:inherit}
+/* panduan bot */
+.alur{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:26px 0 6px}
+.alur div{border-radius:18px;padding:14px 10px;text-align:center;position:relative}
+.alur div:not(:last-child)::after{content:"";position:absolute;right:-9px;top:50%;width:8px;height:8px;border-top:1.6px solid var(--abu);border-right:1.6px solid var(--abu);transform:translateY(-50%) rotate(45deg);z-index:2}
+.alur .ikon{width:40px;height:40px;border-radius:13px;background:var(--lembut);display:grid;place-items:center;margin:0 auto 8px}
+.alur b{display:block;font-size:14px;font-weight:600;letter-spacing:-.01em}
+.alur span{font:500 11px M;color:var(--abu);display:block}
+.ibarat{display:grid;grid-template-columns:120px 1fr;gap:16px;align-items:center;border-radius:22px;padding:16px;margin:16px 0}
+.ibarat img{width:120px;height:120px;object-fit:contain}
+.ibarat p{margin:0}
+.kamus{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
+.kamus div{background:var(--kaca);border:1px solid var(--garis);border-radius:16px;padding:12px 14px}
+.kamus b{display:block;font-size:15px;font-weight:600}
+.kamus span{font-size:14px;color:var(--abu)}
+.hp{background:#fff;border:1px solid var(--garis);border-radius:26px;padding:16px 14px;max-width:360px;margin:18px auto;box-shadow:0 30px 60px -40px rgb(0 0 0/.45),inset 0 0 0 6px #f4f4f4}
+.hp .gel{background:#f1f1f1;border-radius:16px 16px 16px 5px;padding:9px 12px;margin:7px 0;font-size:14px;max-width:86%}
+.hp .gel.aku{background:#161616;color:#f1f1f1;border-radius:16px 16px 5px 16px;margin-left:auto;width:max-content;max-width:86%}
+.hp .tombol{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px}
+.hp .tombol span{font:500 12px G;text-align:center;background:#f1f1f1;border-radius:10px;padding:8px}
+.bahaya{background:#161616;color:#f1f1f1;border-radius:20px;padding:18px 20px;margin:18px 0;display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:start}
+.bahaya svg.ik{width:26px;height:26px;margin-top:2px}
+.bahaya b{font:500 12px M;color:#c9c7cc;display:block;margin-bottom:4px}
+.sisi{display:grid;grid-template-columns:1fr 150px;gap:16px;align-items:center}
+.sisi img{width:150px}
+@media (max-width:560px){body{font-size:16px}.fakta b{font-size:22px}.dua{grid-template-columns:1fr}
+.alur{grid-template-columns:1fr;gap:12px}.alur div{display:grid;grid-template-columns:40px 1fr;column-gap:12px;text-align:left;align-items:center;padding:12px 14px}.alur .ikon{grid-row:span 2;margin:0}.alur div:not(:last-child)::after{right:auto;left:33px;top:auto;bottom:-9px;transform:rotate(135deg)}
+.kamus{grid-template-columns:1fr}.ibarat{grid-template-columns:84px 1fr}.ibarat img{width:84px;height:84px}.sisi{grid-template-columns:1fr 96px}.sisi img{width:96px}}
+@media (prefers-reduced-motion:no-preference){.latar .b1{animation:apung 14s ease-in-out infinite}.latar .b2{animation:apung 11s ease-in-out infinite -3s}@keyframes apung{50%{transform:translateY(-18px)}}}
+</style>
+</head>
+<body>
+<div class="latar" aria-hidden="true"><i class="kabut1"></i><i class="kabut2"></i><i class="bola b1"></i><i class="bola b2"></i></div>
+
+<header class="hero wadah">
+  <a class="balik kaca" href="/"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M10.5 6.5 5 12l5.5 5.5"/></svg>Semua produk</a><br>
+  <span class="chip">PANDUAN GRATIS · DARI NOL</span>
+  <h1>Bikin <mark>bot</mark> asisten pribadi pakai Claude.</h1>
+  <p class="lead">Aku punya bot Telegram yang jadi kotak masuk kerjaku. Link referensi, foto, dan voice note tinggal kukirim dari HP, lalu Claude yang merapikannya di laptop. Di sini aku jelaskan pelan-pelan, sampai kamu bisa bikin sendiri.</p>
+  <div class="alur" aria-label="Alur kerja bot"><div class="kaca"><span class="ikon"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="3" width="10" height="18" rx="2.5"/><path d="M11 17.5h2"/></svg></span><b>Kamu kirim</b><span>link, foto, VN</span></div><div class="kaca"><span class="ikon"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 3.5 3.5 10.6l6.6 2.6 2.6 6.6z"/><path d="m10.1 13.2 4.6-4.6"/></svg></span><b>Telegram</b><span>jadi tukang pos</span></div><div class="kaca"><span class="ikon"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><rect x="4.5" y="8" width="15" height="11" rx="3"/><path d="M12 4.5V8M9 13h.01M15 13h.01M9.5 16h5"/></svg></span><b>Bot</b><span>di laptopmu</span></div><div class="kaca"><span class="ikon"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 7.5a2 2 0 0 1 2-2h4l2 2.2h7a2 2 0 0 1 2 2V17a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z"/><path d="M3.5 11h17"/></svg></span><b>Folder rapi</b><span>per jenis &amp; tanggal</span></div><div class="kaca"><span class="ikon"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l1.9 5.2 5.6.3-4.4 3.5 1.5 5.4L12 14.8l-4.6 3.1 1.5-5.4L4.5 9l5.6-.3z"/></svg></span><b>Claude</b><span>membaca &amp; membantu</span></div></div>
+  <div class="fakta">
+    <div class="kaca"><b>9</b><span>langkah</span></div>
+    <div class="kaca"><b>5</b><span>prompt siap salin</span></div>
+    <div class="kaca"><b>0</b><span>baris kode kamu tulis sendiri</span></div>
+  </div>
+</header>
+
+<nav class="isi wadah kaca" aria-label="Daftar isi"><h2>DAFTAR ISI</h2><ol>
+<li><a href="#apa">Bot itu apa, sih?</a></li>
+<li><a href="#siap">Yang perlu disiapkan</a></li>
+<li><a href="#lahir">Lahirkan bot di BotFather</a></li>
+<li><a href="#kunci">Simpan kuncinya baik-baik</a></li>
+<li><a href="#bikin">Minta Claude membuatkan</a></li>
+<li><a href="#nyala">Nyalakan dan kenalan</a></li>
+<li><a href="#pakai">Cara pakai sehari-hari</a></li>
+<li><a href="#claude">Biar Claude ikut bekerja</a></li>
+<li><a href="#jujur">Catatan jujur</a></li>
+</ol></nav>
+
+<main class="wadah">
+<section id="apa"><p class="no">01</p><h2>Bot itu apa, sih?</h2>
+<div class="ibarat kaca"><img src="img/jelaskan.webp" alt="Isagi menjelaskan" width="120" height="120" loading="lazy"><p>Bayangkan kamu punya <b>kotak pos ajaib</b> di kamar. Apa pun yang kamu masukkan dari mana saja, langsung tersusun rapi di laci yang benar. Bot Telegram itu kotak pos ajaibnya. Kamu mengirim dari HP, dan bot di laptop menyimpannya ke folder yang tepat.</p></div>
+<p>Kenapa repot bikin bot? Dulu referensi dan voice note-ku tercecer: ada di galeri, ada di WhatsApp, ada di catatan. Sekarang semuanya masuk ke satu tempat, dan Claude bisa langsung membacanya waktu aku bilang "cek kotak masuk".</p>
+<div class="kamus">
+<div class="kaca"><b>Bot</b><span>Program kecil yang membalas pesan secara otomatis.</span></div>
+<div class="kaca"><b>Token</b><span>Kunci rahasia bot. Siapa pun yang memegangnya bisa mengendalikan bot-mu.</span></div>
+<div class="kaca"><b>Claude Code</b><span>Claude yang bisa menulis dan menjalankan program di laptopmu.</span></div>
+<div class="kaca"><b>Terminal</b><span>Jendela hitam tempat mengetik perintah. Tenang, Claude yang mengetik.</span></div>
+</div>
+</section>
+
+<section id="siap"><p class="no">02</p><h2>Yang perlu disiapkan</h2>
+<ul class="cek">
+<li>Aplikasi <b>Telegram</b> di HP <span class="biaya gratis">gratis</span></li>
+<li><b>Laptop</b> (aku pakai Windows) yang sering menyala</li>
+<li><b>Node.js</b> versi LTS dari nodejs.org <span class="biaya gratis">gratis</span></li>
+<li><b>Claude Code</b>, butuh langganan Claude <span class="biaya">berbayar</span> <small style="color:var(--abu)">(cek harga terbaru di claude.com)</small></li>
+</ul>
+<div class="catatan"><b>BELUM PERNAH PAKAI CLAUDE CODE?</b>Pasang dari claude.com/download, buka aplikasi Claude, lalu pilih tab <b>Code</b>. Pilih satu folder kosong untuk proyekmu, misalnya <span class="mono">Documents\bot-ku</span>. Semua prompt di bawah ditempel di sana.</div>
+</section>
+
+<section id="lahir"><p class="no">03</p><h2>Lahirkan bot di BotFather</h2>
+<p>BotFather adalah "bapaknya semua bot" di Telegram. Dia yang memberi bot-mu nama dan kunci.</p>
+<div class="hp" aria-label="Contoh chat dengan BotFather">
+<div class="gel aku">/newbot</div>
+<div class="gel">Mau kasih nama apa bot-mu?</div>
+<div class="gel aku">Kotak Kerjaku</div>
+<div class="gel">Sekarang username-nya. Harus diakhiri "bot".</div>
+<div class="gel aku">kotakkerjaku_bot</div>
+<div class="gel">Selesai! Ini token-mu: <span class="mono">123456:ABC-xxxx…</span></div>
+</div>
+<div class="langkah"><div class="bulat">1</div><div>Buka Telegram, cari <b>@BotFather</b> (yang ada centang birunya), lalu tekan <b>Start</b>.</div></div>
+<div class="langkah"><div class="bulat">2</div><div>Ketik <span class="mono">/newbot</span>, lalu isi nama dan username seperti contoh di atas.</div></div>
+<div class="langkah"><div class="bulat">3</div><div>BotFather memberi <b>token</b>, deretan huruf dan angka yang panjang. Salin, tapi jangan dikirim ke siapa pun dulu.</div></div>
+</section>
+
+<section id="kunci"><p class="no">04</p><h2>Simpan kuncinya baik-baik</h2>
+<div class="bahaya"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="15" r="3.5"/><path d="M10.5 12.5 19 4M16 7l2.5 2.5M14 9l2 2"/></svg><div><b>PENTING BANGET</b>Token itu seperti kunci rumah. Jangan ditempel di chat Claude, jangan di-screenshot ke grup, jangan diunggah ke internet. Kalau terlanjur bocor, buka BotFather, ketik <span class="mono">/revoke</span>, lalu buat token baru.</div></div>
+<div class="langkah"><div class="bulat">1</div><div>Setelah langkah 05 selesai, Claude akan membuat folder <span class="mono">bot</span> di proyekmu.</div></div>
+<div class="langkah"><div class="bulat">2</div><div>Buka <b>Notepad</b>, tempel token-mu, lalu simpan dengan nama <span class="mono">.token</span> di folder <span class="mono">bot</span>. Pilih "All files", bukan ".txt".</div></div>
+<div class="langkah"><div class="bulat">3</div><div>Sudah. Bot akan membaca kuncinya sendiri dari file itu, dan Claude tidak perlu melihatnya.</div></div>
+</section>
+
+<section id="bikin"><p class="no">05</p><h2>Minta Claude membuatkan</h2>
+<div class="sisi"><p>Kamu tidak perlu bisa coding. Tempel prompt ini di Claude Code, lalu jawab pertanyaannya kalau ada. Claude akan menulis program bot-nya, memasang yang perlu, dan menjelaskan tiap langkah.</p><img src="img/ngetik-laptop.webp" alt="Isagi mengetik di laptop" width="150" height="150" loading="lazy"></div>
+<div class="prompt"><div class="kepala"><span>Prompt 1 · bikin bot</span><button class="salin" type="button">Salin</button></div><pre>Aku mau bikin bot Telegram pribadi di laptop Windows-ku, dan aku pemula. Tolong buatkan dengan Node.js, tanpa library tambahan.
+
+Tugas bot:
+1. Hanya mau menerima pesan dari aku. Orang pertama yang mengetik /start jadi pemiliknya, orang lain ditolak.
+2. Kalau aku kirim link, foto, video, voice note, atau dokumen, simpan rapi ke folder D:\KotakMasuk\&lt;jenis&gt;\&lt;tanggal&gt;\.
+3. Setiap kiriman dicatat di satu file catatan (jam, jenis, nama file, teks atau link-nya).
+4. Setelah menyimpan, bot membalas "Tersimpan" dengan tombol untuk memindah kategori: Referensi, Voice note, Aset/foto, Hapus.
+5. File media dihapus otomatis setelah 2 hari supaya laptop tidak penuh. Catatannya tetap disimpan.
+
+Token bot JANGAN ditulis di kode. Baca dari file bot/.token yang akan kubuat sendiri. Jangan minta aku menempelkan token di chat ini.
+
+Jelaskan langkahnya pelan-pelan, satu per satu, seperti ke anak SD.</pre></div>
+<div class="catatan"><b>KALAU CLAUDE MINTA IZIN</b>Claude Code akan bertanya sebelum menjalankan perintah. Baca dulu, lalu izinkan kalau masuk akal. Kalau ragu, tanya balik: "ini buat apa?"</div>
+</section>
+
+<section id="nyala"><p class="no">06</p><h2>Nyalakan dan kenalan</h2>
+<div class="langkah"><div class="bulat">1</div><div>Minta Claude: <i>"jalankan bot-nya"</i>. Biasanya perintahnya <span class="mono">node bot/bot.mjs</span>.</div></div>
+<div class="langkah"><div class="bulat">2</div><div>Buka bot-mu di Telegram (cari username-nya), lalu ketik <span class="mono">/start</span>. Kamu resmi jadi pemiliknya.</div></div>
+<div class="langkah"><div class="bulat">3</div><div>Coba kirim satu foto. Kalau bot membalas "Tersimpan", selamat, kotak pos ajaibmu sudah jalan!</div></div>
+</section>
+
+<section id="pakai"><p class="no">07</p><h2>Cara pakai sehari-hari</h2>
+<div class="dua">
+<div class="hp" style="margin:0">
+<div class="gel aku">Voice note 0:09</div>
+<div class="gel">Tersimpan sebagai Voice note<br><span class="mono" style="font-size:12px">suara/2026-12-19/115833.ogg</span><br>Salah kategori? Pilih di bawah:</div>
+<div class="tombol"><span>Referensi</span><span>Voice note</span><span>Aset/foto</span><span>Hapus</span></div>
+</div>
+<div>
+<h3 style="margin-top:0">Yang aku kirim tiap hari</h3>
+<ul class="cek">
+<li><b>Link referensi</b>: video orang lain yang mau kupelajari</li>
+<li><b>Foto dan screenshot</b>: aset untuk konten</li>
+<li><b>Voice note</b>: satu kalimat naskah, satu VN</li>
+</ul>
+</div></div>
+<p>Kalau bot salah menebak jenisnya, cukup tekan tombolnya. File media terhapus sendiri setelah 2 hari, jadi simpan dulu yang penting.</p>
+</section>
+
+<section id="claude"><p class="no">08</p><h2>Biar Claude ikut bekerja</h2>
+<div class="sisi"><p>Bagian paling seru: karena semuanya tersimpan di laptop, Claude bisa membacanya. Aku cukup bilang "cek kotak masuk", lalu Claude merangkum referensi, mengambil voice note, bahkan mengirim hasil video balik ke HP-ku lewat bot.</p><img src="img/rekam-vn.webp" alt="Isagi merekam voice note" width="150" height="150" loading="lazy"></div>
+<div class="prompt"><div class="kepala"><span>Prompt 2 · baca kotak masuk</span><button class="salin" type="button">Salin</button></div><pre>Cek kotak masuk bot-ku (folder D:\KotakMasuk dan file catatannya). Apa saja yang masuk hari ini?
+Kelompokkan jadi: referensi, voice note, dan aset. Untuk tiap referensi, jelaskan singkat apa yang bisa kupelajari.</pre></div>
+<div class="prompt"><div class="kepala"><span>Prompt 3 · Claude kirim file ke HP-mu</span><button class="salin" type="button">Salin</button></div><pre>Tambahkan perintah supaya kamu bisa mengirim file ke chat bot-ku. Misalnya: node bot/alat.mjs kirim &lt;file&gt; "keterangan".
+Gambar dikirim sebagai file asli supaya tidak pecah, video dikirim sebagai video.</pre></div>
+<div class="prompt"><div class="kepala"><span>Prompt 4 · voice note jadi suara video</span><button class="salin" type="button">Salin</button></div><pre>Aku sudah kirim voice note ke bot. Ambil voice note hari ini secara berurutan, cocokkan dengan naskah ini (satu VN = satu baris), lalu bersihkan desisnya dan samakan volumenya.
+Naskah:
+1. ...
+2. ...</pre></div>
+<div class="prompt"><div class="kepala"><span>Prompt 5 · nyala otomatis</span><button class="salin" type="button">Salin</button></div><pre>Buat bot-ku menyala otomatis setiap laptop dinyalakan (pakai Task Scheduler Windows) dan hidup lagi sendiri kalau tiba-tiba mati.
+Tunjukkan juga cara mematikannya kalau aku tidak mau lagi.</pre></div>
+</section>
+
+<section id="jujur"><p class="no">09</p><h2>Catatan jujur</h2>
+<ul class="cek">
+<li>Bot hanya jalan selama <b>laptop menyala dan tersambung internet</b>. Kalau laptop mati, pesanmu menunggu di Telegram dan diambil begitu laptop hidup lagi.</li>
+<li>Hasil dari Claude bisa sedikit berbeda dengan punyaku. Itu wajar, minta saja Claude memperbaiki bagian yang belum pas.</li>
+<li>Ini bot pribadi untuk satu orang, bukan untuk melayani pelanggan.</li>
+<li>Aku pakai Windows. Di Mac langkahnya mirip, cuma bagian "nyala otomatis" yang berbeda.</li>
+</ul>
+<figure class="polos"><img src="img/jempol.webp" alt="Isagi mengacungkan jempol" width="160" height="160" style="width:160px;margin:0 auto" loading="lazy"></figure>
+</section>
+</main>
+
+<footer class="wadah">
+  <div class="ajak">
+    <h2>Bot-mu sudah jalan?</h2>
+    <p>Tag aku di Instagram <b>@farhannur.arifin</b>, aku mau lihat. Ada langkah yang bikin bingung? Tulis di komentar videoku, nanti kubalas.</p>
+  </div>
+  <p class="mono" style="font-size:12px;color:var(--abu);margin-top:18px">Panduan gratis · Farhannur Arifin · farhanarifin.pages.dev · Font Geist (OFL)</p>
+</footer>
+
+<script src="salin.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bikin Maskot yang Bisa Ngobrol — Panduan Gratis dari Nol</title>
+<meta name="description" content="Panduan gratis dari Farhan: bikin maskot 3D dengan Gemini, isi suaramu sendiri, lalu jadikan video dengan Claude. Dari nol, lengkap dengan prompt siap salin.">
+<style>
+@font-face{font-family:G;src:url(fonts/geist-latin.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:M;src:url(fonts/geist-mono-latin.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{--latar:#f8f8f8;--tinta:#161616;--abu:#69686a;--abu2:#3c3a3e;--garis:rgb(22 22 22/.09);--kaca:rgb(255 255 255/.62);--lembut:rgb(22 22 22/.045)}
+*{box-sizing:border-box;margin:0}
+img{max-width:100%;height:auto}
+html{scroll-behavior:smooth}
+body{font-family:G,system-ui,sans-serif;background:var(--latar);color:var(--tinta);line-height:1.65;font-size:17px;-webkit-font-smoothing:antialiased;overflow-x:clip;position:relative}
+/* latar: kabut lembut + dua bola kaca, sama dengan katalog */
+.latar{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.latar i{position:absolute;border-radius:50%}
+.latar .kabut1{width:70vmax;height:70vmax;left:-25vmax;top:-30vmax;background:radial-gradient(circle,rgb(22 22 22/.07),transparent 62%)}
+.latar .kabut2{width:60vmax;height:60vmax;right:-28vmax;bottom:-25vmax;background:radial-gradient(circle,rgb(22 22 22/.06),transparent 62%)}
+.latar .bola{background:radial-gradient(circle at 32% 26%,rgb(255 255 255/.95) 0 6%,rgb(255 255 255/.35) 22%,transparent 46%),radial-gradient(circle at 50% 50%,rgb(22 22 22/.02) 55%,rgb(22 22 22/.10) 100%);box-shadow:inset -10px -16px 34px rgb(22 22 22/.08),0 40px 60px -34px rgb(0 0 0/.22);border:1px solid rgb(255 255 255/.6)}
+.latar .b1{width:200px;height:200px;left:calc(50% - 560px);top:120px}
+.latar .b2{width:110px;height:110px;left:calc(50% + 430px);top:420px}
+@media (max-width:900px){.latar .b1{width:120px;height:120px;left:-50px;top:90px}.latar .b2{width:70px;height:70px;left:auto;right:-20px;top:520px}}
+.wadah{max-width:720px;margin:0 auto;padding:0 22px}
+.mono{font-family:M,ui-monospace,monospace}
+.kaca{background:var(--kaca);border:1px solid var(--garis);box-shadow:inset 0 1px 0 rgb(255 255 255/.8),0 18px 40px -30px rgb(0 0 0/.35);-webkit-backdrop-filter:blur(18px) saturate(1.3);backdrop-filter:blur(18px) saturate(1.3)}
+svg.ik{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex:none}
+/* hero */
+.hero{padding-top:44px}
+.balik{display:inline-flex;align-items:center;gap:6px;font:500 14px G;color:var(--tinta);text-decoration:none;border-radius:999px;padding:8px 14px 8px 10px;margin-bottom:26px}
+.balik svg{width:16px;height:16px}
+.chip{display:inline-block;font:600 12px M;letter-spacing:.04em;background:var(--tinta);color:#f8f8f8;padding:6px 12px;border-radius:10px 10px 10px 2px}
+.hero h1{font-size:clamp(36px,7vw,58px);line-height:1.08;letter-spacing:-.04em;font-weight:500;margin:18px 0 16px;text-wrap:balance}
+.hero h1 b{font-weight:700}
+mark{background:none;color:inherit;font-weight:700;background-image:linear-gradient(transparent 62%,rgb(22 22 22/.13) 62%);padding:0 .04em}
+.hero p.lead{font-size:18px;color:var(--abu2);max-width:580px}
+.hero .gambar{margin-top:30px;width:100%;display:block;-webkit-mask-image:linear-gradient(#000 78%,transparent);mask-image:linear-gradient(#000 78%,transparent)}
+.fakta{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0 0}
+.fakta div{border-radius:18px;padding:14px 16px}
+.fakta b{display:block;font-size:28px;letter-spacing:-.04em;font-weight:600;line-height:1.1}
+.fakta span{font:500 12px/1.4 M;color:var(--abu);display:block;margin-top:4px}
+/* daftar isi */
+nav.isi{margin:40px 0;border-radius:22px;padding:18px 12px 12px}
+nav.isi h2{padding-left:10px}
+nav.isi h2{font:500 12px M;color:var(--abu);margin-bottom:10px}
+nav.isi ol{padding-left:0;list-style:none;counter-reset:n;display:grid;gap:2px}
+nav.isi li{counter-increment:n}
+nav.isi a{display:flex;gap:14px;align-items:baseline;color:var(--tinta);text-decoration:none;padding:7px 10px;border-radius:10px}
+nav.isi a::before{content:counter(n,decimal-leading-zero);font:500 12px M;color:var(--abu)}
+nav.isi a:hover{background:var(--lembut)}
+/* bagian */
+section{padding:40px 0 8px}
+.no{font:500 12px M;color:var(--abu)}
+.no::before{content:"# "}
+section h2{font-size:clamp(26px,4.6vw,36px);line-height:1.12;letter-spacing:-.035em;font-weight:600;margin:6px 0 14px}
+section h3{font-size:19px;letter-spacing:-.02em;font-weight:600;margin:26px 0 8px}
+section p{margin:10px 0;color:var(--abu2)}
+section p b,section li b{color:var(--tinta)}
+ul.cek{list-style:none;padding:0;display:grid;gap:8px;margin:14px 0}
+ul.cek li{background:var(--kaca);border:1px solid var(--garis);border-radius:14px;padding:12px 14px 12px 46px;position:relative;color:var(--abu2)}
+ul.cek li::before{content:"";position:absolute;left:15px;top:15px;width:18px;height:18px;border-radius:6px;background:var(--lembut);box-shadow:inset 0 0 0 1.5px rgb(22 22 22/.35)}
+.biaya{font:500 11.5px M;padding:2px 8px;border-radius:999px;background:var(--lembut);margin-left:6px;white-space:nowrap;color:var(--tinta)}
+.biaya.gratis{background:var(--tinta);color:#f8f8f8}
+figure{margin:20px 0}
+figure img{width:100%;display:block;border-radius:20px;border:1px solid var(--garis);background:#fff;box-shadow:0 18px 40px -30px rgb(0 0 0/.35)}
+figure.polos img{border:0;background:none;box-shadow:none}
+figcaption{font:500 12px M;color:var(--abu);margin-top:10px}
+/* prompt */
+.prompt{background:#161616;color:#e9e9e9;border-radius:18px;margin:14px 0;overflow:hidden;box-shadow:0 22px 44px -30px rgb(0 0 0/.55)}
+.prompt .kepala{display:flex;justify-content:space-between;align-items:center;padding:10px 12px 10px 16px;border-bottom:1px solid #2a2a2a;font:500 12px M;color:#9a999c}
+.prompt pre{white-space:pre-wrap;word-break:break-word;font:13.5px/1.65 M;padding:14px 16px 16px;margin:0}
+.salin{font:600 12px G;background:#f1f1f1;color:#161616;border:0;border-radius:999px;padding:7px 14px;cursor:pointer;min-height:32px}
+.salin.ok{background:#fff}
+.catatan{background:var(--kaca);border:1px solid var(--garis);border-radius:16px;padding:14px 16px 14px 18px;margin:16px 0;position:relative;overflow:hidden;color:var(--abu2)}
+.catatan::before{content:"";position:absolute;left:0;top:12px;bottom:12px;width:3px;border-radius:3px;background:var(--tinta)}
+.catatan b:first-child{font:500 12px M;color:var(--abu);display:block;margin-bottom:4px}
+.langkah{display:grid;grid-template-columns:32px 1fr;gap:12px;margin:12px 0;color:var(--abu2)}
+.langkah .bulat{width:32px;height:32px;border-radius:11px;background:var(--tinta);color:#f8f8f8;display:grid;place-items:center;font:600 13px M}
+.dua{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}
+footer{padding:48px 0 70px}
+footer .ajak{background:#161616;color:#f1f1f1;border-radius:24px;padding:26px;position:relative;overflow:hidden}
+footer .ajak::after{content:"";position:absolute;right:-60px;top:-60px;width:200px;height:200px;border-radius:50%;background:radial-gradient(circle at 35% 30%,rgb(255 255 255/.22),transparent 60%);border:1px solid rgb(255 255 255/.08)}
+footer .ajak h2{font-size:28px;letter-spacing:-.03em;line-height:1.1;font-weight:600;margin-bottom:8px}
+footer .ajak p{color:#c9c7cc}
+footer a{color:inherit}
+/* panduan bot */
+.alur{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:26px 0 6px}
+.alur div{border-radius:18px;padding:14px 10px;text-align:center;position:relative}
+.alur div:not(:last-child)::after{content:"";position:absolute;right:-9px;top:50%;width:8px;height:8px;border-top:1.6px solid var(--abu);border-right:1.6px solid var(--abu);transform:translateY(-50%) rotate(45deg);z-index:2}
+.alur .ikon{width:40px;height:40px;border-radius:13px;background:var(--lembut);display:grid;place-items:center;margin:0 auto 8px}
+.alur b{display:block;font-size:14px;font-weight:600;letter-spacing:-.01em}
+.alur span{font:500 11px M;color:var(--abu);display:block}
+.ibarat{display:grid;grid-template-columns:120px 1fr;gap:16px;align-items:center;border-radius:22px;padding:16px;margin:16px 0}
+.ibarat img{width:120px;height:120px;object-fit:contain}
+.ibarat p{margin:0}
+.kamus{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
+.kamus div{background:var(--kaca);border:1px solid var(--garis);border-radius:16px;padding:12px 14px}
+.kamus b{display:block;font-size:15px;font-weight:600}
+.kamus span{font-size:14px;color:var(--abu)}
+.hp{background:#fff;border:1px solid var(--garis);border-radius:26px;padding:16px 14px;max-width:360px;margin:18px auto;box-shadow:0 30px 60px -40px rgb(0 0 0/.45),inset 0 0 0 6px #f4f4f4}
+.hp .gel{background:#f1f1f1;border-radius:16px 16px 16px 5px;padding:9px 12px;margin:7px 0;font-size:14px;max-width:86%}
+.hp .gel.aku{background:#161616;color:#f1f1f1;border-radius:16px 16px 5px 16px;margin-left:auto;width:max-content;max-width:86%}
+.hp .tombol{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px}
+.hp .tombol span{font:500 12px G;text-align:center;background:#f1f1f1;border-radius:10px;padding:8px}
+.bahaya{background:#161616;color:#f1f1f1;border-radius:20px;padding:18px 20px;margin:18px 0;display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:start}
+.bahaya svg.ik{width:26px;height:26px;margin-top:2px}
+.bahaya b{font:500 12px M;color:#c9c7cc;display:block;margin-bottom:4px}
+.sisi{display:grid;grid-template-columns:1fr 150px;gap:16px;align-items:center}
+.sisi img{width:150px}
+@media (max-width:560px){body{font-size:16px}.fakta b{font-size:22px}.dua{grid-template-columns:1fr}
+.alur{grid-template-columns:1fr;gap:12px}.alur div{display:grid;grid-template-columns:40px 1fr;column-gap:12px;text-align:left;align-items:center;padding:12px 14px}.alur .ikon{grid-row:span 2;margin:0}.alur div:not(:last-child)::after{right:auto;left:33px;top:auto;bottom:-9px;transform:rotate(135deg)}
+.kamus{grid-template-columns:1fr}.ibarat{grid-template-columns:84px 1fr}.ibarat img{width:84px;height:84px}.sisi{grid-template-columns:1fr 96px}.sisi img{width:96px}}
+@media (prefers-reduced-motion:no-preference){.latar .b1{animation:apung 14s ease-in-out infinite}.latar .b2{animation:apung 11s ease-in-out infinite -3s}@keyframes apung{50%{transform:translateY(-18px)}}}
+</style>
+</head>
+<body>
+<div class="latar" aria-hidden="true"><i class="kabut1"></i><i class="kabut2"></i><i class="bola b1"></i><i class="bola b2"></i></div>
+<header class="hero wadah">
+  <a class="balik kaca" href="/"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M10.5 6.5 5 12l5.5 5.5"/></svg>Semua produk</a><br>
+  <span class="chip">PANDUAN GRATIS · DARI NOL</span>
+  <h1>Bikin maskot yang bisa <mark>ngobrol</mark>.</h1>
+  <p class="lead">Ini cara aku membuat Isagi, maskot di setiap videoku: dari wajah pertama di Gemini, puluhan ekspresi, suara asliku sendiri, sampai jadi video yang mulutnya ikut bicara, dikerjakan bareng Claude.</p>
+  <img class="gambar" src="img/hero.webp" alt="Isagi, maskot 3D Farhan, dalam empat pose: menjelaskan, semangat, menunjuk, dan merekam voice note" width="1200" height="380">
+  <div class="fakta">
+    <div class="kaca"><b>7</b><span>langkah</span></div>
+    <div class="kaca"><b>12</b><span>prompt siap salin</span></div>
+    <div class="kaca"><b>0</b><span>pengalaman coding</span></div>
+  </div>
+</header>
+
+<main class="wadah">
+<nav class="isi kaca" aria-label="Daftar isi">
+  <h2>DAFTAR ISI</h2>
+  <ol>
+    <li><a href="#siapkan">Yang perlu kamu siapkan</a></li>
+    <li><a href="#wajah">Wajah utama maskot</a></li>
+    <li><a href="#ekspresi">Ekspresi yang hidup</a></li>
+    <li><a href="#mulut">Set mulut supaya bisa ngobrol</a></li>
+    <li><a href="#suara">Rekam & bersihkan suaramu</a></li>
+    <li><a href="#claude">Pakai Claude dari nol</a></li>
+    <li><a href="#video">Jadikan video</a></li>
+    <li><a href="#jujur">Catatan jujur</a></li>
+  </ol>
+</nav>
+
+<section id="siapkan">
+  <div class="no">01</div>
+  <h2>Yang perlu kamu siapkan</h2>
+  <ul class="cek">
+    <li><b>HP</b> untuk merekam suara (voice note biasa sudah cukup) <span class="biaya gratis">punya</span></li>
+    <li><b>Akun Google</b> untuk Gemini, tempat membuat gambar maskot <span class="biaya gratis">gratis, ada batas harian</span></li>
+    <li><b>Laptop/PC Windows atau Mac</b> untuk merakit video <span class="biaya gratis">punya</span></li>
+    <li><b>Aplikasi Claude</b> (desktop) dengan fitur Claude Code <span class="biaya">berbayar</span></li>
+    <li><b>Kesabaran</b> sekitar 1–2 hari untuk percobaan pertama <span class="biaya gratis">wajib</span></li>
+  </ul>
+  <div class="catatan"><b>SOAL BIAYA</b>Gemini bisa dipakai gratis, tapi jumlah gambar per hari dibatasi. Aku sendiri pernah kena limit di tengah jalan, jadi santai saja dan lanjutkan besok. Claude Code butuh paket berbayar. Cek harga terbarunya langsung di situs Claude, karena bisa berubah.</div>
+</section>
+
+<section id="wajah">
+  <div class="no">02</div>
+  <h2>Wajah utama maskot</h2>
+  <p>Semua berawal dari satu gambar: wajah utama. Gambar inilah yang nanti selalu kamu lampirkan supaya maskotmu tidak berubah-ubah. Tentukan dulu tiga hal: <b>gaya</b> (misalnya 3D seperti film animasi), <b>ciri khas</b> (rambut, baju, aksesori), dan <b>kesan</b> (ramah, percaya diri, kalem).</p>
+  <div class="dua">
+    <figure><img src="img/wajah-utama.webp" alt="Wajah utama Isagi" loading="lazy"><figcaption>wajah utama Isagi</figcaption></figure>
+    <div>
+      <div class="langkah"><div class="bulat">1</div><div>Buka <b>gemini.google.com</b>, mulai chat baru.</div></div>
+      <div class="langkah"><div class="bulat">2</div><div>Salin prompt di bawah, ganti bagian dalam kurung siku dengan ciri maskotmu.</div></div>
+      <div class="langkah"><div class="bulat">3</div><div>Ulangi sampai kamu suka, lalu <b>simpan</b> gambarnya sebagai "wajah-utama".</div></div>
+    </div>
+  </div>
+  <div class="prompt"><div class="kepala"><span>GEMINI · wajah utama</span><button class="salin">Salin</button></div><pre>Create a 3D stylized character portrait in the style of a modern animated film. Head and shoulders, facing the camera, friendly confident expression, plain pure white background, soft studio lighting, no text, no logos.
+
+Character: a [young man / young woman] with [hair, e.g. voluminous wavy black hair], wearing [outfit, e.g. a black bomber jacket with silver-grey accents over a black t-shirt], [accessories, e.g. a wristwatch and a bracelet]. Personality: [e.g. calm, smart, approachable].</pre></div>
+  <h3>Lembar karakter (supaya konsisten)</h3>
+  <p>Setelah wajah utama jadi, minta Gemini membuat tampak depan, samping, dan setengah badan dalam satu gambar. Lembar ini membantu Gemini mengingat bentuk maskotmu.</p>
+  <div class="prompt"><div class="kepala"><span>GEMINI · lembar karakter (lampirkan wajah-utama)</span><button class="salin">Salin</button></div><pre>This is my character. Create a character reference sheet on a plain white background: front view, three-quarter view, side view, and a waist-up view. Keep the face, hair, outfit and accessories exactly the same in every view. Same 3D style. No text.</pre></div>
+</section>
+
+<section id="ekspresi">
+  <div class="no">03</div>
+  <h2>Ekspresi yang hidup</h2>
+  <p>Kesalahan paling umum: ekspresinya kaku seperti foto KTP. Kuncinya, minta <b>setengah badan, badan sedikit condong, tangan sedang melakukan sesuatu</b>, dan ekspresi yang tidak simetris. Minta 4 pose per gambar supaya hemat limit.</p>
+  <figure><img src="img/ekspresi-1.webp" alt="Empat pose Isagi: percaya diri, menjelaskan, berpikir, semangat" loading="lazy"><figcaption>hasil prompt di bawah: yakin · jelaskan · mikir · semangat</figcaption></figure>
+  <div class="prompt"><div class="kepala"><span>GEMINI · 4 pose pertama (lampirkan wajah-utama + lembar karakter)</span><button class="salin">Salin</button></div><pre>This is my character. Use the attached images as the exact character reference.
+
+Create a 2x2 grid of 4 stickers of the character on a plain pure white background, with wide clear space between each sticker. Same 3D stylized render as the reference.
+
+Make the character feel alive, like a frame paused from an animated film, not a posed portrait:
+- waist-up framing, body turned about 20 degrees, slight lean toward the camera
+- hands always visible and doing something, with natural finger poses
+- asymmetric expression: one eyebrow higher, mouth slightly uneven, eyes with a bright catchlight
+- soft key light from the front-left plus a gentle rim light on the hair and shoulders
+- a little motion in the hair and clothes, as if they just moved
+- camera slightly below eye level
+
+Keep the face, hair, outfit and accessories exactly the same. Never redesign the character. No text, no logos.
+
+Poses:
+1. confident: arms crossed, small smirk, head tilted up a little
+2. explaining: one open palm forward, mid-sentence, eyebrows raised
+3. thinking: finger on chin, eyes looking up and to the side
+4. excited: both fists up near the chest, big open smile</pre></div>
+  <div class="prompt"><div class="kepala"><span>GEMINI · pose berikutnya (chat yang sama)</span><button class="salin">Salin</button></div><pre>Same character, same style, same lighting, same 2x2 grid on plain white. Next 4 poses:
+1. pointing at the viewer, playful grin
+2. laughing, eyes squeezed, one hand on the stomach
+3. confused shrug, one eyebrow up, palm turned up
+4. annoyed, arms crossed, looking to the side</pre></div>
+  <figure><img src="img/ekspresi-konten.webp" alt="Empat pose Isagi untuk konten: merekam voice note, menekan layar HP, mengetik di laptop, menunjukkan kartu" loading="lazy"><figcaption>pose untuk konten: rekam VN · tekan simpan · ngetik · kartu tips</figcaption></figure>
+  <div class="prompt"><div class="kepala"><span>GEMINI · pose dengan properti</span><button class="salin">Salin</button></div><pre>Same character, same style, same lighting, same 2x2 grid on plain white. Props are allowed this time. Next 4 poses:
+1. holding a black smartphone close to the mouth, recording a voice note
+2. tapping a phone screen with the thumb, pleased look
+3. typing on a thin silver laptop held on the forearm, concentrated
+4. holding a small white card toward the viewer, friendly smile</pre></div>
+  <div class="catatan"><b>KALAU MELENCENG</b>Wajah berubah? Kirim: <span class="mono">Number 2 doesn't look like my character. Redo only that one, closer to the reference face.</span> Masih kaku? Kirim: <span class="mono">Number 3 feels stiff. Redo it with more body movement.</span></div>
+</section>
+
+<section id="mulut">
+  <div class="no">04</div>
+  <h2>Set mulut supaya bisa ngobrol</h2>
+  <p>Ini rahasianya: kamu <b>tidak</b> perlu gambar per kalimat. Cukup <b>satu pose</b> dengan 7 bentuk mulut dan 1 mata terpejam. Nanti mulutnya digerakkan otomatis mengikuti keras-pelannya suaramu.</p>
+  <figure class="polos"><img src="img/mulut.webp" alt="Delapan versi wajah Isagi: mulut tertutup, sedikit terbuka, A, O, I/E, M/B, F, dan mata terpejam" loading="lazy"><figcaption>tutup · buka · A · O · I/E · M/B · F · kedip</figcaption></figure>
+  <div class="catatan"><b>ATURAN PENTING</b>Pakai gambar <b>satuan</b>, jangan grid. Simpan hasil langkah 1 sebagai "dasar-tutup", lalu di langkah 2–8 <b>selalu lampirkan "dasar-tutup"</b>, bukan hasil langkah sebelumnya. Dengan begitu posisi kepala tidak bergeser sedikit demi sedikit.</div>
+  <div class="prompt"><div class="kepala"><span>LANGKAH 1 · mulut tertutup (lampirkan pose "jelaskan")</span><button class="salin">Salin</button></div><pre>Recreate this exact image as a single image on a plain pure white background: same pose, same framing, same lighting, same size and position. Mouth gently closed and relaxed, eyes open looking at the viewer. No text, no logos, no sticker outline.</pre></div>
+  <p>Untuk langkah 2–7, pakai prompt ini dan ganti bagian <span class="mono">[BENTUK]</span>, satu bentuk per pesan:</p>
+  <div class="prompt"><div class="kepala"><span>LANGKAH 2–7 · bentuk mulut (lampirkan dasar-tutup)</span><button class="salin">Salin</button></div><pre>Edit this exact image. Change ONLY the mouth to: [BENTUK]. Keep everything else pixel-identical: face shape, eyes, eyebrows, hair, head angle, body, hands, clothes, lighting, white background, framing and size. Do not move or redraw anything else.</pre></div>
+  <ul class="cek mono" style="font-size:14px">
+    <li>2 · slightly open, a small gap between the lips, as if mid-word</li>
+    <li>3 · open wide in an "ah" shape, upper teeth and a bit of tongue visible</li>
+    <li>4 · a small rounded "oh" shape, lips pushed slightly forward</li>
+    <li>5 · a wide "ee" shape, lips stretched to the sides, teeth visible</li>
+    <li>6 · lips pressed together firmly, as when saying "m" or "b"</li>
+    <li>7 · lower lip lightly touching the upper teeth, as when saying "f"</li>
+  </ul>
+  <div class="prompt"><div class="kepala"><span>LANGKAH 8 · mata kedip (lampirkan dasar-tutup)</span><button class="salin">Salin</button></div><pre>Edit this exact image. Change ONLY the eyes: both eyes fully closed in a natural blink, eyelashes visible. Keep everything else pixel-identical, mouth included, white background included.</pre></div>
+</section>
+
+<section id="suara">
+  <div class="no">05</div>
+  <h2>Rekam & bersihkan suaramu</h2>
+  <p>Suara asli, walau belum sempurna, membuat orang merasa kenal denganmu. Aku sempat memakai suara kloning AI, tapi akhirnya kembali ke suaraku sendiri. Caranya sederhana:</p>
+  <div class="langkah"><div class="bulat">1</div><div>Tulis naskah, <b>satu kalimat per baris</b>, lalu nomori.</div></div>
+  <div class="langkah"><div class="bulat">2</div><div>Rekam <b>satu voice note per baris</b> (misalnya di WhatsApp atau Telegram ke dirimu sendiri). Ruangan sepi, HP sejengkal dari mulut, diam 1 detik di awal dan akhir.</div></div>
+  <div class="langkah"><div class="bulat">3</div><div>Pindahkan ke laptop, beri nama urut: <span class="mono">01.ogg, 02.ogg, …</span></div></div>
+  <div class="langkah"><div class="bulat">4</div><div>Minta Claude membersihkannya dengan prompt di bawah.</div></div>
+  <div class="prompt"><div class="kepala"><span>CLAUDE · bersihkan suara</span><button class="salin">Salin</button></div><pre>Di folder "suara" ada voice note 01.ogg, 02.ogg, dan seterusnya, satu kalimat per file. Tolong:
+1. kurangi desis/noise di latar tanpa mengubah warna suaraku,
+2. potong diam di awal dan akhir, sisakan sedikit jeda,
+3. samakan warna suara antar file (karena direkam di waktu berbeda),
+4. samakan volumenya,
+lalu simpan hasilnya sebagai WAV di folder "suara-bersih" dengan nama yang sama. Jelaskan dengan bahasa sederhana apa yang kamu lakukan.</pre></div>
+</section>
+
+<section id="claude">
+  <div class="no">06</div>
+  <h2>Pakai Claude dari nol</h2>
+  <p>Claude Code adalah Claude yang bisa langsung mengerjakan file di laptopmu: memotong gambar, memproses suara, sampai membuat video. Kamu cukup bercerita dengan bahasa sehari-hari. Kamu <b>tidak perlu bisa coding</b>.</p>
+  <div class="langkah"><div class="bulat">1</div><div>Pasang <b>aplikasi Claude untuk desktop</b> dari situs resmi Claude, lalu masuk dengan akunmu.</div></div>
+  <div class="langkah"><div class="bulat">2</div><div>Buka tab <b>Code</b>, lalu pilih satu folder kerja, misalnya <span class="mono">Documents\maskot</span>. Taruh semua gambar dan suara di folder itu.</div></div>
+  <div class="langkah"><div class="bulat">3</div><div>Mulai dengan prompt perkenalan di bawah. Claude akan memasang sendiri alat yang dibutuhkan, dan setiap aksinya meminta izinmu dulu.</div></div>
+  <div class="prompt"><div class="kepala"><span>CLAUDE · perkenalan pertama</span><button class="salin">Salin</button></div><pre>Halo Claude. Aku bukan programmer. Aku mau bikin video pendek 9:16 untuk Instagram dengan maskotku sendiri yang bisa "ngobrol" mengikuti suaraku. Di folder ini ada gambar maskot (latar putih) dan voice note-ku.
+
+Tolong pandu aku pelan-pelan, langkah demi langkah, pakai bahasa Indonesia yang sederhana. Pasang sendiri alat yang dibutuhkan, jelaskan setiap langkah sebelum kamu kerjakan, dan jangan tampilkan kode kecuali aku minta.</pre></div>
+  <div class="prompt"><div class="kepala"><span>CLAUDE · potong ekspresi jadi tanpa latar</span><button class="salin">Salin</button></div><pre>Di folder "ekspresi" ada gambar grid 2x2 dari Gemini, masing-masing berisi 4 stiker maskot berlatar putih dengan garis tepi putih. Potong setiap stiker jadi PNG tanpa latar. Buang juga garis tepi putihnya dan pinggiran terang di rambut, supaya maskotnya rapi di latar gelap maupun terang. Beri nama sesuai ekspresinya, lalu tunjukkan lembar cek semua hasilnya.</pre></div>
+</section>
+
+<section id="video">
+  <div class="no">07</div>
+  <h2>Jadikan video</h2>
+  <p>Video kurakit dengan <b>Remotion</b>, alat pembuat video dari kode yang gratis untuk perorangan (baca lisensinya di situs Remotion). Tenang, yang menulis kodenya Claude. Kamu cukup mengarahkan.</p>
+  <div class="prompt"><div class="kepala"><span>CLAUDE · rakit video ngobrol</span><button class="salin">Salin</button></div><pre>Buatkan video 9:16 (1080x1920) dengan Remotion dari naskahku di naskah.txt (satu baris = satu ketukan) dan suara di folder "suara-bersih" (01.wav untuk baris 1, dan seterusnya).
+
+- Setiap ketukan: teks muncul seperti diketik, ada kartu visual sederhana yang cocok dengan kalimatnya, dan maskot di pojok bawah.
+- Untuk ketukan yang isinya menjelaskan, pakai set mulut di folder "mulut" (tutup, buka, a, o, ee, mb, f). Ganti bentuk mulut setiap 3 frame mengikuti keras-pelan dan tajam-bulatnya suara. Mulut lebar hanya di suku kata paling keras.
+- Tambahkan kedip setiap 3–4 detik, kepala sedikit naik-turun mengikuti suara, dan gerak napas halus.
+- Ketukan lain pakai ekspresi yang cocok dengan kalimatnya.
+- Gaya monokrom, tulisan besar, semua isi penting di zona aman Reels.
+
+Ambil beberapa cuplikan gambar dulu untuk aku cek, baru render jadi MP4.</pre></div>
+  <div class="catatan"><b>TIPS</b>Revisi cukup satu kalimat: "mulutnya terlalu cepat", "teksnya terlalu kecil", "ganti ekspresi di ketukan 3 jadi kaget". Claude akan mengubah seperlunya, lalu merender ulang.</div>
+</section>
+
+<section id="jujur">
+  <div class="no">08</div>
+  <h2>Catatan jujur</h2>
+  <ul class="cek">
+    <li>AI tidak selalu menurut. Kadang wajah maskot berubah, jadi ulangi saja langkahnya.</li>
+    <li>Gerak mulut ini mengikuti suara, bukan membaca kata per kata. Hasilnya natural untuk konten pendek, tapi bukan lip-sync kelas film.</li>
+    <li>Gemini punya batas gambar harian. Pecah pekerjaanmu jadi beberapa hari.</li>
+    <li>Jangan meniru karakter milik orang lain (anime, game, brand). Buat maskotmu sendiri.</li>
+    <li>Panduan ini dari pengalamanku membuat Isagi. Bukan cara satu-satunya, tapi sudah kucoba sendiri dan berhasil.</li>
+  </ul>
+</section>
+</main>
+
+<footer class="wadah">
+  <div class="ajak">
+    <h2>Sudah jadi maskotmu?</h2>
+    <p>Tag aku di Instagram <b>@farhannur.arifin</b>, aku mau lihat. Ada langkah yang bikin bingung? Tulis di komentar videoku, nanti kubalas.</p>
+  </div>
+  <p class="mono" style="font-size:12px;color:var(--abu);margin-top:18px">Panduan gratis · Farhannur Arifin · farhanarifin.pages.dev · Font Geist (OFL)</p>
+</footer>
+
+<script src="salin.js" defer></script>
+</body>
+</html>

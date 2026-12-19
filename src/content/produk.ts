@@ -25,17 +25,34 @@ export const katalog: { kelompok: Kelompok[] } = {
   kelompok: [
     {
       id: 'gratis',
-      nama: 'Ceklis gratis',
-      satuan: 'ceklis',
-      emoji: '🛡️',
+      nama: 'Gratis',
+      satuan: 'produk',
+      emoji: '🎁',
       isi: [
+        {
+          judul: 'Bikin maskot yang bisa ngobrol',
+          ket: 'Cara aku membuat Isagi: wajah di Gemini, puluhan ekspresi, suaraku sendiri, sampai mulutnya ikut bicara di video.',
+          href: '/panduan/maskot/',
+          jenis: 'Panduan',
+          ukuran: '12 prompt',
+          label: 'Baru',
+          aksi: 'Buka panduan gratis',
+        },
+        {
+          judul: 'Bikin bot asisten pribadi pakai Claude',
+          ket: 'Bot Telegram yang mengumpulkan referensi, aset, dan voice note-ku. Dijelaskan dari nol, gampang diikuti.',
+          href: '/panduan/bot/',
+          jenis: 'Panduan',
+          ukuran: '9 langkah',
+          label: 'Baru',
+          aksi: 'Buka panduan gratis',
+        },
         {
           judul: 'Ceklis keamanan website UMKM',
           ket: '17 hal yang aku periksa waktu mengaudit website-ku sendiri, lengkap dengan cara mengeceknya.',
           href: '/produk/ceklis-keamanan',
           jenis: 'Ceklis',
           ukuran: '17 poin',
-          label: 'Baru',
           aksi: 'Buka ceklis gratis',
         },
       ],
