@@ -567,8 +567,7 @@ details[open] > .burger .burger__garis i:last-child {
   z-index: 9999;
   pointer-events: none;
   user-select: none;
-  transform-origin: 50% 100%;
-  filter: drop-shadow(0 4px 8px rgb(0 0 0 / 0.3));
+  transform-origin: 0 0; /* membesar dari ujung panah */
   opacity: 0;
   scale: 0.6;
   will-change: translate, rotate;
@@ -587,6 +586,8 @@ details[open] > .burger .burger__garis i:last-child {
 
 /* --- Panah kaca 3D + petir (src/scripts/panah-kaca.ts). Ujung panah = (0,0) --- */
 .panah { position: relative; width: 0; height: 0; transform-origin: 0 0; }
+/* kursor jari HP harus tetap 'fixed' (jangan tertimpa position: relative di atas) */
+.panah.jari { position: fixed; }
 .panah > * { position: absolute; left: 0; top: 0; overflow: visible; max-width: none; }
 .jari > * { zoom: 1.5; }
 @media (prefers-reduced-motion: reduce) { .panah__petir { display: none; } }
