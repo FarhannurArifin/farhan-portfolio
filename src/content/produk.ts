@@ -10,6 +10,7 @@ export interface Produk {
   jenis: string; // label mono, mis. "Ceklis"
   ukuran: string; // mis. "17 poin"
   label?: string; // mis. "Baru"
+  aksi: string; // teks tombol, mis. "Buka ceklis"
   luar?: boolean; // tautan ke situs lain
 }
 export interface Kelompok {
@@ -35,6 +36,7 @@ export const katalog: { kelompok: Kelompok[] } = {
           jenis: 'Ceklis',
           ukuran: '17 poin',
           label: 'Baru',
+          aksi: 'Buka ceklis gratis',
         },
       ],
     },
@@ -50,6 +52,7 @@ export const katalog: { kelompok: Kelompok[] } = {
           href: '/teknologi',
           jenis: 'Panduan',
           ukuran: '10 teknologi',
+          aksi: 'Mulai belajar',
         },
       ],
     },

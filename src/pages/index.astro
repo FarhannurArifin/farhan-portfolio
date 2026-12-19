@@ -1,7 +1,9 @@
 ---
 /*
-  BERANDA = katalog sederhana & ramah (pola link-in-bio): satu kolom sempit, kartu membulat,
-  laci per kategori yang bisa dibuka-tutup, latar titik-titik. Mengikuti tema gelap/terang situs.
+  BERANDA = katalog sederhana & ramah (pola link-in-bio): satu kolom sempit.
+  - Latar: bola kaca 3D transparan yang melayang pelan + kartu kaca buram (glassmorphism).
+  - Isagi satu pose, melayang & bergoyang pelan di dalam bingkainya.
+  - Setiap kartu punya tombol aksi yang jelas (bukan cuma panah kecil) supaya pengunjung tidak ragu mengeklik.
   Tambah produk: src/content/produk.ts.
   Tautan lama seperti /#karya atau /#story-… diteruskan ke /portofolio oleh scripts/beranda-katalog.ts.
 */
@@ -14,9 +16,18 @@ const besar = (t: string) => t.charAt(0).toUpperCase() + t.slice(1);
 ---
 <Dasar polos deskripsi="Farhannur Arifin, S.Kom: portofolio website dan produk digital gratis (ceklis, panduan) untuk membangun website dengan bantuan AI.">
   <div class="lk">
+    <div class="lk__latar" aria-hidden="true">
+      <span class="lk__kabut k1"></span>
+      <span class="lk__kabut k2"></span>
+      <span class="lk__bola b1"></span>
+      <span class="lk__bola b2"></span>
+      <span class="lk__bola b3"></span>
+      <span class="lk__bola b4"></span>
+    </div>
+
     <div class="lk__kolom">
       <div class="lk__atas">
-        <span class="lk__merek"><img src="/img/isagi/wajah.webp" alt="" width="96" height="96" />farhan <span>/ Produk</span></span>
+        <span class="lk__merek kaca"><img src="/img/isagi/wajah.webp" alt="" width="96" height="96" />farhan <span>/ Produk</span></span>
         <span class="lk__kanan">
           <TaliTema varian="knop" />
           <button type="button" class="lk__bagikan" data-bagikan>↗ Bagikan</button>
@@ -29,9 +40,9 @@ const besar = (t: string) => t.charAt(0).toUpperCase() + t.slice(1);
           <h1 id="lk-judul">Bikin website pakai AI, <strong>tanpa jago ngoding.</strong></h1>
         </div>
         <figure class="lk__foto">
-          <span class="lk__maskot">
-            <img src="/img/isagi/jempol.webp" alt="Isagi, karakter 3D Farhan, mengacungkan jempol" width="382" height="438" />
-            <img src="/img/isagi/kedip.webp" alt="" width="383" height="437" class="lk__kedip" />
+          <span class="lk__bingkai kaca">
+            <img src="/img/isagi/jempol.webp" alt="Isagi, karakter 3D Farhan, mengacungkan jempol" width="382" height="438" class="lk__isagi" />
+            <span class="lk__bayang" aria-hidden="true"></span>
           </span>
           <figcaption>@farhannur.arifin</figcaption>
         </figure>
@@ -39,44 +50,47 @@ const besar = (t: string) => t.charAt(0).toUpperCase() + t.slice(1);
       <p class="lk__ringkas">Semua yang ada di sini aku pakai sendiri. <strong>Ambil yang gratis, langsung pakai.</strong></p>
 
       <p class="lk__tag"># Tentang aku</p>
-      <a class="lk__kartu" href="/portofolio">
+      <a class="lk__kartu kaca" href="/portofolio">
         <span class="lk__emoji" aria-hidden="true">🧑‍💻</span>
-        <span class="lk__teks"><strong>Portofolio {situs.nama}</strong><span>Karya, perjalanan, pendidikan, hobi, dan kontak</span></span>
-        <span class="lk__panah" aria-hidden="true">↗</span>
+        <span class="lk__teks">
+          <strong>Portofolio {situs.nama}</strong>
+          <span>Karya, perjalanan, pendidikan, hobi, dan kontak</span>
+          <span class="lk__tombol">Lihat portofolio <Ikon nama="panah" ukuran={16} /></span>
+        </span>
       </a>
 
-      {katalog.kelompok.map((k, i) => (
+      {katalog.kelompok.map((k) => (
         <section aria-labelledby={`k-${k.id}`}>
           <p class="lk__tag"># {besar(k.id)}</p>
-          <details class="lk__laci" open={i === 0}>
-            <summary>
-              <Ikon nama="panah" ukuran={14} class="lk__chevron" />
+          <div class="lk__laci kaca">
+            <div class="lk__laci-kepala">
               <span class="lk__emoji" aria-hidden="true">{k.emoji}</span>
               <strong id={`k-${k.id}`}>{k.nama}</strong>
               <span class="lk__jumlah">{k.isi.length} {k.satuan}</span>
-            </summary>
+            </div>
             <ul>
               {k.isi.map((p) => (
                 <li>
                   <a class="lk__item" href={p.href} {...(p.luar ? { target: '_blank', rel: 'noopener' } : {})}>
-                    <span class="lk__teks">
-                      <strong>{p.judul}{p.label && <em class="lk__baru">{p.label}</em>}</strong>
-                      <span>{p.ket}</span>
-                    </span>
-                    <span class="lk__panah" aria-hidden="true">↗</span>
+                    <strong>{p.judul}{p.label && <em class="lk__baru">{p.label}</em>}</strong>
+                    <span class="lk__ket">{p.ket}</span>
+                    <span class="lk__tombol lk__tombol--utama">{p.aksi} <Ikon nama={p.luar ? 'luar' : 'panah'} ukuran={16} /></span>
                   </a>
                 </li>
               ))}
             </ul>
-          </details>
+          </div>
         </section>
       ))}
 
       <p class="lk__tag"># Ikuti</p>
-      <a class="lk__kartu" href={situs.instagram} target="_blank" rel="noopener">
+      <a class="lk__kartu kaca" href={situs.instagram} target="_blank" rel="noopener">
         <span class="lk__emoji" aria-hidden="true">🎬</span>
-        <span class="lk__teks"><strong>Jurnal Harian di Instagram</strong><span>Produk berikutnya rilis dulu di sana</span></span>
-        <span class="lk__panah" aria-hidden="true">↗</span>
+        <span class="lk__teks">
+          <strong>Jurnal Harian di Instagram</strong>
+          <span>Produk berikutnya rilis dulu di sana</span>
+          <span class="lk__tombol">Follow @farhannur.arifin <Ikon nama="luar" ukuran={14} /></span>
+        </span>
       </a>
 
       <p class="lk__kaki">dibangun bersama Claude · Tarakan</p>
@@ -90,18 +104,57 @@ const besar = (t: string) => t.charAt(0).toUpperCase() + t.slice(1);
 
 <style>
   .lk {
+    position: relative;
+    isolation: isolate;
     min-height: 100svh;
     padding: clamp(5.5rem, 4.5rem + 4vw, 7.5rem) var(--gutter) 6rem;
-    background-image: radial-gradient(rgb(var(--rgb-teks) / 0.13) 1px, transparent 1.2px);
-    background-size: 18px 18px;
+    overflow: clip;
   }
-  .lk__kolom { max-width: 460px; margin-inline: auto; display: grid; gap: 0.75rem; }
+
+  /* ---------- Latar kaca 3D ---------- */
+  .lk__latar { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+  .lk__kabut { position: absolute; border-radius: 50%; filter: blur(70px); opacity: 0.55; }
+  .k1 { width: 60vmax; height: 60vmax; left: -20vmax; top: -18vmax; background: radial-gradient(circle, rgb(var(--rgb-teks) / 0.16), transparent 65%); animation: lk-hanyut 26s ease-in-out infinite alternate; }
+  .k2 { width: 55vmax; height: 55vmax; right: -22vmax; top: 40%; background: radial-gradient(circle, rgb(var(--rgb-teks) / 0.12), transparent 65%); animation: lk-hanyut 32s ease-in-out infinite alternate-reverse; }
+  .lk__bola {
+    position: absolute; border-radius: 50%;
+    background:
+      radial-gradient(circle at 32% 26%, rgb(255 255 255 / 0.75) 0 6%, rgb(255 255 255 / 0.18) 22%, transparent 46%),
+      radial-gradient(circle at 70% 78%, rgb(255 255 255 / 0.22), transparent 40%),
+      radial-gradient(circle at 50% 50%, rgb(var(--rgb-teks) / 0.03) 55%, rgb(var(--rgb-teks) / 0.14) 100%);
+    box-shadow:
+      inset -10px -16px 34px rgb(var(--rgb-teks) / 0.10),
+      inset 8px 10px 26px rgb(255 255 255 / 0.30),
+      0 40px 60px -34px rgb(0 0 0 / 0.35);
+    border: 1px solid rgb(255 255 255 / 0.22);
+    backdrop-filter: blur(3px);
+  }
+  .b1 { width: 220px; height: 220px; left: calc(50% - 470px); top: 140px; animation: lk-apung 14s ease-in-out infinite; }
+  .b2 { width: 120px; height: 120px; left: calc(50% + 300px); top: 90px; animation: lk-apung 11s ease-in-out infinite -3s; }
+  .b3 { width: 300px; height: 300px; left: calc(50% + 260px); top: 620px; animation: lk-apung 18s ease-in-out infinite -6s; }
+  .b4 { width: 90px; height: 90px; left: calc(50% - 360px); top: 820px; animation: lk-apung 12s ease-in-out infinite -2s; }
+  @media (max-width: 700px) {
+    .b1 { width: 150px; height: 150px; left: -60px; top: 120px; }
+    .b2 { width: 80px; height: 80px; left: auto; right: -20px; top: 380px; }
+    .b3 { width: 190px; height: 190px; left: auto; right: -90px; top: 780px; }
+    .b4 { width: 70px; height: 70px; left: 10px; top: 1080px; }
+  }
+
+  /* Kartu kaca buram */
+  .kaca {
+    background: rgb(var(--rgb-kaca) / 0.55);
+    border: 1px solid rgb(var(--rgb-teks) / 0.10);
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.10), 0 18px 40px -28px rgb(0 0 0 / 0.45);
+    -webkit-backdrop-filter: blur(18px) saturate(1.3);
+    backdrop-filter: blur(18px) saturate(1.3);
+  }
+
+  .lk__kolom { position: relative; max-width: 460px; margin-inline: auto; display: grid; gap: 0.75rem; }
 
   .lk__atas { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; margin-bottom: 0.5rem; }
   .lk__merek {
     display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.3rem 0.8rem 0.3rem 0.3rem;
-    border: 1px solid var(--c-line-2); border-radius: 999px; background: var(--c-graphite);
-    font-weight: 600; font-size: var(--fs-sm);
+    border-radius: 999px; font-weight: 600; font-size: var(--fs-sm);
   }
   .lk__merek img { width: 28px; height: 28px; border-radius: 50%; object-fit: cover; object-position: top; }
   .lk__merek span { color: var(--c-fog); font-weight: 400; }
@@ -111,6 +164,7 @@ const besar = (t: string) => t.charAt(0).toUpperCase() + t.slice(1);
     background: var(--c-bone); color: var(--c-void); font: 600 var(--fs-sm) / 1 var(--font-sans);
   }
 
+  /* ---------- Hero ---------- */
   .lk__hero { display: grid; grid-template-columns: 1fr auto; gap: 1rem; align-items: center; margin-top: 0.5rem; }
   .lk__sapa {
     display: inline-block; margin-bottom: 0.6rem; padding: 0.3rem 0.7rem; border-radius: 10px 10px 10px 2px;
@@ -118,18 +172,27 @@ const besar = (t: string) => t.charAt(0).toUpperCase() + t.slice(1);
   }
   .lk__hero h1 { font-size: clamp(1.75rem, 1.4rem + 1.6vw, 2.25rem); line-height: 1.1; letter-spacing: -0.035em; font-weight: 500; }
   .lk__hero h1 strong { display: block; font-weight: 700; }
+
   .lk__foto { position: relative; margin: 0; }
-  .lk__maskot {
-    position: relative; display: block; width: 124px; height: 142px; overflow: hidden;
-    border-radius: 22px; border: 4px solid var(--c-graphite); box-shadow: 0 0 0 1px var(--c-line-2);
-    background: radial-gradient(120% 90% at 50% 100%, rgb(var(--rgb-teks) / 0.12), rgb(var(--rgb-teks) / 0.03));
-    rotate: 3deg; animation: lk-melayang 5s ease-in-out infinite;
+  .lk__bingkai {
+    position: relative; display: block; width: 132px; height: 152px; border-radius: 26px; overflow: hidden;
+    background:
+      radial-gradient(circle at 30% 20%, rgb(255 255 255 / 0.35), transparent 45%),
+      radial-gradient(120% 80% at 50% 100%, rgb(var(--rgb-teks) / 0.14), rgb(var(--rgb-teks) / 0.03));
   }
-  .lk__maskot img { position: absolute; left: 50%; bottom: -4px; width: 118%; height: auto; max-width: none; translate: -50% 0; }
-  /* Sesekali berkedip: gambar kedip muncul sebentar setiap 6 detik */
-  .lk__kedip { opacity: 0; animation: lk-kedip 6s steps(1) infinite 2s; }
+  /* Isagi utuh di dalam bingkai, melayang naik-turun & bergoyang pelan */
+  .lk__isagi {
+    position: absolute; left: 50%; bottom: 10px; width: 108px; height: auto; max-width: none;
+    translate: -50% 0; transform-origin: 50% 90%;
+    filter: drop-shadow(0 8px 10px rgb(0 0 0 / 0.25));
+    animation: lk-isagi 4.8s ease-in-out infinite;
+  }
+  .lk__bayang {
+    position: absolute; left: 50%; bottom: 6px; width: 64px; height: 10px; translate: -50% 0; border-radius: 50%;
+    background: rgb(0 0 0 / 0.22); filter: blur(4px); animation: lk-bayang 4.8s ease-in-out infinite;
+  }
   .lk__foto figcaption {
-    position: absolute; left: 50%; bottom: -0.4rem; translate: -50% 0; white-space: nowrap;
+    position: absolute; left: 50%; bottom: -0.55rem; translate: -50% 0; white-space: nowrap;
     padding: 0.15rem 0.5rem; border-radius: 999px; background: var(--c-bone); color: var(--c-void);
     font-size: 0.7rem; font-weight: 600;
   }
@@ -139,38 +202,53 @@ const besar = (t: string) => t.charAt(0).toUpperCase() + t.slice(1);
   .lk__tag { margin-top: 0.75rem; font-family: var(--font-mono); font-size: var(--fs-caption); color: var(--c-fog); }
   section > .lk__tag { margin-bottom: 0.75rem; }
 
-  .lk__kartu, .lk__laci { border: 1px solid var(--c-line-2); border-radius: 18px; background: var(--c-graphite); }
-  .lk__kartu, .lk__item {
-    display: flex; align-items: center; gap: 0.85rem; padding: 0.9rem 1rem;
-    color: inherit; text-decoration: none; transition: translate var(--t-base) var(--ease), border-color var(--t-base) var(--ease), background-color var(--t-base) var(--ease);
+  /* ---------- Kartu & tombol: seluruh kartu bisa diklik, tombolnya jelas ---------- */
+  .lk__kartu, .lk__laci { border-radius: 20px; }
+  .lk__kartu {
+    display: flex; align-items: flex-start; gap: 0.85rem; padding: 1rem;
+    color: inherit; text-decoration: none;
+    transition: translate var(--t-base) var(--ease), border-color var(--t-base) var(--ease), scale 0.15s var(--ease);
   }
-  .lk__kartu:hover { translate: 0 -2px; border-color: var(--c-fog); }
+  .lk__kartu:hover { translate: 0 -3px; border-color: rgb(var(--rgb-teks) / 0.28); }
+  .lk__kartu:active, .lk__item:active { scale: 0.98; }
+  .lk__kartu:focus-visible, .lk__item:focus-visible { outline: 2px solid var(--c-bone); outline-offset: 3px; }
   .lk__emoji {
-    flex: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 12px;
-    background: rgb(var(--rgb-teks) / 0.06); font-size: 1.25rem;
+    flex: none; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 14px;
+    background: rgb(var(--rgb-teks) / 0.07); font-size: 1.3rem;
   }
-  .lk__teks { flex: 1; display: grid; gap: 0.15rem; min-width: 0; }
-  .lk__teks strong { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem; font-weight: 600; letter-spacing: -0.01em; }
-  .lk__teks > span { color: var(--c-fog); font-size: var(--fs-sm); line-height: 1.45; }
-  .lk__panah { flex: none; color: var(--c-fog); }
+  .lk__teks { flex: 1; display: grid; gap: 0.2rem; min-width: 0; }
+  .lk__teks strong, .lk__item strong { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem; font-weight: 600; letter-spacing: -0.01em; }
+  .lk__teks > span:not(.lk__tombol), .lk__ket { color: var(--c-fog); font-size: var(--fs-sm); line-height: 1.45; }
 
-  .lk__laci summary { display: flex; align-items: center; gap: 0.75rem; padding: 0.8rem 1rem; cursor: pointer; list-style: none; }
-  .lk__laci summary::-webkit-details-marker { display: none; }
-  .lk__laci summary strong { flex: 1; font-weight: 600; }
-  .lk__laci :global(.lk__chevron) { flex: none; color: var(--c-fog); transition: rotate var(--t-base) var(--ease); }
-  .lk__laci[open] :global(.lk__chevron) { rotate: 90deg; }
-  .lk__jumlah { padding: 0.15rem 0.55rem; border-radius: 999px; background: rgb(var(--rgb-teks) / 0.07); color: var(--c-pearl); font-size: 0.75rem; font-weight: 500; white-space: nowrap; }
-  .lk__laci ul { list-style: none; display: grid; gap: 0.4rem; padding: 0 0.5rem 0.5rem; }
-  .lk__item { border-radius: 14px; background: rgb(var(--rgb-teks) / 0.04); }
-  .lk__item:hover { background: rgb(var(--rgb-teks) / 0.08); }
+  .lk__tombol {
+    justify-self: start; display: inline-flex; align-items: center; gap: 0.4rem;
+    margin-top: 0.55rem; min-height: 40px; padding: 0 0.95rem; border-radius: 999px;
+    border: 1px solid rgb(var(--rgb-teks) / 0.22); color: var(--c-bone);
+    font-size: var(--fs-sm); font-weight: 600;
+    transition: background-color var(--t-base) var(--ease), color var(--t-base) var(--ease), gap var(--t-base) var(--ease);
+  }
+  .lk__tombol--utama { background: var(--c-bone); color: var(--c-void); border-color: var(--c-bone); }
+  .lk__kartu:hover .lk__tombol { background: var(--c-bone); color: var(--c-void); gap: 0.6rem; }
+  .lk__item:hover .lk__tombol--utama { gap: 0.6rem; }
+
+  .lk__laci-kepala { display: flex; align-items: center; gap: 0.75rem; padding: 0.9rem 1rem 0.6rem; }
+  .lk__laci-kepala strong { flex: 1; font-weight: 600; }
+  .lk__jumlah { padding: 0.15rem 0.55rem; border-radius: 999px; background: rgb(var(--rgb-teks) / 0.08); color: var(--c-pearl); font-size: 0.75rem; font-weight: 500; white-space: nowrap; }
+  .lk__laci ul { list-style: none; display: grid; gap: 0.5rem; padding: 0 0.5rem 0.5rem; }
+  .lk__item {
+    display: grid; gap: 0.3rem; padding: 1rem; border-radius: 16px; color: inherit; text-decoration: none;
+    background: rgb(var(--rgb-teks) / 0.05); border: 1px solid rgb(var(--rgb-teks) / 0.06);
+    transition: background-color var(--t-base) var(--ease), border-color var(--t-base) var(--ease), scale 0.15s var(--ease);
+  }
+  .lk__item:hover { background: rgb(var(--rgb-teks) / 0.09); border-color: rgb(var(--rgb-teks) / 0.18); }
+  .lk__item .lk__tombol { margin-top: 0.4rem; }
   .lk__baru {
     font-style: normal; font-size: 0.65rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase;
     padding: 0.1rem 0.45rem; border-radius: 6px; background: var(--c-aksen); color: var(--c-void);
   }
 
   /* ---------- Gerak halus ---------- */
-  .lk { animation: lk-titik 60s linear infinite; }
-  .lk__kolom > * { animation: lk-muncul 0.7s cubic-bezier(0.22, 1, 0.36, 1) both; }
+  .lk__kolom > * { animation: lk-muncul 0.7s cubic-bezier(0.22, 1, 0.36, 1) backwards; }
   .lk__kolom > :nth-child(1) { animation-delay: 0.05s; }
   .lk__kolom > :nth-child(2) { animation-delay: 0.12s; }
   .lk__kolom > :nth-child(3) { animation-delay: 0.19s; }
@@ -182,20 +260,26 @@ const besar = (t: string) => t.charAt(0).toUpperCase() + t.slice(1);
   .lk__kolom > :nth-child(n + 9) { animation-delay: 0.5s; }
   .lk__lambai { display: inline-block; transform-origin: 70% 80%; animation: lk-lambai 2.6s ease-in-out infinite 1s; }
   .lk__baru { animation: lk-denyut 2.4s ease-in-out infinite; }
-  .lk__laci[open] ul { animation: lk-muncul 0.45s cubic-bezier(0.22, 1, 0.36, 1) both; }
-  .lk__kartu:hover .lk__emoji, .lk__laci summary:hover .lk__emoji { animation: lk-goyang 0.5s ease-in-out; }
-  .lk__kartu:hover .lk__panah, .lk__item:hover .lk__panah { translate: 2px -2px; color: var(--c-bone); }
-  .lk__panah { transition: translate var(--t-base) var(--ease), color var(--t-base) var(--ease); }
+  .lk__tombol--utama { animation: lk-ajak 3.2s ease-in-out infinite 1.5s; }
+  .lk__kartu:hover .lk__emoji, .lk__item:hover strong { animation: lk-goyang 0.5s ease-in-out; }
 
   @keyframes lk-muncul { from { opacity: 0; translate: 0 14px; } }
-  @keyframes lk-melayang { 0%, 100% { translate: 0 0; rotate: 3deg; } 50% { translate: 0 -5px; rotate: 1.5deg; } }
-  @keyframes lk-kedip { 0% { opacity: 0; } 92% { opacity: 1; } 96% { opacity: 0; } }
+  @keyframes lk-isagi {
+    0%, 100% { translate: -50% 0; rotate: -3deg; }
+    25% { translate: -50% -5px; rotate: 0deg; }
+    50% { translate: -50% -8px; rotate: 3deg; }
+    75% { translate: -50% -4px; rotate: 0deg; }
+  }
+  @keyframes lk-bayang { 0%, 100% { scale: 1; opacity: 0.9; } 50% { scale: 0.75; opacity: 0.5; } }
+  @keyframes lk-apung { 0%, 100% { translate: 0 0; } 33% { translate: 14px -22px; } 66% { translate: -10px -10px; } }
+  @keyframes lk-hanyut { to { translate: 8vmax 6vmax; } }
   @keyframes lk-lambai { 0%, 60%, 100% { rotate: 0deg; } 10%, 30% { rotate: 16deg; } 20%, 40% { rotate: -8deg; } }
   @keyframes lk-denyut { 0%, 100% { opacity: 1; } 50% { opacity: 0.65; } }
-  @keyframes lk-goyang { 30% { rotate: -8deg; } 70% { rotate: 6deg; } }
-  @keyframes lk-titik { to { background-position: 18px 36px; } }
+  @keyframes lk-goyang { 30% { rotate: -2deg; } 70% { rotate: 1.5deg; } }
+  /* Tombol utama "menyapa" sesekali: kilau tipis, tidak mengganggu */
+  @keyframes lk-ajak { 0%, 80%, 100% { box-shadow: 0 0 0 0 rgb(var(--rgb-teks) / 0); } 88% { box-shadow: 0 0 0 6px rgb(var(--rgb-teks) / 0.12); } }
   @media (prefers-reduced-motion: reduce) {
-    .lk, .lk__kolom > *, .lk__maskot, .lk__kedip, .lk__lambai, .lk__baru, .lk__laci[open] ul { animation: none !important; }
+    .lk__kolom > *, .lk__isagi, .lk__bayang, .lk__bola, .lk__kabut, .lk__lambai, .lk__baru, .lk__tombol--utama { animation: none !important; }
   }
 
   .lk__kaki { margin-top: 1.5rem; text-align: center; font-size: var(--fs-caption); color: var(--c-fog); }
