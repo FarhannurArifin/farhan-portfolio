@@ -1,0 +1,58 @@
+---
+/* Angka asli + cincin skor Lighthouse (grafik dari data nyata, bukan karangan). */
+import KepalaBagian from '../KepalaBagian.astro';
+import { porto } from '../../content/situs';
+import { katalog } from '../../content/produk';
+const gratis = katalog.kelompok.find((k) => k.id === 'gratis')?.isi.length ?? 0;
+const angka = [
+  { nilai: '3', label: 'Website live yang aku bangun sendiri' },
+  { nilai: '2+ th', label: 'Social media bisnis (2022–2024)' },
+  { nilai: String(gratis + 1), label: 'Produk gratis, termasuk Kamus Gerak' },
+  { nilai: 'S.Kom', label: 'S1 Informatika, Universitas Widyatama' },
+];
+const K = 2 * Math.PI * 26;
+---
+<section class="section ak" aria-labelledby="ak-judul">
+  <div class="container">
+    <KepalaBagian id="ak-judul" judul="Angka *yang bisa dicek*." />
+    <dl class="ak__angka">
+      {angka.map((a, i) => (
+        <div data-muncul style={`--urut:${i}`}><dd>{a.nilai}</dd><dt>{a.label}</dt></div>
+      ))}
+    </dl>
+    <div class="ak__skor" data-muncul>
+      <p class="ak__skor-judul">Skor Lighthouse HP halaman ini <span>diukur {porto.skorTanggal}</span></p>
+      <ul>
+        {porto.skor.map((s) => (
+          <li>
+            <svg viewBox="0 0 60 60" width="72" height="72" aria-hidden="true">
+              <circle cx="30" cy="30" r="26" class="ak__jalur" />
+              <circle cx="30" cy="30" r="26" class="ak__isi" style={`stroke-dasharray:${K};stroke-dashoffset:${K * (1 - s.nilai / 100)}`} />
+            </svg>
+            <b>{s.nilai}</b>
+            <span>{s.label}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</section>
+
+<style>
+  .ak__angka { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1px; background: var(--c-line); border-radius: var(--r-card); overflow: hidden; }
+  @media (min-width: 900px) { .ak__angka { grid-template-columns: repeat(4, 1fr); } }
+  .ak__angka > div { display: grid; gap: 0.4rem; align-content: start; padding: var(--s-5); background: var(--c-void); }
+  .ak__angka dd { font-size: clamp(2rem, 1.5rem + 2vw, 3rem); font-weight: 700; letter-spacing: -0.04em; line-height: 1; }
+  .ak__angka dt { color: var(--c-fog); font-size: var(--fs-sm); line-height: 1.45; }
+  .ak__skor { margin-top: var(--s-6); padding: var(--s-5); border-radius: var(--r-card); border: 1px solid var(--c-line); }
+  .ak__skor-judul { font-weight: 600; }
+  .ak__skor-judul span { display: block; margin-top: 0.2rem; color: var(--c-fog); font: 400 var(--fs-caption) / 1.4 var(--font-mono); }
+  .ak__skor ul { list-style: none; display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--s-5); margin-top: var(--s-5); }
+  @media (min-width: 700px) { .ak__skor ul { grid-template-columns: repeat(4, 1fr); } }
+  .ak__skor li { position: relative; display: grid; justify-items: center; gap: 0.4rem; text-align: center; }
+  .ak__skor svg { rotate: -90deg; }
+  .ak__skor b { position: absolute; top: 36px; translate: 0 -50%; font-size: 1.15rem; font-weight: 700; }
+  .ak__skor li span { color: var(--c-fog); font-size: var(--fs-caption); }
+  .ak__jalur { fill: none; stroke: rgb(var(--rgb-teks) / 0.10); stroke-width: 5; }
+  .ak__isi { fill: none; stroke: var(--c-bone); stroke-width: 5; stroke-linecap: round; }
+</style>

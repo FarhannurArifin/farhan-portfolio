@@ -1,0 +1,18 @@
+---
+/* Tentang: cerita lengkap Farhan (dipindah dari portofolio lama, isinya tidak diubah). */
+import Dasar from '../layouts/Dasar.astro';
+import Pembuka from '../components/beranda/Pembuka.astro';
+import Tentang from '../components/beranda/Tentang.astro';
+import Perjalanan from '../components/beranda/Perjalanan.astro';
+import Pendidikan from '../components/beranda/Pendidikan.astro';
+import Hobi from '../components/beranda/Hobi.astro';
+---
+<Dasar judul="Tentang Farhan" deskripsi="Cerita Farhannur Arifin: dari fotografi sejak 2011, tim esport MDL, sampai S1 Informatika dan membangun website.">
+  <link slot="head" rel="preload" as="image" href="/img/pembuka-orang-1920.webp" imagesrcset="/img/pembuka-orang-800.webp 800w, /img/pembuka-orang-1280.webp 1280w, /img/pembuka-orang-1920.webp 1920w" imagesizes="(min-aspect-ratio: 3/4) 100vw, 75svh" fetchpriority="high" />
+  <link slot="head" rel="preload" as="image" href="/img/pembuka-latar-1920.webp" imagesrcset="/img/pembuka-latar-800.webp 800w, /img/pembuka-latar-1280.webp 1280w, /img/pembuka-latar-1920.webp 1920w" imagesizes="(min-aspect-ratio: 3/4) 100vw, 75svh" />
+  <Pembuka />
+  <Tentang />
+  <Perjalanan />
+  <Pendidikan />
+  <Hobi />
+</Dasar>

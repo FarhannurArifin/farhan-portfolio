@@ -1,0 +1,34 @@
+---
+/* Pengalaman & pendidikan singkat (untuk HRD) + tombol CV. */
+import KepalaBagian from '../KepalaBagian.astro';
+import { porto } from '../../content/situs';
+---
+<section id="pengalaman" class="section pg" aria-labelledby="pg-judul">
+  <div class="container">
+    <KepalaBagian id="pg-judul" judul="Pengalaman *singkatnya*.">
+      <a class="btn btn--primary" href={porto.hero.cv} target="_blank" rel="noopener">Unduh CV <span class="btn__panah" aria-hidden="true">→</span></a>
+    </KepalaBagian>
+    <ol class="pg__daftar">
+      {porto.pengalaman.map((p, i) => (
+        <li data-muncul style={`--urut:${i}`}>
+          <span class="pg__kapan">{p.kapan}</span>
+          <div>
+            <h3>{p.judul}</h3>
+            <p class="pg__tempat">{p.tempat}</p>
+            <p>{p.isi}</p>
+          </div>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
+
+<style>
+  .pg__daftar { list-style: none; display: grid; border-top: 1px solid var(--c-line); }
+  .pg__daftar li { display: grid; gap: 0.4rem var(--s-8); padding: var(--s-6) 0; border-bottom: 1px solid var(--c-line); }
+  @media (min-width: 900px) { .pg__daftar li { grid-template-columns: 14rem 1fr; } }
+  .pg__kapan { color: var(--c-fog); font: var(--fs-sm) / 1.6 var(--font-mono); }
+  .pg__daftar h3 { font-size: var(--fs-sub); font-weight: 600; letter-spacing: -0.015em; line-height: 1.3; }
+  .pg__tempat { margin: 0.2rem 0 0.5rem; color: var(--c-bone); font-weight: 500; }
+  .pg__daftar p:not(.pg__tempat) { color: var(--c-pearl); line-height: 1.6; max-width: 60ch; }
+</style>

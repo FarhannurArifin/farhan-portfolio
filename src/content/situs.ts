@@ -33,11 +33,10 @@ export const kontakIkon = [
 
 export const nav = [
   { label: 'Beranda', href: '/', ikon: 'rumah' },
-  { label: 'About', href: '/portofolio#tentang', ikon: 'orang' },
   { label: 'Projects', href: '/portofolio#karya', ikon: 'jendela' },
-  { label: 'Journey', href: '/portofolio#perjalanan', ikon: 'langkah' },
-  { label: 'Education', href: '/portofolio#pendidikan', ikon: 'toga' },
-  { label: 'Hobbies', href: '/portofolio#hobi', ikon: 'kamera' },
+  { label: 'Produk', href: '/portofolio#produk', ikon: 'kode' },
+  { label: 'Pengalaman', href: '/portofolio#pengalaman', ikon: 'langkah' },
+  { label: 'Tentang', href: '/tentang', ikon: 'orang' },
   { label: 'Contact', href: '/portofolio#kontak', ikon: 'pesan' },
 ];
 
@@ -471,4 +470,68 @@ export const kontak = {
 
 export const footer = {
   catatan: 'Dibangun dengan Astro dan sedikit bantuan AI. Hosted on Cloudflare.',
+};
+
+/* ---------- Portofolio baru (Des 2026): karya dulu, cerita di /tentang ---------- */
+export const porto = {
+  hero: {
+    label: 'Farhannur Arifin, S.Kom · Tarakan',
+    judul: 'Web developer yang *paham bisnis*.',
+    sub: 'Saya membangun website yang cepat, rapi di HP, dan dibuat untuk membantu jualan. Bekal saya S1 Informatika dan hampir 3 tahun memegang social media bisnis (2022–2024).',
+    foto: '/img/hero-farhan.webp',
+    fotoKecil: '/img/hero-farhan-280.webp',
+    cv: '/cv/Farhannur-Arifin-CV.pdf',
+  },
+  /** Tembok karya: hanya tangkapan layar karya & produk asli. */
+  tembok: [
+    { src: '/img/karya/farpum-desktop.webp', alt: 'farpum.id' },
+    { src: '/img/karya/katalog-desktop.webp', alt: 'Katalog produk Farhan' },
+    { src: '/img/karya/saku-desktop.webp', alt: 'Saku (konsep)' },
+    { src: '/img/produk/maskot.webp', alt: 'Panduan maskot' },
+    { src: '/img/karya/portofolio-desktop.webp', alt: 'Portofolio lama' },
+    { src: '/img/produk/ceklis.webp', alt: 'Ceklis keamanan' },
+    { src: '/img/karya/kamus-desktop.webp', alt: 'Kamus Gerak' },
+    { src: '/img/karya/wallpaper-desktop.webp', alt: 'Studio Wallpaper' },
+    { src: '/img/produk/bot.webp', alt: 'Panduan bot Telegram' },
+  ],
+  lapis: {
+    judul: 'Semua yang kamu lihat di sini *saya bangun sendiri*.',
+    sub: 'Website, produk gratis, sampai alat kecil untuk kerja harian. Dibangun bersama AI, dicek sampai skor Lighthouse 100.',
+  },
+  /** Skor Lighthouse HP halaman portofolio, diukur 21 Des 2026. */
+  skor: [
+    { nilai: 100, label: 'Performance' },
+    { nilai: 100, label: 'Accessibility' },
+    { nilai: 100, label: 'Best Practices' },
+    { nilai: 100, label: 'SEO' },
+  ],
+  skorTanggal: '21 Des 2026',
+  pengalaman: [
+    {
+      kapan: 'Sekarang',
+      judul: 'Web developer & pembuat produk digital',
+      tempat: 'Mandiri · Tarakan',
+      isi: 'Membangun website dan produk gratis bersama AI, lalu membagikan prosesnya lewat Jurnal Harian di Instagram.',
+    },
+    {
+      kapan: 'Mar 2022 – Okt 2024',
+      judul: 'Social Media Specialist, Stock Market Analyst, Public Speaker & Mentor',
+      tempat: 'PT Trader Teknikal',
+      isi: 'Mengatur jadwal konten, menjalankan iklan Instagram dan TikTok, membaca data pasar, dan sesekali menjadi pembicara di kelas.',
+    },
+    {
+      kapan: '2019 – 2026',
+      judul: 'S1 Informatika (S.Kom)',
+      tempat: 'Universitas Widyatama, Bandung',
+      isi: 'Lulus November 2026. Skripsi tentang aplikasi berbasis Supabase.',
+    },
+  ],
+  konten: {
+    judul: 'Prosesnya aku bagikan *setiap hari*.',
+    sub: 'Jurnal Harian di Instagram: cara aku membangun web, maskot Isagi, dan bot asisten, dijelaskan pelan-pelan.',
+  },
+  tentang: {
+    judul: 'Di luar layar, *ini ceritaku*.',
+    sub: 'Memotret sejak 2011, pernah ditawari kontrak tim esport MDL tapi memilih kuliah, dan masih main basket sampai sekarang. Cerita lengkapnya, pendidikan, dan hobi ada di halaman Tentang.',
+  },
 };

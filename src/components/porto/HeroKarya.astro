@@ -1,0 +1,107 @@
+---
+/*
+  Hero portofolio + tembok karya (terinspirasi cara Codecuy memamerkan karya, gaya Farhan sendiri).
+  - Layar 1: label, judul posisi, sub, 2 tombol, kartu foto kecil.
+  - Lalu panggung yang ditahan (CSS sticky, bukan pin JS): tembok tangkapan layar karya asli
+    mulai miring 3D & kecil, lalu tegak & membesar mengikuti scroll (scrub, scripts/porto.ts),
+    dan lapisan judul muncul di atasnya.
+  - Hanya transform/opacity. Tanpa JS / reduced motion: tembok tampil diam & tegak, lapisan langsung terlihat.
+*/
+import Sorot from '../Sorot.astro';
+import { porto } from '../../content/situs';
+const { hero, tembok, lapis } = porto;
+---
+<section class="hk" aria-labelledby="hk-judul" data-hk>
+  <div class="container hk__atas">
+    <div class="hk__teks">
+      <p class="hk__label">{hero.label}</p>
+      <h1 id="hk-judul" class="hk__judul"><Sorot teks={hero.judul} /></h1>
+      <p class="hk__sub">{hero.sub}</p>
+      <div class="hk__aksi" data-hero>
+        <a class="btn btn--primary" href="#karya">Lihat karya <span class="btn__panah" aria-hidden="true">→</span></a>
+        <a class="btn btn--ghost" href={hero.cv} target="_blank" rel="noopener">Unduh CV</a>
+      </div>
+    </div>
+    <figure class="hk__foto">
+      <img src={hero.foto} srcset={`${hero.fotoKecil} 280w, ${hero.foto} 560w`} sizes="(min-width: 900px) 280px, 42vw" width="560" height="700" alt="Farhannur Arifin di pegunungan" fetchpriority="high" />
+      <figcaption><b>Farhannur Arifin</b><span>Web developer · S.Kom</span></figcaption>
+    </figure>
+  </div>
+
+  <div class="hk__lintasan">
+    <div class="hk__panggung">
+      <div class="hk__pusat" aria-hidden="true"><div class="hk__tembok" data-hk-tembok>
+        {tembok.map((t, i) => (
+          <span class="hk__ubin">
+            <span class="hk__bar"><i></i><i></i><i></i></span>
+            <img src={t.src} alt="" width="640" height="400" loading={i < 3 ? 'eager' : 'lazy'} decoding="async" />
+          </span>
+        ))}
+      </div></div>
+      <div class="hk__lapis" data-hk-lapis>
+        <div class="container">
+          <p class="hk__lapis-judul"><Sorot teks={lapis.judul} /></p>
+          <p class="hk__lapis-sub">{lapis.sub}</p>
+          <a class="btn btn--primary" href="#karya">Lihat studi kasus <span class="btn__panah" aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hk { position: relative; }
+  .hk__atas {
+    display: grid; gap: var(--s-8); align-items: center;
+    padding-top: clamp(6.5rem, 5rem + 6vw, 9rem); padding-bottom: var(--s-8);
+  }
+  @media (min-width: 900px) { .hk__atas { grid-template-columns: 1fr auto; gap: var(--s-12); } }
+  .hk__label { font: 500 var(--fs-caption) / 1.4 var(--font-mono); color: var(--c-fog); letter-spacing: 0.04em; text-transform: uppercase; }
+  .hk__judul { margin-top: var(--s-4); font-size: var(--fs-display); line-height: 1.02; letter-spacing: -0.045em; font-weight: 700; max-width: 13ch; }
+  .hk__sub { margin-top: var(--s-5); max-width: 52ch; font-size: var(--fs-body-lg); line-height: 1.55; color: var(--c-pearl); }
+  .hk__aksi { display: flex; flex-wrap: wrap; gap: var(--s-3); margin-top: var(--s-6); }
+
+  .hk__foto { position: relative; justify-self: start; width: min(42vw, 280px); margin: 0; }
+  @media (min-width: 900px) { .hk__foto { justify-self: end; } }
+  .hk__foto img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: var(--r-large); }
+  .hk__foto figcaption {
+    position: absolute; left: 0.6rem; right: 0.6rem; bottom: 0.6rem; display: grid; gap: 0.1rem;
+    padding: 0.55rem 0.75rem; border-radius: 14px;
+    background: rgb(17 17 17 / 0.55); color: #f1f1f1; border: 1px solid rgb(255 255 255 / 0.14);
+    -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+  }
+  .hk__foto b { font-size: var(--fs-sm); font-weight: 600; }
+  .hk__foto span { font-size: 0.72rem; color: rgb(241 241 241 / 0.75); }
+
+  /* ---------- Panggung tembok karya ---------- */
+  .hk__lintasan { position: relative; height: 210svh; }
+  @media (max-width: 899.98px) { .hk__lintasan { height: 170svh; } }
+  .hk__panggung { position: sticky; top: 0; height: 100svh; overflow: hidden; perspective: 1400px; }
+  /* pembungkus pusat: tembok tidak memakai translate, jadi GSAP cukup memutar & menskala */
+  .hk__pusat { position: absolute; inset: 0; }
+  .hk__tembok {
+    position: absolute; left: 50%; top: 50%; width: min(1500px, 175vw);
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(0.6rem, 1.4vw, 1.25rem);
+    transform: translate(-50%, -50%) scale(1.05); transform-origin: 50% 50%; will-change: transform;
+  }
+  @media (max-width: 599.98px) { .hk__tembok { width: 230vw; } }
+  .hk__ubin { display: block; overflow: hidden; border-radius: 14px; background: var(--c-iron); border: 1px solid rgb(var(--rgb-teks) / 0.10); box-shadow: 0 30px 60px -30px rgb(0 0 0 / 0.6); }
+  .hk__bar { display: flex; gap: 5px; align-items: center; height: 22px; padding: 0 0.6rem; background: rgb(var(--rgb-teks) / 0.06); }
+  .hk__bar i { width: 7px; height: 7px; border-radius: 50%; background: rgb(var(--rgb-teks) / 0.22); }
+  .hk__ubin img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; }
+
+  .hk__lapis {
+    position: absolute; inset: 0; display: grid; align-items: end; padding-bottom: clamp(2.5rem, 8svh, 5rem);
+    background: linear-gradient(180deg, rgb(10 10 10 / 0) 25%, rgb(10 10 10 / 0.78) 70%, rgb(10 10 10 / 0.92));
+    color: #f1f1f1;
+  }
+  .hk__lapis-judul { max-width: 16ch; font-size: var(--fs-heading-lg); line-height: 1.05; letter-spacing: -0.04em; font-weight: 700; }
+  .hk__lapis-sub { margin: var(--s-4) 0 var(--s-6); max-width: 48ch; color: rgb(241 241 241 / 0.8); line-height: 1.55; }
+  .hk__lapis .btn--primary { background: #f1f1f1; color: #111; }
+
+  /* Dengan JS: posisi awal miring & kecil, lapisan tersembunyi (GSAP mengambil alih saat scroll) */
+  @media (prefers-reduced-motion: no-preference) {
+    :global(.js) .hk__tembok { transform: translate(-50%, -50%) rotateX(28deg) rotateZ(-8deg) scale(0.62); }
+    :global(.js) .hk__lapis { opacity: 0; }
+  }
+</style>

@@ -1,27 +1,29 @@
 ---
+/*
+  Portofolio (Des 2026): karya dulu. Cerita panjang (Journey, Education, Hobi) pindah ke /tentang.
+  Komentar guestbook tetap di sini (Ulasan + Kontak), datanya di D1 dan tidak tersentuh desain.
+*/
 import Dasar from '../layouts/Dasar.astro';
-import Pembuka from '../components/beranda/Pembuka.astro';
-import Hero from '../components/beranda/Hero.astro';
-import Tentang from '../components/beranda/Tentang.astro';
-import ZoomKarya from '../components/beranda/ZoomKarya.astro';
+import HeroKarya from '../components/porto/HeroKarya.astro';
+import Angka from '../components/porto/Angka.astro';
 import Karya from '../components/beranda/Karya.astro';
+import Produk from '../components/porto/Produk.astro';
+import Pengalaman from '../components/porto/Pengalaman.astro';
+import KontenTentang from '../components/porto/KontenTentang.astro';
 import Ulasan from '../components/beranda/Ulasan.astro';
-import Perjalanan from '../components/beranda/Perjalanan.astro';
-import Pendidikan from '../components/beranda/Pendidikan.astro';
-import Hobi from '../components/beranda/Hobi.astro';
 import Kontak from '../components/beranda/Kontak.astro';
 ---
 <Dasar judul="Portofolio">
-  <link slot="head" rel="preload" as="image" href="/img/pembuka-orang-1920.webp" imagesrcset="/img/pembuka-orang-800.webp 800w, /img/pembuka-orang-1280.webp 1280w, /img/pembuka-orang-1920.webp 1920w" imagesizes="(min-aspect-ratio: 3/4) 100vw, 75svh" fetchpriority="high" />
-  <link slot="head" rel="preload" as="image" href="/img/pembuka-latar-1920.webp" imagesrcset="/img/pembuka-latar-800.webp 800w, /img/pembuka-latar-1280.webp 1280w, /img/pembuka-latar-1920.webp 1920w" imagesizes="(min-aspect-ratio: 3/4) 100vw, 75svh" />
-  <Pembuka />
-  <Hero />
-  <Tentang />
-  <ZoomKarya />
+  <link slot="head" rel="preload" as="image" href="/img/hero-farhan.webp" imagesrcset="/img/hero-farhan-280.webp 280w, /img/hero-farhan.webp 560w" imagesizes="(min-width: 900px) 280px, 42vw" fetchpriority="high" />
+  <HeroKarya />
+  <Angka />
   <Karya />
+  <Produk />
+  <Pengalaman />
+  <KontenTentang />
   <Ulasan />
-  <Perjalanan />
-  <Pendidikan />
-  <Hobi />
   <Kontak />
 </Dasar>
+<script>
+  import '../scripts/porto.ts';
+</script>

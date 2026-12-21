@@ -1,0 +1,59 @@
+---
+/* Produk & alat gratis (bukti sisi bisnis). Data dari katalog beranda + Kamus Gerak. */
+import KepalaBagian from '../KepalaBagian.astro';
+import Ikon from '../Ikon.astro';
+import { katalog } from '../../content/produk';
+import { istilah } from '../../content/kamus';
+const gratis = katalog.kelompok.find((k) => k.id === 'gratis')?.isi ?? [];
+const daftar = [
+  ...gratis.map((p) => ({ judul: p.judul, ket: p.ket, href: p.href, gambar: p.gambar, alamat: p.alamat ?? p.href, ukuran: `${p.jenis} · ${p.ukuran}` })),
+  { judul: 'Kamus Gerak', ket: 'Istilah animasi, scroll, dan UI web dalam bahasa sederhana, lengkap dengan demo dan kalimat untuk menyuruh AI.', href: '/kamus', gambar: '/img/karya/kamus-desktop.webp', alamat: '/kamus', ukuran: `Kamus · ${istilah.length} istilah` },
+];
+---
+<section id="produk" class="section pr" aria-labelledby="pr-judul">
+  <div class="container">
+    <KepalaBagian id="pr-judul" judul="Bukan cuma membangun, *aku juga bikin produk*." lead="Semua gratis dan aku pakai sendiri. Pengunjung bisa langsung mencobanya.">
+      <a class="btn btn--ghost" href="/">Semua produk <span class="btn__panah" aria-hidden="true">→</span></a>
+    </KepalaBagian>
+    <ul class="pr__grid">
+      {daftar.map((p, i) => (
+        <li data-muncul style={`--urut:${i}`}>
+          <a class="pr__kartu" href={p.href}>
+            <span class="pr__jendela" aria-hidden="true">
+              <span class="pr__bar"><i></i><i></i><i></i><span>{p.alamat}</span></span>
+              <img src={p.gambar} alt="" width="640" height="400" loading="lazy" decoding="async" />
+            </span>
+            <span class="pr__isi">
+              <small>{p.ukuran}</small>
+              <strong>{p.judul}</strong>
+              <span>{p.ket}</span>
+              <em>Coba gratis <Ikon nama="panah" ukuran={14} /></em>
+            </span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .pr__grid { list-style: none; display: grid; gap: var(--s-4); }
+  @media (min-width: 700px) { .pr__grid { grid-template-columns: repeat(2, 1fr); } }
+  .pr__kartu {
+    display: grid; height: 100%; border-radius: var(--r-card); overflow: hidden; color: inherit; text-decoration: none;
+    background: rgb(var(--rgb-teks) / 0.04); border: 1px solid var(--c-line);
+    transition: translate var(--t-base) var(--ease), border-color var(--t-base) var(--ease);
+  }
+  @media (hover: hover) { .pr__kartu:hover { translate: 0 -3px; border-color: rgb(var(--rgb-teks) / 0.28); } }
+  .pr__kartu:focus-visible { outline: 2px solid var(--c-bone); outline-offset: 3px; }
+  .pr__jendela { display: block; margin: 0.5rem 0.5rem 0; border-radius: 12px; overflow: hidden; background: var(--c-void); border: 1px solid var(--c-line); }
+  .pr__bar { display: flex; align-items: center; gap: 5px; height: 26px; padding: 0 0.6rem; background: rgb(var(--rgb-teks) / 0.06); }
+  .pr__bar i { width: 7px; height: 7px; border-radius: 50%; background: rgb(var(--rgb-teks) / 0.22); }
+  .pr__bar span { margin-left: 0.4rem; color: var(--c-fog); font: 0.68rem / 1 var(--font-mono); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .pr__jendela img { display: block; width: 100%; height: 190px; object-fit: cover; object-position: top; }
+  .pr__isi { display: grid; gap: 0.35rem; align-content: start; padding: var(--s-5); }
+  .pr__isi small { color: var(--c-fog); font: var(--fs-caption) / 1.4 var(--font-mono); }
+  .pr__isi strong { font-size: var(--fs-lg); font-weight: 600; letter-spacing: -0.01em; }
+  .pr__isi > span { color: var(--c-pearl); font-size: var(--fs-sm); line-height: 1.5; }
+  .pr__isi em { display: inline-flex; align-items: center; gap: 0.35rem; margin-top: 0.4rem; font-style: normal; font-weight: 600; font-size: var(--fs-sm); }
+</style>
