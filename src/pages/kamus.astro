@@ -1,0 +1,211 @@
+---
+/*
+  Kamus Gerak: istilah UI, animasi & scroll untuk menyuruh AI dengan tepat.
+  Data: src/content/kamus.ts. Demo hidup + cari + "sudah hafal" (localStorage): scripts/kamus.ts.
+  Demo hanya bergerak saat disentuh/diklik/terlihat; semua gerak transform/opacity.
+*/
+import Dasar from '../layouts/Dasar.astro';
+import Kembali from '../components/Kembali.astro';
+import { istilah, kelompokKamus } from '../content/kamus';
+const slug = (t: string) => t.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
+---
+<Dasar polos judul="Kamus Gerak" deskripsi={`${istilah.length} istilah animasi, scroll, dan UI web dijelaskan sederhana, lengkap dengan demo dan kalimat siap pakai untuk menyuruh AI.`}>
+  <div class="km">
+    <div class="km__kolom">
+      <div class="km__atas"><Kembali href="/" label="Semua produk" /></div>
+      <p class="km__label">KAMUS GERAK · {istilah.length} ISTILAH</p>
+      <h1>Sebut namanya, AI langsung paham.</h1>
+      <p class="km__ringkas">Istilah animasi, scroll, dan tampilan web dalam bahasa sederhana. Coba demonya, salin kalimatnya, lalu tandai yang sudah kamu hafal.</p>
+
+      <div class="km__alat">
+        <input type="search" class="km__cari" placeholder="Cari istilah, mis. parallax" aria-label="Cari istilah" data-km-cari />
+        <p class="km__hafal" aria-live="polite"><b data-km-jumlah>0</b> / {istilah.length} hafal</p>
+        <div class="km__chip" role="group" aria-label="Kelompok">
+          <button type="button" aria-pressed="true" data-km-kel="semua">Semua</button>
+          {kelompokKamus.map((k) => <button type="button" aria-pressed="false" data-km-kel={k.id}>{k.nama}</button>)}
+          <button type="button" aria-pressed="false" data-km-kel="demo">Ada demo</button>
+        </div>
+      </div>
+
+      {kelompokKamus.map((k) => (
+        <section class="km__bagian" data-km-bagian={k.id}>
+          <h2 class="km__tag"># {k.nama}</h2>
+          <ul class="km__daftar">
+            {istilah.filter((i) => i.kelompok === k.id).map((i) => (
+              <li class="km__kartu" id={slug(i.nama)} data-km-item data-kel={i.kelompok} data-demo={i.demo ? '1' : undefined} data-cari={`${i.nama} ${i.arti}`.toLowerCase()}>
+                <div class="km__kepala">
+                  <h3>{i.nama}</h3>
+                  <label class="km__cek"><input type="checkbox" data-km-cek={slug(i.nama)} /><span>Hafal</span></label>
+                </div>
+                <p class="km__arti">{i.arti}</p>
+                {i.demo && (
+                  <div class="km__demo" data-demo={i.demo} aria-label={`Demo ${i.nama}`}>
+                    {i.demo === 'reveal' && <><div class="d-reveal">Aku muncul pelan</div><button type="button" class="d-ulang" data-ulang>Ulangi</button></>}
+                    {i.demo === 'stagger' && <><div class="d-stagger"><span></span><span></span><span></span><span></span></div><button type="button" class="d-ulang" data-ulang>Ulangi</button></>}
+                    {i.demo === 'parallax' && <div class="d-parallax" tabindex="0"><div class="d-par-latar"></div><div class="d-par-depan">Scroll di dalam kotak ini</div><div class="d-par-isi"></div></div>}
+                    {i.demo === 'teks' && <><p class="d-teks">{'Bikin website pakai AI'.split(' ').map((w) => <span>{w} </span>)}</p><button type="button" class="d-ulang" data-ulang>Ulangi</button></>}
+                    {i.demo === 'counter' && <><p class="d-counter"><b data-target="1600">0</b> pengikut</p><button type="button" class="d-ulang" data-ulang>Ulangi</button></>}
+                    {i.demo === 'progres' && <div class="d-progres" tabindex="0"><div class="d-prog-bar"><span></span></div><div class="d-prog-isi">{Array.from({ length: 8 }, () => <p>Baris artikel…</p>)}</div></div>}
+                    {i.demo === 'marquee' && <div class="d-marquee"><div>{['Astro', 'GSAP', 'Lenis', 'Cloudflare', 'Supabase', 'Claude'].map((t) => <span>{t}</span>)}{['Astro', 'GSAP', 'Lenis', 'Cloudflare', 'Supabase', 'Claude'].map((t) => <span aria-hidden="true">{t}</span>)}</div></div>}
+                    {i.demo === 'magnet' && <div class="d-area"><button type="button" class="d-magnet">Dekati aku</button></div>}
+                    {i.demo === 'spotlight' && <div class="d-spot"><strong>Gerakkan mouse/jari di sini</strong></div>}
+                    {i.demo === 'tilt' && <div class="d-area"><div class="d-tilt">Kartu miring</div></div>}
+                    {i.demo === 'hover' && <div class="d-area"><div class="d-hover">Arahkan mouse</div></div>}
+                    {i.demo === 'ripple' && <div class="d-area"><button type="button" class="d-ripple">Ketuk aku</button></div>}
+                    {i.demo === 'dropdown' && <div class="d-area d-area--atas"><details class="d-drop"><summary>Produk ▾</summary><a href="#">Ceklis</a><a href="#">Panduan</a><a href="#">Kelas</a></details></div>}
+                    {i.demo === 'atas' && <div class="d-area"><a class="d-atas" href="#top">↑ Ke atas</a></div>}
+                    {i.demo === 'bento' && <div class="d-bento"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span></div>}
+                    {i.demo === 'akordeon' && <div class="d-akor"><details name="akor"><summary>Apa itu accordion?</summary><p>Isi yang bisa dibuka-tutup.</p></details><details name="akor"><summary>Kapan dipakai?</summary><p>Untuk FAQ supaya halaman tidak panjang.</p></details></div>}
+                    {i.demo === 'tab' && <div class="d-tab"><div role="tablist"><button type="button" aria-selected="true">Basic</button><button type="button" aria-selected="false">Plus</button><button type="button" aria-selected="false">Max</button></div><p data-tab-isi>Isi paket Basic</p></div>}
+                    {i.demo === 'toast' && <div class="d-area"><button type="button" class="d-toast-btn">Salin link</button><span class="d-toast" role="status">Link tersalin ✓</span></div>}
+                    {i.demo === 'kaca' && <div class="d-kacabg"><div class="d-kaca">Kartu kaca</div></div>}
+                    {i.demo === 'skeleton' && <div class="d-skel"><span></span><span></span><span></span></div>}
+                    {i.demo === 'easing' && <><div class="d-ease"><span data-e="linear">linear</span><span data-e="out">ease-out</span><span data-e="back">back</span></div><button type="button" class="d-ulang" data-ulang>Jalankan</button></>}
+                  </div>
+                )}
+                <div class="km__suruh">
+                  <span>Bilang ke AI</span>
+                  <p>“{i.suruh}”</p>
+                  <button type="button" class="km__salin" data-km-salin={i.suruh}>Salin</button>
+                </div>
+                {i.diWeb && <a class="km__diweb" href={i.diWeb.href}>Ada di webku: {i.diWeb.teks} →</a>}
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))}
+      <p class="km__kosong" hidden data-km-kosong>Istilah itu belum ada. Kirim ke aku, nanti aku tambahkan.</p>
+      <p class="km__kaki">dirangkum Farhan bersama Claude · Tarakan</p>
+    </div>
+  </div>
+</Dasar>
+
+<script>
+  import '../scripts/kamus';
+</script>
+
+<style>
+  .km { min-height: 100svh; padding: clamp(5rem, 4rem + 4vw, 7rem) var(--gutter) 3rem; }
+  .km__kolom { max-width: 640px; margin-inline: auto; display: grid; gap: 0.75rem; }
+  .km__atas { margin-bottom: 0.5rem; }
+  .km__label { justify-self: start; padding: 0.25rem 0.6rem; border-radius: 8px; background: var(--c-bone); color: var(--c-void); font: 700 0.7rem / 1.4 var(--font-mono); letter-spacing: 0.04em; }
+  .km h1 { font-size: clamp(1.9rem, 1.4rem + 2.2vw, 2.8rem); line-height: 1.08; letter-spacing: -0.035em; font-weight: 600; }
+  .km__ringkas { color: var(--c-pearl); line-height: 1.6; }
+
+  .km__alat {
+    position: sticky; top: 0.75rem; z-index: 5; display: grid; grid-template-columns: 1fr auto; gap: 0.6rem; align-items: center;
+    margin: 0.75rem 0; padding: 0.75rem; border-radius: 18px;
+    background: rgb(var(--rgb-kaca) / 0.85); border: 1px solid rgb(var(--rgb-teks) / 0.10);
+    -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+  }
+  /* di HP tombol "Kembali" melayang di kiri atas: bar cari turun sedikit supaya tidak tertutup */
+  @media (max-width: 760px) { .km__alat { top: 4.25rem; } }
+  .km__cari { min-height: 44px; padding: 0 0.9rem; border-radius: 12px; border: 1px solid rgb(var(--rgb-teks) / 0.15); background: rgb(var(--rgb-teks) / 0.05); color: var(--c-bone); font: inherit; }
+  .km__hafal { font: var(--fs-caption) / 1 var(--font-mono); color: var(--c-fog); white-space: nowrap; }
+  .km__hafal b { color: var(--c-bone); }
+  .km__chip { grid-column: 1 / -1; display: flex; gap: 0.4rem; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; }
+  .km__chip button {
+    flex: none; min-height: 36px; padding: 0 0.8rem; border-radius: 999px; cursor: pointer; white-space: nowrap;
+    border: 1px solid rgb(var(--rgb-teks) / 0.18); background: transparent; color: var(--c-pearl); font: 500 var(--fs-sm) / 1 var(--font-sans);
+  }
+  .km__chip button[aria-pressed='true'] { background: var(--c-bone); color: var(--c-void); border-color: var(--c-bone); }
+
+  .km__tag { margin-top: 1rem; font: var(--fs-caption) / 1.4 var(--font-mono); color: var(--c-fog); font-weight: 400; }
+  .km__daftar { list-style: none; display: grid; gap: 0.6rem; margin-top: 0.6rem; }
+  .km__kartu { display: grid; gap: 0.6rem; padding: 1rem; border-radius: 18px; background: rgb(var(--rgb-teks) / 0.05); border: 1px solid rgb(var(--rgb-teks) / 0.08); scroll-margin-top: 9rem; }
+  .km__kartu[hidden] { display: none; }
+  .km__kepala { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; }
+  .km__kepala h3 { font-size: 1.1rem; font-weight: 600; letter-spacing: -0.01em; }
+  .km__cek { display: inline-flex; align-items: center; gap: 0.35rem; font-size: var(--fs-caption); color: var(--c-fog); cursor: pointer; }
+  .km__cek input { width: 18px; height: 18px; accent-color: var(--c-bone); }
+  .km__kartu:has(.km__cek input:checked) { border-color: rgb(var(--rgb-teks) / 0.28); }
+  .km__arti { color: var(--c-pearl); line-height: 1.55; font-size: var(--fs-sm); }
+  .km__suruh { display: grid; grid-template-columns: 1fr auto; gap: 0.2rem 0.6rem; align-items: center; padding: 0.7rem 0.8rem; border-radius: 12px; background: rgb(var(--rgb-teks) / 0.05); }
+  .km__suruh span { grid-column: 1 / -1; font: 0.68rem / 1 var(--font-mono); color: var(--c-fog); text-transform: uppercase; letter-spacing: 0.05em; }
+  .km__suruh p { font-size: var(--fs-sm); line-height: 1.5; }
+  .km__salin { min-height: 36px; padding: 0 0.8rem; border-radius: 999px; border: 0; cursor: pointer; background: var(--c-bone); color: var(--c-void); font: 600 0.8rem / 1 var(--font-sans); }
+  .km__diweb { justify-self: start; font-size: var(--fs-caption); color: var(--c-pearl); }
+  .km__kosong, .km__kaki { text-align: center; color: var(--c-fog); font-size: var(--fs-caption); margin-top: 1rem; }
+
+  /* ---------- Demo ---------- */
+  .km__demo { position: relative; display: grid; gap: 0.5rem; justify-items: center; padding: 1rem; border-radius: 14px; background: var(--c-void); border: 1px solid rgb(var(--rgb-teks) / 0.08); overflow: hidden; }
+  .d-ulang { min-height: 32px; padding: 0 0.7rem; border-radius: 999px; border: 1px solid rgb(var(--rgb-teks) / 0.2); background: transparent; color: var(--c-pearl); font: 500 0.75rem / 1 var(--font-sans); cursor: pointer; }
+  .d-area { display: grid; place-items: center; width: 100%; min-height: 110px; }
+  .d-area--atas { place-items: start center; min-height: 150px; }
+  .km__demo button:not(.d-ulang), .d-atas { cursor: pointer; }
+
+  .d-reveal { padding: 0.8rem 1.2rem; border-radius: 12px; background: rgb(var(--rgb-teks) / 0.08); }
+  .d-stagger { display: flex; gap: 0.5rem; }
+  .d-stagger span { width: 44px; height: 44px; border-radius: 12px; background: rgb(var(--rgb-teks) / 0.14); }
+  .main .d-reveal, .main .d-stagger span, .main .d-teks span { animation: d-muncul 0.6s cubic-bezier(0.22, 1, 0.36, 1) backwards; }
+  .main .d-stagger span:nth-child(2) { animation-delay: 0.08s; } .main .d-stagger span:nth-child(3) { animation-delay: 0.16s; } .main .d-stagger span:nth-child(4) { animation-delay: 0.24s; }
+  .d-teks { font-size: 1.3rem; font-weight: 600; letter-spacing: -0.02em; text-align: center; }
+  .d-teks span { display: inline-block; }
+  .main .d-teks span:nth-child(2) { animation-delay: 0.1s; } .main .d-teks span:nth-child(3) { animation-delay: 0.2s; } .main .d-teks span:nth-child(4) { animation-delay: 0.3s; }
+  @keyframes d-muncul { from { opacity: 0; transform: translateY(14px); } }
+
+  .d-parallax, .d-progres { position: relative; width: 100%; height: 150px; overflow-y: auto; border-radius: 10px; overscroll-behavior: contain; }
+  .d-par-latar { position: sticky; top: 0; height: 150px; margin-bottom: -150px; background: radial-gradient(circle at 30% 40%, rgb(var(--rgb-teks) / 0.25) 0 12%, transparent 13%), radial-gradient(circle at 75% 70%, rgb(var(--rgb-teks) / 0.18) 0 9%, transparent 10%); }
+  .d-par-depan { position: relative; display: grid; place-items: center; height: 150px; font-weight: 600; }
+  .d-par-isi { height: 250px; }
+  .d-prog-bar { position: sticky; top: 0; height: 4px; background: rgb(var(--rgb-teks) / 0.1); }
+  .d-prog-bar span { display: block; height: 100%; background: var(--c-bone); transform-origin: 0 50%; transform: scaleX(0); }
+  .d-prog-isi { padding: 0.6rem 0.8rem; display: grid; gap: 0.9rem; color: var(--c-fog); font-size: var(--fs-sm); }
+
+  .d-counter { font-size: 1.1rem; } .d-counter b { font-size: 2rem; font-variant-numeric: tabular-nums; }
+  .d-marquee { width: 100%; overflow: hidden; mask-image: linear-gradient(90deg, transparent, #000 15%, #000 85%, transparent); }
+  .d-marquee div { display: flex; gap: 0.6rem; width: max-content; animation: d-jalan 14s linear infinite; }
+  .d-marquee span { padding: 0.4rem 0.8rem; border-radius: 999px; background: rgb(var(--rgb-teks) / 0.08); font-size: var(--fs-sm); }
+  .d-marquee:hover div, .d-marquee:active div { animation-play-state: paused; }
+  @keyframes d-jalan { to { transform: translateX(calc(-50% - 0.3rem)); } }
+
+  .d-magnet, .d-ripple, .d-toast-btn { position: relative; overflow: hidden; min-height: 44px; padding: 0 1.2rem; border-radius: 999px; border: 0; background: var(--c-bone); color: var(--c-void); font: 600 var(--fs-sm) / 1 var(--font-sans); transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1); }
+  .d-spot { position: relative; display: grid; place-items: center; width: 100%; min-height: 120px; border-radius: 12px; background: rgb(var(--rgb-teks) / 0.04); text-align: center; font-size: var(--fs-sm); }
+  .d-spot::before { content: ''; position: absolute; left: var(--x, 50%); top: var(--y, 50%); width: 180px; height: 180px; translate: -50% -50%; border-radius: 50%; background: radial-gradient(circle, rgb(var(--rgb-teks) / 0.22), transparent 65%); opacity: var(--o, 0); transition: opacity 0.3s; pointer-events: none; }
+  .d-tilt { display: grid; place-items: center; width: 160px; height: 100px; border-radius: 16px; background: rgb(var(--rgb-teks) / 0.1); border: 1px solid rgb(var(--rgb-teks) / 0.15); transition: transform 0.2s ease-out; font-weight: 600; }
+  .d-hover { padding: 1rem 1.4rem; border-radius: 14px; background: rgb(var(--rgb-teks) / 0.06); border: 1px solid rgb(var(--rgb-teks) / 0.1); transition: transform 0.2s ease, border-color 0.2s ease; }
+  .d-hover:hover { transform: translateY(-4px); border-color: rgb(var(--rgb-teks) / 0.35); }
+  .d-riak { position: absolute; width: 20px; height: 20px; margin: -10px 0 0 -10px; border-radius: 50%; background: rgb(0 0 0 / 0.25); animation: d-riak 0.6s ease-out forwards; pointer-events: none; }
+  @keyframes d-riak { to { transform: scale(12); opacity: 0; } }
+
+  .d-drop { position: relative; }
+  .d-drop summary { list-style: none; min-height: 40px; display: inline-flex; align-items: center; padding: 0 1rem; border-radius: 10px; background: rgb(var(--rgb-teks) / 0.1); cursor: pointer; }
+  .d-drop summary::-webkit-details-marker { display: none; }
+  .d-drop[open] { display: grid; gap: 0.25rem; }
+  .d-drop a { padding: 0.45rem 1rem; border-radius: 8px; background: rgb(var(--rgb-teks) / 0.06); color: inherit; text-decoration: none; font-size: var(--fs-sm); animation: d-muncul 0.25s ease-out backwards; }
+  .d-atas { padding: 0.6rem 1rem; border-radius: 999px; background: var(--c-bone); color: var(--c-void); font-weight: 600; text-decoration: none; font-size: var(--fs-sm); }
+  .d-bento { display: grid; grid-template-columns: repeat(3, 1fr); grid-auto-rows: 44px; gap: 0.4rem; width: 100%; }
+  .d-bento span { display: grid; place-items: center; border-radius: 10px; background: rgb(var(--rgb-teks) / 0.1); font: 600 0.8rem / 1 var(--font-mono); }
+  .d-bento span:nth-child(1) { grid-column: span 2; grid-row: span 2; } .d-bento span:nth-child(4) { grid-column: span 2; }
+  .d-akor { width: 100%; display: grid; gap: 0.4rem; }
+  .d-akor details { padding: 0.6rem 0.8rem; border-radius: 10px; background: rgb(var(--rgb-teks) / 0.06); }
+  .d-akor summary { cursor: pointer; font-weight: 600; font-size: var(--fs-sm); }
+  .d-akor p { margin-top: 0.4rem; color: var(--c-fog); font-size: var(--fs-sm); }
+  .d-tab { width: 100%; display: grid; gap: 0.6rem; }
+  .d-tab [role='tablist'] { display: flex; gap: 0.3rem; padding: 0.25rem; border-radius: 12px; background: rgb(var(--rgb-teks) / 0.06); }
+  .d-tab button { flex: 1; min-height: 36px; border-radius: 9px; border: 0; background: transparent; color: var(--c-pearl); font: 600 var(--fs-sm) / 1 var(--font-sans); cursor: pointer; }
+  .d-tab button[aria-selected='true'] { background: var(--c-bone); color: var(--c-void); }
+  .d-tab p { text-align: center; color: var(--c-pearl); font-size: var(--fs-sm); }
+  .d-toast { position: absolute; right: 0.8rem; bottom: 0.8rem; padding: 0.5rem 0.8rem; border-radius: 10px; background: var(--c-bone); color: var(--c-void); font-size: 0.8rem; font-weight: 600; opacity: 0; transform: translateY(10px); transition: opacity 0.25s, transform 0.25s; pointer-events: none; }
+  .d-toast.tampil { opacity: 1; transform: none; }
+  .d-kacabg { display: grid; place-items: center; width: 100%; min-height: 120px; border-radius: 12px; background: radial-gradient(circle at 30% 40%, rgb(var(--rgb-teks) / 0.5) 0 18%, transparent 19%), radial-gradient(circle at 70% 60%, rgb(var(--rgb-teks) / 0.3) 0 14%, transparent 15%); }
+  .d-kaca { padding: 1rem 1.6rem; border-radius: 16px; background: rgb(var(--rgb-kaca) / 0.45); border: 1px solid rgb(255 255 255 / 0.2); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); font-weight: 600; }
+  .d-skel { width: 100%; display: grid; gap: 0.5rem; }
+  .d-skel span { position: relative; height: 14px; border-radius: 7px; background: rgb(var(--rgb-teks) / 0.08); overflow: hidden; }
+  .d-skel span:nth-child(1) { width: 60%; height: 20px; } .d-skel span:nth-child(3) { width: 80%; }
+  .d-skel span::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, transparent, rgb(var(--rgb-teks) / 0.12), transparent); transform: translateX(-100%); animation: d-kilau 1.4s ease-in-out infinite; }
+  @keyframes d-kilau { to { transform: translateX(100%); } }
+  .d-ease { width: 100%; display: grid; gap: 0.4rem; }
+  .d-ease span { justify-self: start; padding: 0.3rem 0.6rem; border-radius: 8px; background: rgb(var(--rgb-teks) / 0.1); font: 0.72rem / 1 var(--font-mono); }
+  .main .d-ease span { animation: d-geser 1.2s both; }
+  .main .d-ease [data-e='linear'] { animation-timing-function: linear; }
+  .main .d-ease [data-e='out'] { animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1); }
+  .main .d-ease [data-e='back'] { animation-timing-function: cubic-bezier(0.34, 1.56, 0.64, 1); }
+  @keyframes d-geser { from { transform: translateX(0); } to { transform: translateX(calc(min(420px, 70vw) - 100%)); } }
+
+  /* demo kalau di luar layar: animasi berjalan berhenti */
+  .km__demo:not(.terlihat) .d-marquee div, .km__demo:not(.terlihat) .d-skel span::after { animation-play-state: paused; }
+  @media (prefers-reduced-motion: reduce) {
+    .km__demo *, .km__demo *::before, .km__demo *::after { animation: none !important; transition: none !important; }
+  }
+</style>
