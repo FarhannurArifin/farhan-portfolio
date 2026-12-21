@@ -69,6 +69,8 @@ import { nav, situs } from '../content/situs';
         background-color 0.3s var(--ease), color 0.3s var(--ease), border-color 0.3s var(--ease);
     }
   }
+  /* HP dengan dok bawah: Beranda sudah ada di menu dok, jadi tidak perlu tombol melayang di atas */
+  @media (max-width: 899.98px) { :global(html:has(.dok)) .beranda-melayang { display: none; } }
   /* halaman dalam (hobi, teknologi) sudah punya tombol Kembali melayang sendiri */
   :global(html:has(.kembali-melayang)) .beranda-melayang { display: none; }
   .header__kiri { display: flex; align-items: center; }

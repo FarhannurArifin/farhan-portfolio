@@ -83,7 +83,7 @@ export const tentang = {
   ],
   angka: [
     { nilai: 100, akhiran: '', label: 'Skor aksesibilitas & SEO situs ini (Lighthouse)' },
-    { nilai: 3, akhiran: ' th', label: 'Mengelola social media bisnis' },
+    { nilai: 2, akhiran: '+ th', label: 'Mengelola social media bisnis (2022–2024)' },
     { nilai: 3, akhiran: '', label: 'Website yang sudah online' },
     { nilai: 6, akhiran: '', label: 'Hobi, masing-masing dengan ceritanya' },
   ],
