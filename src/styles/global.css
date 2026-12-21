@@ -495,9 +495,6 @@ details[open] > .burger .burger__garis i:last-child {
   white-space: nowrap;
 }
 .kursor.berlabel > .kursor__label { opacity: 1; scale: 1; }
-/* cincin & titik bulat tidak dipakai lagi: kursor hanya Isagi (tidak bercampur) */
-.kursor:has(> .kursor__cincin),
-.kursor:has(> .kursor__titik) { display: none; }
 .kursor__titik.sembunyi {
   opacity: 0;
   scale: 0;

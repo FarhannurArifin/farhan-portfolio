@@ -37,7 +37,7 @@ const slug = (t: string) => t.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(
                 </div>
                 <p class="km__arti">{i.arti}</p>
                 {i.demo && (
-                  <div class="km__demo" data-demo={i.demo} aria-label={`Demo ${i.nama}`}>
+                  <div class="km__demo" data-demo={i.demo} role="group" aria-label={`Demo ${i.nama}`}>
                     {i.demo === 'reveal' && <><div class="d-reveal">Aku muncul pelan</div><button type="button" class="d-ulang" data-ulang>Ulangi</button></>}
                     {i.demo === 'stagger' && <><div class="d-stagger"><span></span><span></span><span></span><span></span></div><button type="button" class="d-ulang" data-ulang>Ulangi</button></>}
                     {i.demo === 'parallax' && <div class="d-parallax" tabindex="0"><div class="d-par-latar"></div><div class="d-par-depan">Scroll di dalam kotak ini</div><div class="d-par-isi"></div></div>}
@@ -54,7 +54,7 @@ const slug = (t: string) => t.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(
                     {i.demo === 'atas' && <div class="d-area"><a class="d-atas" href="#top">↑ Ke atas</a></div>}
                     {i.demo === 'bento' && <div class="d-bento"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span></div>}
                     {i.demo === 'akordeon' && <div class="d-akor"><details name="akor"><summary>Apa itu accordion?</summary><p>Isi yang bisa dibuka-tutup.</p></details><details name="akor"><summary>Kapan dipakai?</summary><p>Untuk FAQ supaya halaman tidak panjang.</p></details></div>}
-                    {i.demo === 'tab' && <div class="d-tab"><div role="tablist"><button type="button" aria-selected="true">Basic</button><button type="button" aria-selected="false">Plus</button><button type="button" aria-selected="false">Max</button></div><p data-tab-isi>Isi paket Basic</p></div>}
+                    {i.demo === 'tab' && <div class="d-tab"><div role="tablist"><button type="button" role="tab" aria-selected="true">Basic</button><button type="button" role="tab" aria-selected="false">Plus</button><button type="button" role="tab" aria-selected="false">Max</button></div><p data-tab-isi>Isi paket Basic</p></div>}
                     {i.demo === 'toast' && <div class="d-area"><button type="button" class="d-toast-btn">Salin link</button><span class="d-toast" role="status">Link tersalin ✓</span></div>}
                     {i.demo === 'kaca' && <div class="d-kacabg"><div class="d-kaca">Kartu kaca</div></div>}
                     {i.demo === 'skeleton' && <div class="d-skel"><span></span><span></span><span></span></div>}

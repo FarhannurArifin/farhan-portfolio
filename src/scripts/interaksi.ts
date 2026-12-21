@@ -249,6 +249,7 @@ function siapkanKursor() {
   cincin.className = 'kursor__cincin';
   const label = document.createElement('span');
   label.className = 'kursor__label';
+  cincin.append(label);
   wadahCincin.append(cincin);
 
   const wadahTitik = document.createElement('div');
@@ -258,23 +259,16 @@ function siapkanKursor() {
   titik.className = 'kursor__titik';
   wadahTitik.append(titik);
 
-  // DESKTOP: kursornya panah kaca 3D + petir (panah-kaca.ts); cincin & titik bulat disembunyikan lewat CSS.
-  // Ujung panah = titik klik; label (mis. "Geser") muncul sebagai pil di samping panah.
-  const wadahKarakter = document.createElement('div');
-  wadahKarakter.className = 'kursor';
-  wadahKarakter.setAttribute('aria-hidden', 'true');
-  const panah = buatPanah('kursor__panah');
-  const karakter = panah.el;
-  wadahKarakter.append(karakter, label);
-
-  document.body.append(wadahCincin, wadahKarakter, wadahTitik);
+  // DESKTOP: titik kecil + cincin tipis (Des 2026, panah kaca dinilai terlalu besar).
+  // Cincin membesar pelan di atas tautan, membungkus tombol, dan berisi label (mis. "Geser").
+  document.body.append(wadahCincin, wadahTitik);
   root.classList.add('kursor-aktif');
 
   // Dialog modal (story, lightbox, foto profil, atur foto) tampil di "top layer" di atas segalanya,
   // jadi kursor harus ikut pindah ke dalam dialog yang terbuka supaya tidak tertutup.
   const pindahKursor = () => {
     const wadah = dialogAtas() ?? document.body;
-    if (wadahCincin.parentElement !== wadah) wadah.append(wadahCincin, wadahKarakter, wadahTitik);
+    if (wadahCincin.parentElement !== wadah) wadah.append(wadahCincin, wadahTitik);
   };
   new MutationObserver(pindahKursor).observe(document.body, { subtree: true, attributes: true, attributeFilter: ['open'] });
 
@@ -283,14 +277,11 @@ function siapkanKursor() {
     my = -100,
     cx = -100,
     cy = -100,
-    cw = 36,
-    ch = 36,
-    cr = 18,
+    cw = 28,
+    ch = 28,
+    cr = 14,
     sx = 1, // regangan karena kecepatan
-    sudut = 0,
-    kx = -100, // posisi karakter
-    ky = -100,
-    kMiring = 0;
+    sudut = 0;
   let terlihat = false;
   let target: Element | null = null;
   let tombol: HTMLElement | null = null;
@@ -324,9 +315,6 @@ function siapkanKursor() {
     cincin.classList.toggle('berlabel', !!labelTeks);
     titik.classList.toggle('sembunyi', !!t || !!b || !!labelTeks);
     wadahCincin.style.opacity = t ? '0' : '';
-    wadahKarakter.classList.toggle('di-tautan', !!a || !!b);
-    wadahKarakter.classList.toggle('berlabel', !!labelTeks);
-    wadahKarakter.style.opacity = t ? '0' : '';
     mulai();
   };
 
@@ -346,9 +334,9 @@ function siapkanKursor() {
     // Target ukuran & posisi cincin
     let tx = mx,
       ty = my,
-      tw = 36,
-      th = 36,
-      tr = 18;
+      tw = 28,
+      th = 28,
+      tr = 14;
     if (tombol) {
       const r = tombol.getBoundingClientRect();
       const s = magnet.get(tombol)!;
@@ -365,8 +353,8 @@ function siapkanKursor() {
       tw = th = 78;
       tr = 39;
     } else if (cincin.classList.contains('di-tautan')) {
-      tw = th = 46;
-      tr = 23;
+      tw = th = 40;
+      tr = 20;
     }
 
     const lx = cx,
@@ -382,7 +370,7 @@ function siapkanKursor() {
     const vx = (cx - lx) / Math.max(dt, 0.001),
       vy = (cy - ly) / Math.max(dt, 0.001);
     const v = Math.hypot(vx, vy);
-    const targetRegang = tombol || labelTeks ? 1 : 1 + Math.min(v / 4000, 0.22);
+    const targetRegang = tombol || labelTeks ? 1 : 1 + Math.min(v / 4000, 0.12);
     sx = redam(sx, targetRegang, 14, dt);
     if (v > 60 && !tombol) sudut = Math.atan2(vy, vx);
 
@@ -393,14 +381,6 @@ function siapkanKursor() {
       `translate3d(${cx - cw / 2}px, ${cy - ch / 2}px, 0)` +
       (tombol ? '' : ` rotate(${sudut}rad) scale(${sx}, ${2 - sx})`);
     titik.style.transform = `translate3d(${mx}px, ${my}px, 0)`;
-
-    // Karakter: mengejar mouse sedikit tertinggal, miring searah gerak (maks 12°)
-    const lkx = kx;
-    kx = redam(kx, mx, 45, dt); // menempel ketat ke mouse: ujung panah = titik klik
-    ky = redam(ky, my, 45, dt);
-    kMiring = redam(kMiring, Math.max(-12, Math.min(12, (kx - lkx) / Math.max(dt, 0.001) / 70)), 10, dt);
-    wadahKarakter.style.transform = `translate3d(${kx.toFixed(1)}px, ${ky.toFixed(1)}px, 0)`;
-    karakter.style.rotate = `${kMiring.toFixed(2)}deg`;
 
     // Magnet tombol
     let magnetBergerak = false;
@@ -424,8 +404,6 @@ function siapkanKursor() {
       Math.abs(cw - tw) < 0.1 &&
       Math.abs(ch - th) < 0.1 &&
       Math.abs(sx - targetRegang) < 0.002 &&
-      Math.hypot(kx - mx, ky - my) < 0.1 &&
-      Math.abs(kMiring) < 0.05 &&
       !magnetBergerak;
     rafId = selesai && !tombol ? 0 : requestAnimationFrame(langkah);
   };
@@ -438,12 +416,10 @@ function siapkanKursor() {
       my = e.clientY;
       if (!terlihat) {
         terlihat = true;
-        cx = kx = mx;
-        cy = ky = my;
+        cx = mx;
+        cy = my;
         wadahCincin.classList.add('tampil');
-        wadahKarakter.classList.add('tampil');
         wadahTitik.classList.add('tampil');
-        panah.mulaiPetir();
       }
       const el = e.target instanceof Element ? e.target : null;
       if (el !== target) tentukanTarget(el);
@@ -467,26 +443,20 @@ function siapkanKursor() {
   document.addEventListener('pointerleave', () => {
     terlihat = false;
     wadahCincin.classList.remove('tampil');
-    wadahKarakter.classList.remove('tampil');
     wadahTitik.classList.remove('tampil');
-    panah.hentikanPetir();
   });
   addEventListener('blur', () => {
     wadahCincin.classList.remove('tampil');
-    wadahKarakter.classList.remove('tampil');
     wadahTitik.classList.remove('tampil');
-    panah.hentikanPetir();
     terlihat = false;
   });
   addEventListener('pointerdown', (e) => {
     if (e.pointerType !== 'mouse') return;
     cincin.classList.add('ditekan');
-    wadahKarakter.classList.add('ditekan');
     titik.style.scale = '0.6';
   });
   addEventListener('pointerup', () => {
     cincin.classList.remove('ditekan');
-    wadahKarakter.classList.remove('ditekan');
     titik.style.scale = '';
   });
 }
@@ -708,7 +678,9 @@ siapkanPenanda();
 if (!pakaiMouse) {
   // iOS hanya menjalankan :active bila ada pendengar touchstart
   document.addEventListener('touchstart', () => {}, { passive: true });
-  if (!kurangiGerak && 'ontouchstart' in window) siapkanKursorJari();
+  // HP: kursor jari (panah kaca) dimatikan Des 2026 — layar sentuh memakai sentuhan biasa.
+  // Untuk menyalakan lagi: if (!kurangiGerak && 'ontouchstart' in window) siapkanKursorJari();
+  void siapkanKursorJari;
 }
 
 if (!kurangiGerak) {
