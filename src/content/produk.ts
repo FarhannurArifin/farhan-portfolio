@@ -12,6 +12,8 @@ export interface Produk {
   label?: string; // mis. "Baru"
   aksi: string; // teks tombol, mis. "Buka ceklis"
   luar?: boolean; // tautan ke situs lain
+  gambar?: string; // pratinjau di jendela kartu, mis. '/img/produk/maskot.webp' (640x560)
+  alamat?: string; // teks bilah alamat di jendela, mis. '/panduan/maskot'
 }
 export interface Kelompok {
   id: string;
@@ -37,6 +39,8 @@ export const katalog: { kelompok: Kelompok[] } = {
           ukuran: '12 prompt',
           label: 'Baru',
           aksi: 'Buka panduan gratis',
+          gambar: '/img/produk/maskot.webp',
+          alamat: '/panduan/maskot',
         },
         {
           judul: 'Bikin bot asisten pribadi pakai Claude',
@@ -46,6 +50,8 @@ export const katalog: { kelompok: Kelompok[] } = {
           ukuran: '9 langkah',
           label: 'Baru',
           aksi: 'Buka panduan gratis',
+          gambar: '/img/produk/bot.webp',
+          alamat: '/panduan/bot',
         },
         {
           judul: 'Ceklis keamanan website UMKM',
@@ -54,6 +60,8 @@ export const katalog: { kelompok: Kelompok[] } = {
           jenis: 'Ceklis',
           ukuran: '17 poin',
           aksi: 'Buka ceklis gratis',
+          gambar: '/img/produk/ceklis.webp',
+          alamat: '/produk/ceklis-keamanan',
         },
       ],
     },

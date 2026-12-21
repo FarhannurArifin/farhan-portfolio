@@ -68,10 +68,22 @@ const besar = (t: string) => t.charAt(0).toUpperCase() + t.slice(1);
               <strong id={`k-${k.id}`}>{k.nama}</strong>
               <span class="lk__jumlah">{k.isi.length} {k.satuan}</span>
             </div>
-            <ul>
+            {(() => {
+              /* Tumpukan kartu: hanya untuk kelompok yang semua produknya punya gambar pratinjau.
+                 Tanpa JS tetap tampil sebagai daftar biasa; scripts/tumpukan.ts yang menumpuknya. */
+              const tumpuk = k.isi.length > 1 && k.isi.every((p) => p.gambar);
+              return (
+            <div class={tumpuk ? 'tum' : undefined} data-tumpuk={tumpuk ? '' : undefined}>
+            <ul class={tumpuk ? 'tum__daftar' : undefined}>
               {k.isi.map((p) => (
-                <li>
+                <li class={tumpuk ? 'tum__kartu' : undefined}>
                   <a class="lk__item" href={p.href} {...(p.luar ? { target: '_blank', rel: 'noopener' } : {})}>
+                    {p.gambar && (
+                      <span class="jendela" aria-hidden="true">
+                        <span class="jendela__bar"><i></i><i></i><i></i><span class="jendela__url">{p.alamat ?? p.href}</span></span>
+                        <img src={p.gambar} alt="" width="640" height="560" loading="lazy" decoding="async" />
+                      </span>
+                    )}
                     <strong>{p.judul}{p.label && <em class="lk__baru">{p.label}</em>}</strong>
                     <span class="lk__ket">{p.ket}</span>
                     <span class="lk__tombol lk__tombol--utama">{p.aksi} <Ikon nama={p.luar ? 'luar' : 'panah'} ukuran={16} /></span>
@@ -79,6 +91,15 @@ const besar = (t: string) => t.charAt(0).toUpperCase() + t.slice(1);
                 </li>
               ))}
             </ul>
+            {tumpuk && (
+              <div class="tum__kendali" hidden>
+                <span class="tum__hitung" aria-live="polite"><b data-tumpuk-ke>1</b> / {k.isi.length}</span>
+                <button type="button" class="tum__berikut" data-tumpuk-berikut>Lihat berikutnya <Ikon nama="panah" ukuran={16} /></button>
+              </div>
+            )}
+            </div>
+              );
+            })()}
           </div>
         </section>
       ))}
@@ -100,6 +121,7 @@ const besar = (t: string) => t.charAt(0).toUpperCase() + t.slice(1);
 
 <script>
   import '../scripts/beranda-katalog';
+  import '../scripts/tumpukan';
 </script>
 
 <style>
@@ -250,6 +272,57 @@ const besar = (t: string) => t.charAt(0).toUpperCase() + t.slice(1);
     padding: 0.1rem 0.45rem; border-radius: 6px; background: var(--c-aksen); color: var(--c-void);
   }
 
+  /* ---------- Jendela pratinjau (bingkai browser kecil berisi cuplikan halaman produk) ---------- */
+  .jendela {
+    display: block; margin-bottom: 0.5rem; border-radius: 12px; overflow: hidden;
+    background: var(--c-void); border: 1px solid rgb(var(--rgb-teks) / 0.10);
+  }
+  .jendela__bar { display: flex; align-items: center; gap: 5px; height: 26px; padding: 0 0.6rem; background: rgb(var(--rgb-teks) / 0.06); }
+  .jendela__bar i { width: 7px; height: 7px; border-radius: 50%; background: rgb(var(--rgb-teks) / 0.22); }
+  .jendela__url {
+    flex: 1; min-width: 0; margin-left: 0.4rem; padding: 0.1rem 0.5rem; border-radius: 6px;
+    background: rgb(var(--rgb-teks) / 0.06); color: var(--c-fog);
+    font: 0.68rem / 1.5 var(--font-mono); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .jendela img { display: block; width: 100%; height: 168px; object-fit: cover; object-position: top; }
+
+  /* ---------- Tumpukan kartu (aktif hanya kalau JS menambah .tum--aktif) ---------- */
+  .tum__kendali { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; padding: 0.25rem 1rem 0.9rem; }
+  .tum__kendali[hidden] { display: none; }
+  .tum__hitung { font: var(--fs-caption) / 1 var(--font-mono); color: var(--c-fog); }
+  .tum__hitung b { color: var(--c-bone); font-weight: 600; }
+  .tum__berikut {
+    display: inline-flex; align-items: center; gap: 0.4rem; min-height: 40px; padding: 0 0.95rem; border-radius: 999px; cursor: pointer;
+    border: 1px solid rgb(var(--rgb-teks) / 0.22); background: transparent; color: var(--c-bone); font: 600 var(--fs-sm) / 1 var(--font-sans);
+  }
+  .tum__berikut:active { scale: 0.97; }
+  .tum__berikut:focus-visible { outline: 2px solid var(--c-bone); outline-offset: 3px; }
+
+  .tum--aktif .tum__daftar { display: grid; padding-top: 2.1rem; touch-action: pan-y; }
+  .tum--aktif .tum__kartu {
+    grid-area: 1 / 1; display: grid; position: relative;
+    transform-origin: 50% 0;
+    transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.4s ease;
+    will-change: transform;
+  }
+  /* kartu bertumpuk harus padat (tidak transparan) supaya isi kartu di belakang tidak tembus */
+  .tum--aktif .lk__item { background: var(--c-iron); border-color: rgb(var(--rgb-teks) / 0.10); align-content: start; }
+  .tum--aktif .lk__item .lk__tombol { align-self: end; }
+  /* kartu belakang sedikit lebih gelap: lapisan tipis yang hanya berubah opacity */
+  .tum--aktif .tum__kartu::after {
+    content: ''; position: absolute; inset: 0; border-radius: 16px; pointer-events: none;
+    background: var(--c-void); opacity: 0; transition: opacity 0.45s ease;
+  }
+  .tum__kartu[data-pos='0'] { z-index: 3; }
+  .tum__kartu[data-pos='1'] { z-index: 2; transform: translateY(-1rem) scale(0.95); }
+  .tum__kartu[data-pos='1']::after { opacity: 0.35; }
+  .tum__kartu[data-pos='2'] { z-index: 1; transform: translateY(-2rem) scale(0.9); }
+  .tum__kartu[data-pos='2']::after { opacity: 0.6; }
+  .tum__kartu[data-pos='3'] { z-index: 0; transform: translateY(-2rem) scale(0.9); opacity: 0; }
+  /* kartu depan keluar: turun & memudar, lalu pindah ke belakang */
+  .tum__kartu[data-pos='keluar'] { z-index: 4; transform: translateY(45%) rotate(-3deg); opacity: 0; }
+  .tum__kartu[data-pos]:not([data-pos='0']) { pointer-events: none; }
+
   /* ---------- Gerak halus ---------- */
   .lk__kolom > * { animation: lk-muncul 0.7s cubic-bezier(0.22, 1, 0.36, 1) backwards; }
   .lk__kolom > :nth-child(1) { animation-delay: 0.05s; }
@@ -289,6 +362,7 @@ const besar = (t: string) => t.charAt(0).toUpperCase() + t.slice(1);
   @keyframes lk-ajak { 0%, 80%, 100% { opacity: 0; scale: 0.9; } 88% { opacity: 1; scale: 1; } }
   @media (prefers-reduced-motion: reduce) {
     .lk__kolom > *, .lk__isagi, .lk__bayang, .lk__bola, .lk__kabut, .lk__lambai, .lk__baru, .lk__tombol--utama::after { animation: none !important; }
+    .tum--aktif .tum__kartu, .tum--aktif .tum__kartu::after { transition: none; }
   }
 
   .lk__kaki { margin-top: 1.5rem; text-align: center; font-size: var(--fs-caption); color: var(--c-fog); }
