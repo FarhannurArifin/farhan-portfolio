@@ -16,7 +16,7 @@ export const situs = {
   kota: 'Tarakan, Kalimantan Utara',
   tagline: 'Web builder & social media strategist.',
   deskripsi:
-    'Portofolio Farhannur Arifin, S.Kom. Lulusan S1 Informatika yang membangun website modern dengan bantuan AI, berpengalaman 3 tahun di social media, dan memotret sejak 2011.',
+    'Portofolio Farhannur Arifin, S.Kom. Lulusan S1 Informatika yang membangun website modern dengan bantuan AI, berpengalaman hampir 3 tahun di social media (2022–2024), dan memotret sejak 2011.',
   url: 'https://farhanarifin.pages.dev',
   whatsapp: 'https://wa.me/6285348034951',
   instagram: 'https://instagram.com/farhannur.arifin',
@@ -49,7 +49,7 @@ export const pembuka = {
   fakta: [
     { ikon: 'toga', teks: 'Informatics Engineering', kedalaman: 0.35 },
     { ikon: 'pin', teks: 'Tarakan, North Kalimantan', kedalaman: 0.6 },
-    { ikon: 'hp', kecil: 'Since 2022', teks: 'Social Media Specialist, Stock Market Analyst, Public Speaker & Mentor', kedalaman: 0.85 },
+    { ikon: 'hp', kecil: '2022–2024', teks: 'Social Media Specialist, Stock Market Analyst, Public Speaker & Mentor', kedalaman: 0.85 },
     { ikon: 'kamera', teks: 'Photography since 2011', kedalaman: 0.5 },
   ],
 };
@@ -57,7 +57,7 @@ export const pembuka = {
 export const hero = {
   lokasi: 'Tarakan, Kaltara · S.Kom',
   judul: 'About me',
-  sub: 'Saya lulusan S1 Informatika dan tiga tahun mengelola social media serta iklan bisnis. Sekarang saya membangun website yang rapi, cepat dibuka, dan diperhatikan sampai detail terkecil.',
+  sub: 'Saya lulusan S1 Informatika dan hampir tiga tahun (2022–2024) mengelola social media serta iklan bisnis. Sekarang saya membangun website yang rapi, cepat dibuka, dan diperhatikan sampai detail terkecil.',
   cta: 'Lihat project',
   ctaKedua: "Let's talk",
 };
@@ -78,7 +78,7 @@ export const tentang = {
   judul: 'Latar belakang IT, *naluri orang konten*.',
   paragraf: [
     'Halo, saya Farhan, lulusan S1 Informatika. Supaya jelas dari awal: saya bukan full-stack developer. Saya membangun website bersama AI (Claude), berbekal pemahaman HTML, CSS, dan dasar UI/UX. Cara kerja ini biasa disebut vibe coding.',
-    'Selama tiga tahun di PT Trader Teknikal, saya memegang social media: mengatur jadwal konten, menjalankan iklan Instagram dan TikTok, membaca data pasar, dan sesekali menjadi pembicara di kelas.',
+    'Selama hampir tiga tahun di PT Trader Teknikal (2022–2024), saya memegang social media: mengatur jadwal konten, menjalankan iklan Instagram dan TikTok, membaca data pasar, dan sesekali menjadi pembicara di kelas.',
     'Di luar pekerjaan, saya memotret, bermain basket dan billiard, dan dulu aktif di teater, paduan suara, serta esport. Dari situ saya belajar peka terhadap tampilan, cerita, dan siapa yang menonton.',
   ],
   angka: [
@@ -180,7 +180,7 @@ export const perjalanan = {
   penutup: {
     kecil: 'Plot twist',
     judul: 'Ditawari kontrak tim esport MDL, saya memilih *kuliah*.',
-    isi: 'S1 Informatika di Universitas Widyatama, lalu 3 tahun di PT Trader Teknikal. Sekarang semua itu saya satukan untuk membangun website.',
+    isi: 'S1 Informatika di Universitas Widyatama, lalu hampir 3 tahun di PT Trader Teknikal (2022–2024). Sekarang semua itu saya satukan untuk membangun website.',
   },
   langkah: [
     { kapan: 'Kelas 6 SD', judul: 'Mulai main basket', isi: 'Olahraga pertama yang saya tekuni, dan sampai sekarang masih saya mainkan.', hobi: 'basket' },
@@ -191,7 +191,7 @@ export const perjalanan = {
     { kapan: 'MAN Tarakan', judul: 'Paduan suara & MLBB', isi: 'Ikut paduan suara gabungan SMA se-Tarakan, dan membawa nama Kalimantan Utara di MLBB tingkat nasional.', hobi: 'esport' },
     { kapan: 'Plot twist', judul: 'Tawaran tim esport MDL', isi: 'Saya sempat ditawari kontrak tim esport MDL. Setelah menimbang, saya memilih kuliah.', hobi: 'esport', sorot: true },
     { kapan: 'Kuliah', judul: 'S1 Informatika, Universitas Widyatama', isi: 'Merantau ke Bandung dan lulus sebagai S.Kom. Di sela kuliah, saya mulai serius bermain billiard.', hobi: 'billiard' },
-    { kapan: '3 tahun', judul: 'PT Trader Teknikal', isi: 'Social media strategist sekaligus pembicara kelas: konten, iklan Instagram dan TikTok, serta data pasar.' },
+    { kapan: '2022–2024', judul: 'PT Trader Teknikal', isi: 'Social media strategist sekaligus pembicara kelas: konten, iklan Instagram dan TikTok, serta data pasar.' },
     { kapan: 'Now', judul: 'Membangun website', isi: 'Semua pengalaman tadi saya satukan di sini: disiplin, naluri konten, dan vibe coding, dikerjakan dengan konsisten sampai tuntas.' },
   ],
 };
