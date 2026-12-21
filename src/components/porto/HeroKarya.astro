@@ -99,11 +99,13 @@ const { hero, tembok, lapis } = porto;
 
   .hk__lapis {
     position: absolute; inset: 0; display: grid; align-items: end; padding-bottom: clamp(2.5rem, 8svh, 5rem);
-    background: linear-gradient(180deg, rgb(10 10 10 / 0) 25%, rgb(10 10 10 / 0.78) 70%, rgb(10 10 10 / 0.92));
+    background: linear-gradient(180deg, rgb(10 10 10 / 0.35) 0%, rgb(10 10 10 / 0.8) 45%, rgb(10 10 10 / 0.94) 75%);
     color: #f1f1f1;
   }
   .hk__lapis-judul { max-width: 16ch; font-size: var(--fs-heading-lg); line-height: 1.05; letter-spacing: -0.04em; font-weight: 700; }
-  .hk__lapis-sub { margin: var(--s-4) 0 var(--s-6); max-width: 48ch; color: rgb(241 241 241 / 0.8); line-height: 1.55; }
+  /* kata sorotan: abu terang yang tetap jelas di atas latar gelap */
+  .hk__lapis-judul :global(.sorot) { color: #b9b9b9; }
+  .hk__lapis-sub { margin: var(--s-4) 0 var(--s-6); max-width: 48ch; color: rgb(241 241 241 / 0.88); line-height: 1.55; }
   .hk__lapis .btn--primary { background: #f1f1f1; color: #111; }
 
   /* Dengan JS: posisi awal miring & kecil, lapisan tersembunyi (GSAP mengambil alih saat scroll) */

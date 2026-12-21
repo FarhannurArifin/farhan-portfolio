@@ -26,6 +26,7 @@ async function siapkan() {
     scrollTrigger: { trigger: hk.querySelector('.hk__lintasan'), start: 'top top', end: 'bottom bottom', scrub: 0.5 },
   });
   tl.to(tembok, { rotateX: 0, rotateZ: 0, scale: 1.05, duration: 0.7 }, 0)
+    .to(tembok, { opacity: 0.35, duration: 0.25 }, 0.6) // tembok meredup supaya judul di atasnya jelas
     .to(lapis, { opacity: 1, duration: 0.25 }, 0.6)
     .to(isi, { y: 0, duration: 0.25 }, 0.6);
 }
