@@ -1,23 +1,6 @@
-/* Kamus Gerak: cari, filter kelompok, tanda "hafal" (localStorage), salin kalimat, dan demo hidup. */
-const KUNCI = 'farhan-kamus-hafal';
+/* Kamus Gerak: cari, filter kelompok, salin kalimat, dan demo hidup. */
 const $$ = <T extends Element = HTMLElement>(s: string, r: ParentNode = document) => Array.from(r.querySelectorAll<T>(s));
 const pelan = matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-/* ---------- hafal ---------- */
-const cek = $$<HTMLInputElement>('[data-km-cek]');
-const jumlah = document.querySelector('[data-km-jumlah]');
-let hafal = new Set<string>();
-try { hafal = new Set(JSON.parse(localStorage.getItem(KUNCI) ?? '[]')); } catch { /* abaikan */ }
-const hitung = () => { if (jumlah) jumlah.textContent = String(cek.filter((c) => c.checked).length); };
-cek.forEach((c) => {
-  c.checked = hafal.has(c.dataset.kmCek!);
-  c.addEventListener('change', () => {
-    c.checked ? hafal.add(c.dataset.kmCek!) : hafal.delete(c.dataset.kmCek!);
-    try { localStorage.setItem(KUNCI, JSON.stringify([...hafal])); } catch { /* mode privat */ }
-    hitung();
-  });
-});
-hitung();
 
 /* ---------- cari + filter ---------- */
 const item = $$('[data-km-item]');

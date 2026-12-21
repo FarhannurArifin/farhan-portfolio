@@ -1,7 +1,7 @@
 ---
 /*
   Kamus Gerak: istilah UI, animasi & scroll untuk menyuruh AI dengan tepat.
-  Data: src/content/kamus.ts. Demo hidup + cari + "sudah hafal" (localStorage): scripts/kamus.ts.
+  Data: src/content/kamus.ts. Demo hidup + cari + filter: scripts/kamus.ts.
   Demo hanya bergerak saat disentuh/diklik/terlihat; semua gerak transform/opacity.
 */
 import Dasar from '../layouts/Dasar.astro';
@@ -15,11 +15,10 @@ const slug = (t: string) => t.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(
       <div class="km__atas"><Kembali href="/" label="Semua produk" /></div>
       <p class="km__label">KAMUS GERAK · {istilah.length} ISTILAH</p>
       <h1>Sebut namanya, AI langsung paham.</h1>
-      <p class="km__ringkas">Istilah animasi, scroll, dan tampilan web dalam bahasa sederhana. Coba demonya, salin kalimatnya, lalu tandai yang sudah kamu hafal.</p>
+      <p class="km__ringkas">Istilah animasi, scroll, dan tampilan web dalam bahasa sederhana. Coba demonya, lalu salin kalimatnya untuk menyuruh AI.</p>
 
       <div class="km__alat">
         <input type="search" class="km__cari" placeholder="Cari istilah, mis. parallax" aria-label="Cari istilah" data-km-cari />
-        <p class="km__hafal" aria-live="polite"><b data-km-jumlah>0</b> / {istilah.length} hafal</p>
         <div class="km__chip" role="group" aria-label="Kelompok">
           <button type="button" aria-pressed="true" data-km-kel="semua">Semua</button>
           {kelompokKamus.map((k) => <button type="button" aria-pressed="false" data-km-kel={k.id}>{k.nama}</button>)}
@@ -35,7 +34,6 @@ const slug = (t: string) => t.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(
               <li class="km__kartu" id={slug(i.nama)} data-km-item data-kel={i.kelompok} data-demo={i.demo ? '1' : undefined} data-cari={`${i.nama} ${i.arti}`.toLowerCase()}>
                 <div class="km__kepala">
                   <h3>{i.nama}</h3>
-                  <label class="km__cek"><input type="checkbox" data-km-cek={slug(i.nama)} /><span>Hafal</span></label>
                 </div>
                 <p class="km__arti">{i.arti}</p>
                 {i.demo && (
@@ -93,7 +91,7 @@ const slug = (t: string) => t.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(
   .km__ringkas { color: var(--c-pearl); line-height: 1.6; }
 
   .km__alat {
-    position: sticky; top: 0.75rem; z-index: 5; display: grid; grid-template-columns: 1fr auto; gap: 0.6rem; align-items: center;
+    position: sticky; top: 0.75rem; z-index: 5; display: grid; grid-template-columns: 1fr; gap: 0.6rem; align-items: center;
     margin: 0.75rem 0; padding: 0.75rem; border-radius: 18px;
     background: rgb(var(--rgb-kaca) / 0.85); border: 1px solid rgb(var(--rgb-teks) / 0.10);
     -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
@@ -101,8 +99,6 @@ const slug = (t: string) => t.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(
   /* di HP tombol "Kembali" melayang di kiri atas: bar cari turun sedikit supaya tidak tertutup */
   @media (max-width: 760px) { .km__alat { top: 4.25rem; } }
   .km__cari { min-height: 44px; padding: 0 0.9rem; border-radius: 12px; border: 1px solid rgb(var(--rgb-teks) / 0.15); background: rgb(var(--rgb-teks) / 0.05); color: var(--c-bone); font: inherit; }
-  .km__hafal { font: var(--fs-caption) / 1 var(--font-mono); color: var(--c-fog); white-space: nowrap; }
-  .km__hafal b { color: var(--c-bone); }
   .km__chip { grid-column: 1 / -1; display: flex; gap: 0.4rem; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; }
   .km__chip button {
     flex: none; min-height: 36px; padding: 0 0.8rem; border-radius: 999px; cursor: pointer; white-space: nowrap;
@@ -116,9 +112,6 @@ const slug = (t: string) => t.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(
   .km__kartu[hidden] { display: none; }
   .km__kepala { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; }
   .km__kepala h3 { font-size: 1.1rem; font-weight: 600; letter-spacing: -0.01em; }
-  .km__cek { display: inline-flex; align-items: center; gap: 0.35rem; font-size: var(--fs-caption); color: var(--c-fog); cursor: pointer; }
-  .km__cek input { width: 18px; height: 18px; accent-color: var(--c-bone); }
-  .km__kartu:has(.km__cek input:checked) { border-color: rgb(var(--rgb-teks) / 0.28); }
   .km__arti { color: var(--c-pearl); line-height: 1.55; font-size: var(--fs-sm); }
   .km__suruh { display: grid; grid-template-columns: 1fr auto; gap: 0.2rem 0.6rem; align-items: center; padding: 0.7rem 0.8rem; border-radius: 12px; background: rgb(var(--rgb-teks) / 0.05); }
   .km__suruh span { grid-column: 1 / -1; font: 0.68rem / 1 var(--font-mono); color: var(--c-fog); text-transform: uppercase; letter-spacing: 0.05em; }
