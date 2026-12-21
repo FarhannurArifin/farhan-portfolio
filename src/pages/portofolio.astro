@@ -14,7 +14,8 @@ import Ulasan from '../components/beranda/Ulasan.astro';
 import Kontak from '../components/beranda/Kontak.astro';
 ---
 <Dasar judul="Portofolio">
-  <link slot="head" rel="preload" as="image" href="/img/hero-farhan.webp" imagesrcset="/img/hero-farhan-280.webp 280w, /img/hero-farhan.webp 560w" imagesizes="(min-width: 900px) 280px, 42vw" fetchpriority="high" />
+  <link slot="head" rel="preload" as="image" href="/img/hero-farhan-lebar.webp" media="(max-width: 899.98px)" fetchpriority="high" />
+  <link slot="head" rel="preload" as="image" href="/img/hero-farhan.webp" imagesrcset="/img/hero-farhan-280.webp 280w, /img/hero-farhan.webp 560w" imagesizes="280px" media="(min-width: 900px)" />
   <HeroKarya />
   <Angka />
   <Karya />

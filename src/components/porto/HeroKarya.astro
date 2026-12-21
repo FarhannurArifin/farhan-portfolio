@@ -23,7 +23,10 @@ const { hero, tembok, lapis } = porto;
       </div>
     </div>
     <figure class="hk__foto">
-      <img src={hero.foto} srcset={`${hero.fotoKecil} 280w, ${hero.foto} 560w`} sizes="(min-width: 900px) 280px, 42vw" width="560" height="700" alt="Farhannur Arifin di pegunungan" fetchpriority="high" />
+      <picture>
+        <source media="(max-width: 899.98px)" srcset="/img/hero-farhan-lebar.webp" width="800" height="560" />
+        <img src={hero.foto} srcset={`${hero.fotoKecil} 280w, ${hero.foto} 560w`} sizes="280px" width="560" height="700" alt="Farhannur Arifin di pegunungan" fetchpriority="high" />
+      </picture>
       <figcaption><b>Farhannur Arifin</b><span>Web developer · S.Kom</span></figcaption>
     </figure>
   </div>
@@ -61,9 +64,13 @@ const { hero, tembok, lapis } = porto;
   .hk__sub { margin-top: var(--s-5); max-width: 52ch; font-size: var(--fs-body-lg); line-height: 1.55; color: var(--c-pearl); }
   .hk__aksi { display: flex; flex-wrap: wrap; gap: var(--s-3); margin-top: var(--s-6); }
 
-  .hk__foto { position: relative; justify-self: start; width: min(42vw, 280px); margin: 0; }
-  @media (min-width: 900px) { .hk__foto { justify-self: end; } }
-  .hk__foto img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: var(--r-large); }
+  /* HP: kartu lebar penuh (foto landscape). Desktop: kartu potret di kanan judul. */
+  .hk__foto { position: relative; width: 100%; max-width: 34rem; margin: 0; }
+  .hk__foto img { display: block; width: 100%; height: auto; aspect-ratio: 10 / 7; object-fit: cover; object-position: 45% 40%; border-radius: var(--r-large); }
+  @media (min-width: 900px) {
+    .hk__foto { justify-self: end; width: 280px; }
+    .hk__foto img { aspect-ratio: 4 / 5; }
+  }
   .hk__foto figcaption {
     position: absolute; left: 0.6rem; right: 0.6rem; bottom: 0.6rem; display: grid; gap: 0.1rem;
     padding: 0.55rem 0.75rem; border-radius: 14px;
