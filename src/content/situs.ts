@@ -475,9 +475,9 @@ export const footer = {
 /* ---------- Portofolio baru (Des 2026): karya dulu, cerita di /tentang ---------- */
 export const porto = {
   hero: {
-    label: 'Farhannur Arifin, S.Kom · Tarakan',
-    judul: 'Web developer yang *paham bisnis*.',
-    sub: 'Saya membangun website yang cepat, rapi di HP, dan dibuat untuk membantu jualan. Bekal saya S1 Informatika dan hampir 3 tahun memegang social media bisnis (2022–2024).',
+    label: 'Web Developer & Techpreneur',
+    judul: 'Website yang bantu *usahamu jualan*.',
+    sub: 'Aku Farhan, techpreneur: membangun usaha lewat teknologi. Kubuatkan website yang cepat, rapi di HP, dan mudah dipahami pembelimu.',
     foto: '/img/hero-farhan.webp',
     fotoKecil: '/img/hero-farhan-280.webp',
     cv: '/cv/Farhannur-Arifin-CV.pdf',
