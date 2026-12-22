@@ -1,90 +1,65 @@
 ---
 /*
-  DOK BAWAH (HP, < 900 px). Muncul setelah hero terlewati; header atas menghilang.
-  Di zona jempol: menu (panel membuka ke atas), CTA utama, tombol tema.
-  Menggantikan tombol CTA lengket. Diatur oleh class `nav-tergulir` di <html> (interaksi.ts).
+  TAB BAWAH (HP, < 900 px): lima tujuan berlabel di zona jempol, selalu di tempat yang sama.
+  Tanpa menu tersembunyi: satu ketukan langsung sampai.
 */
-import TaliTema from './TaliTema.astro';
 import Ikon from './Ikon.astro';
-import MenuPanel from './MenuPanel.astro';
-import { situs } from '../content/situs';
-interface Props { cta?: boolean }
-const { cta = true } = Astro.props;
+import { nav } from '../content/situs';
+const jalur = Astro.url.pathname.replace(/\.html$/, '').replace(/\/$/, '') || '/';
 ---
-<div class="dok" data-dok>
+<nav class="dok" data-dok aria-label="Tab bawah">
   <div class="dok__bar">
-    <details class="dok__menu">
-      <summary class="burger" aria-label="Buka menu">
-        <span class="burger__garis" aria-hidden="true"><i></i><i></i></span>
-      </summary>
-      <MenuPanel arah="atas" label="Menu bawah" />
-    </details>
-
-    {cta ? (
-      <a href={situs.whatsapp} class="btn btn--primary dok__cta" target="_blank" rel="noopener">Ajak kerja sama <span class="btn__panah" aria-hidden="true">→</span></a>
-    ) : (
-      <a href="#isi" class="dok__atas"><Ikon nama="atas" />Ke atas</a>
-    )}
-
-    <TaliTema varian="knop" />
+    {nav.map((n) => (
+      <a href={n.href} class="dok__tab" aria-current={n.href === jalur ? 'page' : undefined}>
+        <Ikon nama={n.ikon} ukuran={20} />
+        <span>{n.label}</span>
+      </a>
+    ))}
   </div>
-</div>
+</nav>
 
 <style>
   .dok {
     position: fixed;
-    left: 0;
-    right: 0;
-    bottom: 0;
+    inset: auto 0 0 0;
     z-index: 85;
-    padding: 0 var(--gutter) calc(0.75rem + env(safe-area-inset-bottom));
+    padding: 0 0.75rem calc(0.6rem + env(safe-area-inset-bottom));
     pointer-events: none;
-    /* tersembunyi: turun ke bawah layar & keluar dari urutan Tab */
-    translate: 0 130%;
-    visibility: hidden;
-    transition: translate 0.55s var(--ease-out), visibility 0s linear 0.55s;
-  }
-  :global(.nav-tergulir) .dok {
-    translate: 0 0;
-    visibility: visible;
-    transition: translate 0.6s var(--ease-out) 0.08s, visibility 0s;
   }
   .dok__bar {
-    position: relative;
     pointer-events: auto;
-    display: flex;
-    align-items: center;
-    gap: 0.375rem;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
     max-width: 30rem;
     margin-inline: auto;
-    padding: 0.375rem;
+    padding: 0.3rem;
     border: 1px solid var(--c-line-2);
-    border-radius: var(--r-pill);
-    background: rgb(var(--rgb-kaca) / 0.82);
-    -webkit-backdrop-filter: blur(16px) saturate(1.5);
-    backdrop-filter: blur(16px) saturate(1.5);
+    border-radius: var(--r-feature);
+    background: rgb(var(--rgb-kaca) / 0.88);
+    -webkit-backdrop-filter: blur(16px) saturate(1.4);
+    backdrop-filter: blur(16px) saturate(1.4);
     box-shadow: 0 10px 30px -12px rgb(0 0 0 / 0.5);
   }
-  .dok__cta {
-    flex: 1;
-    min-height: 44px;
-    padding-inline: 1rem;
-  }
-  .dok__atas {
-    flex: 1;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 0.5rem;
-    min-height: 44px;
-    border-radius: var(--r-pill);
-    color: var(--c-bone);
-    text-decoration: none;
+  .dok__tab {
+    display: grid;
+    justify-items: center;
+    align-content: center;
+    gap: 0.2rem;
+    min-height: 50px;
+    border-radius: 16px;
+    color: var(--c-mist);
+    font-size: 0.6875rem;
     font-weight: 500;
+    letter-spacing: -0.01em;
+    text-decoration: none;
+    transition: color var(--t-base) var(--ease), background-color var(--t-base) var(--ease);
   }
+  .dok__tab[aria-current] {
+    color: var(--c-bone);
+    background: rgb(var(--rgb-teks) / 0.1);
+  }
+  .dok__tab:active { scale: 0.95; }
   @media (min-width: 900px) {
-    .dok {
-      display: none;
-    }
+    .dok { display: none; }
   }
 </style>

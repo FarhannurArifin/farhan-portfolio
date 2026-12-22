@@ -1,0 +1,54 @@
+---
+/* Resep kode: contoh hidup + salin kode / salin prompt. Isi di content/resep.ts, tombol di scripts/porto.ts. */
+import KepalaBagian from '../KepalaBagian.astro';
+import { resep } from '../../content/resep';
+---
+<section id="kode" data-penanda="produk" class="section kd" aria-labelledby="kd-judul">
+  <div class="container">
+    <KepalaBagian id="kd-judul" judul="Suka gerakannya? *Salin kodenya*." lead="Animasi dari web ini dalam versi sederhana. Tempel kodenya di file HTML, atau tempel prompt-nya ke AI.">
+      <a class="btn btn--ghost" href="/kamus">Kamus Gerak <span class="btn__panah" aria-hidden="true">→</span></a>
+    </KepalaBagian>
+    <ul class="kd__grid">
+      {resep.map((r, i) => (
+        <li class="kd__kartu" data-muncul style={`--urut:${i}`}>
+          <div class="kd__contoh" data-kd-contoh aria-hidden="true" set:html={r.kode} />
+          <div class="kd__isi">
+            <h3>{r.nama}</h3>
+            <p>{r.ket}</p>
+            <div class="kd__aksi">
+              <button type="button" class="btn btn--primary btn--sm" data-salin={r.kode} aria-label={`Salin kode ${r.nama}`}>Salin kode</button>
+              <button type="button" class="btn btn--ghost btn--sm" data-salin={r.prompt} aria-label={`Salin prompt ${r.nama}`}>Salin prompt</button>
+            </div>
+            <details>
+              <summary>Lihat kode</summary>
+              <pre tabindex="0" aria-label={`Kode ${r.nama}`}><code>{r.kode}</code></pre>
+            </details>
+          </div>
+        </li>
+      ))}
+    </ul>
+    <p class="kd__status" role="status" data-salin-status></p>
+  </div>
+</section>
+
+<style>
+  .kd__grid { list-style: none; display: grid; gap: var(--s-4); align-items: start; }
+  @media (min-width: 900px) { .kd__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  .kd__kartu { min-width: 0; border: 1px solid var(--c-line); border-radius: var(--r-card); overflow: hidden; background: rgb(var(--rgb-teks) / 0.04); }
+  .kd__contoh { height: 220px; display: grid; align-items: center; justify-items: center; padding: var(--s-4); border-bottom: 1px solid var(--c-line); color: var(--c-bone); background: var(--c-void); overflow: hidden; }
+  .kd__contoh > :global(.tembok) { width: 100%; }
+  .kd__contoh:not(.jalan) :global(*) { animation-play-state: paused !important; }
+  .kd__isi { padding: var(--s-5); }
+  .kd__isi h3 { font-size: var(--fs-lg); font-weight: 600; letter-spacing: -0.015em; }
+  .kd__isi > p { margin-top: 0.35rem; color: var(--c-pearl); font-size: var(--fs-sm); line-height: 1.5; }
+  @media (min-width: 900px) { .kd__isi > p { min-height: 3em; } }
+  .kd__aksi { display: flex; flex-wrap: wrap; gap: var(--s-2); margin-top: var(--s-4); }
+  .kd__aksi .btn { min-height: 44px; }
+  .kd__isi details { margin-top: var(--s-3); }
+  .kd__isi summary { min-height: 44px; display: flex; align-items: center; color: var(--c-fog); font-size: var(--fs-sm); cursor: pointer; }
+  .kd__isi summary::before { content: '+'; width: 1.1rem; font-family: var(--font-mono); }
+  .kd__isi details[open] summary::before { content: '–'; }
+  .kd__isi pre { max-height: 20rem; overflow: auto; padding: var(--s-4); border-radius: 12px; border: 1px solid var(--c-line); background: var(--c-void); color: var(--c-pearl); font: 0.75rem / 1.6 var(--font-mono); }
+  .kd__isi pre:focus-visible, .kd__isi summary:focus-visible { outline: 2px solid var(--c-bone); outline-offset: 2px; border-radius: 12px; }
+  .kd__status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+</style>

@@ -111,6 +111,10 @@ ol {
   position: relative;
   padding-block: var(--section-y);
 }
+/* bagian sudah punya ruang atas sendiri: mendarat tepat di tepinya, sisa bagian sebelumnya tidak ikut terlihat */
+.section[id] {
+  scroll-margin-top: -6rem;
+}
 
 .eyebrow {
   display: inline-flex;
@@ -288,71 +292,6 @@ ol {
 }
 .btn--block {
   width: 100%;
-}
-
-/* --- Tombol burger (header atas & dok bawah): dua garis tak sama panjang → berubah jadi × --- */
-.burger {
-  list-style: none;
-  position: relative;
-  display: grid;
-  place-items: center;
-  width: 44px;
-  height: 44px;
-  border: 1px solid var(--c-line-2);
-  border-radius: 50%;
-  background: var(--kilap), rgb(var(--rgb-teks) / 0.04);
-  box-shadow: var(--shadow-timbul);
-  color: var(--c-bone);
-  cursor: pointer;
-  transition: background-color var(--t-base) var(--ease), border-color var(--t-base) var(--ease),
-    scale 0.2s var(--ease-out);
-}
-.burger::-webkit-details-marker {
-  display: none;
-}
-.burger:active {
-  scale: 0.92;
-}
-.burger__garis {
-  position: relative;
-  width: 18px;
-  height: 8px;
-}
-.burger__garis i {
-  position: absolute;
-  right: 0;
-  height: 1.5px;
-  border-radius: 2px;
-  background: currentColor;
-  transition: top 0.4s var(--ease-out), rotate 0.4s var(--ease-out), width 0.4s var(--ease-out);
-}
-.burger__garis i:first-child {
-  top: 0;
-  width: 18px;
-}
-.burger__garis i:last-child {
-  top: 6.5px;
-  width: 11px;
-}
-details[open] > .burger {
-  border-color: var(--c-bone);
-  background: var(--c-bone);
-  color: var(--c-void);
-}
-details[open] > .burger .burger__garis i {
-  top: 3.25px;
-  width: 18px;
-}
-details[open] > .burger .burger__garis i:first-child {
-  rotate: 45deg;
-}
-details[open] > .burger .burger__garis i:last-child {
-  rotate: -45deg;
-}
-@media (hover: hover) {
-  .burger:hover .burger__garis i:last-child {
-    width: 18px;
-  }
 }
 
 /* --- Kartu: benda timbul — kilap tipis di tepi atas + bayangan lembut berlapis --- */

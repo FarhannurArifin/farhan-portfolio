@@ -4,7 +4,6 @@ import '../styles/global.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import Dok from '../components/Dok.astro';
-import Rel from '../components/Rel.astro';
 import Story from '../components/Story.astro';
 import Lightbox from '../components/Lightbox.astro';
 import { situs } from '../content/situs';
@@ -54,7 +53,6 @@ const og = new URL(gambar, Astro.site);
       <slot />
     </main>
     <Footer />
-    {!polos && <Rel />}
     {!polos && <Dok />}
     <Story />
     <Lightbox />

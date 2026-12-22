@@ -49,19 +49,12 @@ function siapkanMuncul() {
   el.forEach((e) => io.observe(e));
 }
 
-/* ---------- 2. Navigasi pindah posisi setelah hero ----------
-   Class `nav-tergulir` di <html> → CSS memindahkan navigasi:
-   HP = dok bawah, desktop sempit = tetap di atas, desktop lebar = rel kiri. */
+/* ---------- 2. Navigasi ----------
+   Navigasi diam di satu tempat. Class `tergulir` di header → latar kaca;
+   class `nav-tergulir` di <html> → tombol Kembali melayang (halaman dalam) boleh muncul. */
 function siapkanNavigasi() {
   const header = document.querySelector<HTMLElement>('[data-header]');
-  const tutupMenu = () =>
-    document.querySelectorAll<HTMLDetailsElement>('details.menu[open], details.dok__menu[open]').forEach((d) => (d.open = false));
-
-  const atur = (tergulir: boolean) => {
-    if (root.classList.contains('nav-tergulir') === tergulir) return;
-    tutupMenu();
-    root.classList.toggle('nav-tergulir', tergulir);
-  };
+  const atur = (tergulir: boolean) => root.classList.toggle('nav-tergulir', tergulir);
 
   // Ambang: tombol CTA hero keluar dari layar. Halaman tanpa hero: setelah 240 px.
   const hero = document.querySelector('[data-hero]');
@@ -87,14 +80,6 @@ function siapkanNavigasi() {
     { passive: true },
   );
   cek();
-
-  // Menu menutup sendiri setelah tautan dipilih, atau saat mengetuk di luar
-  document.addEventListener('click', (e) => {
-    const t = e.target as Element;
-    if (t.closest('.mpanel a')) tutupMenu();
-    else if (!t.closest('details.menu, details.dok__menu')) tutupMenu();
-  });
-  addEventListener('keydown', (e) => e.key === 'Escape' && tutupMenu());
 }
 
 /* ---------- 3. Penanda bagian yang sedang dibaca ---------- */
@@ -104,6 +89,9 @@ function siapkanPenanda() {
   const bagian = [...new Set([...tautan].map((a) => a.hash.slice(1)))]
     .map((id) => document.getElementById(id))
     .filter((el): el is HTMLElement => !!el && el.tagName === 'SECTION');
+  // bagian tanpa menu sendiri menandai menu induknya (data-penanda)
+  const nama = (b?: HTMLElement) => b?.dataset.penanda ?? b?.id ?? null;
+  bagian.push(...document.querySelectorAll<HTMLElement>('section[data-penanda]'));
   if (!bagian.length) return;
   const tandai = (id: string | null) =>
     tautan.forEach((a) => {
@@ -114,7 +102,7 @@ function siapkanPenanda() {
   const io = new IntersectionObserver(
     (entri) => {
       entri.forEach((e) => terlihat.set(e.target.id, e.isIntersecting));
-      tandai(bagian.find((b) => terlihat.get(b.id))?.id ?? null);
+      tandai(nama(bagian.find((b) => terlihat.get(b.id))));
     },
     { rootMargin: '-45% 0px -50% 0px' },
   );
@@ -388,7 +376,7 @@ function siapkanKursor() {
       s.x = redam(s.x, s.tx, 12, dt);
       s.y = redam(s.y, s.ty, 12, dt);
       const diam = Math.abs(s.x - s.tx) < 0.05 && Math.abs(s.y - s.ty) < 0.05;
-      if (diam && s.tx === 0 && s.ty === 0) {
+      if (el !== tombol && diam && s.tx === 0 && s.ty === 0) { // tombol yang masih disorot jangan dihapus: kursor macet
         el.style.translate = '';
         magnet.delete(el);
       } else {

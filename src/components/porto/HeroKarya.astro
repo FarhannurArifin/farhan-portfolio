@@ -24,7 +24,7 @@ const { hero, tembok, lapis } = porto;
     </div>
     <figure class="hk__foto">
       <picture>
-        <source media="(max-width: 899.98px)" srcset="/img/hero-farhan-lebar.webp" width="800" height="560" />
+        <source media="(max-width: 899.98px)" srcset="/img/hero-farhan-lebar-560.webp 560w, /img/hero-farhan-lebar.webp 800w" sizes="(max-width: 600px) 90vw, 34rem" width="800" height="560" />
         <img src={hero.foto} srcset={`${hero.fotoKecil} 280w, ${hero.foto} 560w`} sizes="280px" width="560" height="700" alt="Farhannur Arifin di pegunungan" fetchpriority="high" />
       </picture>
       <figcaption><b>Farhannur Arifin</b><span>Web developer · S.Kom</span></figcaption>
@@ -34,10 +34,10 @@ const { hero, tembok, lapis } = porto;
   <div class="hk__lintasan">
     <div class="hk__panggung">
       <div class="hk__pusat" aria-hidden="true"><div class="hk__tembok" data-hk-tembok>
-        {tembok.map((t, i) => (
+        {tembok.map((t) => (
           <span class="hk__ubin">
             <span class="hk__bar"><i></i><i></i><i></i></span>
-            <img src={t.src} alt="" width="640" height="400" loading={i < 3 ? 'eager' : 'lazy'} decoding="async" />
+            <img src={t.src} alt="" width="640" height="400" loading="lazy" fetchpriority="low" decoding="async" />
           </span>
         ))}
       </div></div>

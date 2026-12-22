@@ -31,13 +31,13 @@ export const kontakIkon = [
   { ikon: 'github', label: 'GitHub', href: situs.github },
 ].filter((k) => k.href);
 
+/** Lima tujuan yang sama di laptop (bar atas) dan HP (tab bawah). */
 export const nav = [
-  { label: 'Beranda', href: '/', ikon: 'rumah' },
-  { label: 'Projects', href: '/portofolio#karya', ikon: 'jendela' },
+  { label: 'Karya', href: '/portofolio#karya', ikon: 'jendela' },
   { label: 'Produk', href: '/portofolio#produk', ikon: 'kode' },
-  { label: 'Pengalaman', href: '/portofolio#pengalaman', ikon: 'langkah' },
+  { label: 'Pengalaman', href: '/portofolio#pengalaman', ikon: 'dokumen' },
   { label: 'Tentang', href: '/tentang', ikon: 'orang' },
-  { label: 'Contact', href: '/portofolio#kontak', ikon: 'pesan' },
+  { label: 'Kontak', href: '/portofolio#kontak', ikon: 'pesan' },
 ];
 
 /** Layar pembuka berlapis: judul naik lewat di belakang badan. */
@@ -120,7 +120,7 @@ export const karya = {
     {
       judul: 'Portofolio ini',
       jenis: 'Landing page · Live',
-      isi: 'Website yang sedang kamu baca ini. Ada layar pembuka dengan foto yang bergerak saat di-scroll, story hobi ala Instagram, mode gelap/terang lewat tali lampu, dan skor Lighthouse 100.',
+      isi: 'Website yang sedang kamu baca ini. Ada tembok karya yang tegak saat di-scroll, mode gelap/terang lewat tali lampu, komentar pengunjung, dan animasi yang kodenya bisa disalin.',
       teknologi: ['Astro', 'TypeScript', 'GSAP', 'Cloudflare'],
       url: 'https://farhanarifin.pages.dev/portofolio',
       desktop: '/img/karya/portofolio-desktop.webp',
@@ -496,16 +496,16 @@ export const porto = {
   ],
   lapis: {
     judul: 'Semua yang kamu lihat di sini *saya bangun sendiri*.',
-    sub: 'Website, produk gratis, sampai alat kecil untuk kerja harian. Dibangun bersama AI, dicek sampai skor Lighthouse 100.',
+    sub: 'Website, produk gratis, sampai alat kecil untuk kerja harian. Dibangun bersama AI, lalu diukur dengan Lighthouse.',
   },
-  /** Skor Lighthouse HP halaman portofolio, diukur 21 Des 2026. */
+  /** Skor Lighthouse HP halaman portofolio, diukur 22 Des 2026. */
   skor: [
-    { nilai: 100, label: 'Performance' },
+    { nilai: 98, label: 'Performance' },
     { nilai: 100, label: 'Accessibility' },
     { nilai: 100, label: 'Best Practices' },
     { nilai: 100, label: 'SEO' },
   ],
-  skorTanggal: '21 Des 2026',
+  skorTanggal: '22 Des 2026',
   pengalaman: [
     {
       kapan: 'Sekarang',

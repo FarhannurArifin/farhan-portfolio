@@ -1,11 +1,11 @@
 /*
   NADA MENGIKUTI LATAR
-  Header, rel kiri, dok bawah, dan kursor melayang di atas bagian yang warnanya berbeda-beda
+  Header, tab bawah, dan kursor melayang di atas bagian yang warnanya berbeda-beda
   (pembuka & hero selalu gelap, Karya/Ulasan terbalik, sisanya ikut tema). Skrip ini membaca
   warna latar tepat di bawah elemen itu lalu memasang class .nada-gelap / .nada-terang
   (token warna di tokens.css) supaya tulisan, ikon, dan kursor selalu kontras.
 */
-const MELAYANG = '[data-header], [data-rel], [data-dok], [data-beranda-melayang], .kursor, .jari, [data-maskot-nav]';
+const MELAYANG = '[data-header], [data-dok], .kursor, .jari, [data-maskot-nav]';
 let cache = new WeakMap<Element, 'gelap' | 'terang'>();
 
 function terangkah(warna: string): boolean | null {
@@ -82,9 +82,7 @@ export function pasangNada(el: Element, nada: 'gelap' | 'terang') {
 function perbarui() {
   const sasaran: [string, string][] = [
     ['[data-header]', '.header__bar'],
-    ['[data-rel]', '[data-rel]'],
     ['[data-dok]', '.dok__bar'],
-    ['[data-beranda-melayang]', '[data-beranda-melayang]'],
   ];
   for (const [wadahSel, ukurSel] of sasaran) {
     const wadah = document.querySelector(wadahSel);
@@ -131,7 +129,7 @@ new MutationObserver((m) => {
 }).observe(document.documentElement, { attributes: true, attributeFilter: ['class'], attributeOldValue: true });
 // abaikan perubahan class nada-* buatan skrip ini sendiri
 const tanpaNada = (kelas: string | null) => (kelas ?? '').replace(/\bnada-\w+\b/g, '').trim().replace(/\s+/g, ' ');
-document.querySelectorAll('[data-header], [data-rel], [data-dok]').forEach((el) =>
+document.querySelectorAll('[data-header], [data-dok]').forEach((el) =>
   new MutationObserver((m) => {
     if (m.some((r) => tanpaNada(r.oldValue) !== tanpaNada((r.target as Element).className))) ulang();
   }).observe(el, { attributes: true, attributeFilter: ['class'], attributeOldValue: true }),

@@ -36,3 +36,27 @@ if (!kurangiGerak && hk) {
   if (document.readyState === 'complete') siapkan();
   else addEventListener('load', () => siapkan(), { once: true });
 }
+
+/* ---------- Resep kode: salin + contoh hanya bergerak saat terlihat ---------- */
+const status = document.querySelector<HTMLElement>('[data-salin-status]');
+document.querySelectorAll<HTMLButtonElement>('[data-salin]').forEach((b) => {
+  const asli = b.textContent;
+  let balik = 0;
+  b.addEventListener('click', async () => {
+    let pesan = 'Tersalin';
+    try {
+      await navigator.clipboard.writeText(b.dataset.salin!);
+    } catch {
+      pesan = 'Gagal, buka kode';
+    }
+    b.textContent = pesan;
+    if (status) status.textContent = pesan;
+    clearTimeout(balik);
+    balik = window.setTimeout(() => {
+      b.textContent = asli;
+      if (status) status.textContent = '';
+    }, 1600);
+  });
+});
+const amatiContoh = new IntersectionObserver((entri) => entri.forEach((e) => e.target.classList.toggle('jalan', e.isIntersecting)), { threshold: 0.5 });
+document.querySelectorAll('[data-kd-contoh]').forEach((c) => amatiContoh.observe(c));
