@@ -1,0 +1,47 @@
+---
+/* Kartu Instagram: grid sampul Reels yang sudah tayang. Datanya dari alat/sinkron-reels.mjs (bukan embed: tanpa skrip & pelacak pihak ketiga). */
+import LogoSosmed from './LogoSosmed.astro';
+import reels from '../content/reels.json';
+import { situs } from '../content/situs';
+---
+<a class="gr" href={situs.instagram} target="_blank" rel="noopener">
+  <span class="gr__kepala">
+    <img src="/img/isagi/wajah.webp" alt="" width="96" height="96" loading="lazy" />
+    <span class="gr__nama"><strong>Jurnal Harian</strong><span>@farhannur.arifin · {reels.jumlah} Reels</span></span>
+    <span class="gr__follow"><LogoSosmed nama="ig" ukuran={16} />Follow</span>
+  </span>
+  <span class="gr__grid">
+    {reels.isi.map((r) => (
+      <span class="gr__ubin">
+        <img src={r.gambar} alt={r.judul} width="300" height="400" loading="lazy" decoding="async" />
+      </span>
+    ))}
+  </span>
+  <span class="gr__ket">Prosesku membangun web, maskot, dan bot bareng AI. Produk baru rilis dulu di sana.</span>
+</a>
+
+<style>
+  .gr { display: grid; gap: 0.9rem; padding: 1rem; border-radius: 20px; color: inherit; text-decoration: none; transition: translate var(--t-base) var(--ease), border-color var(--t-base) var(--ease), scale 0.15s var(--ease); }
+  .gr {
+    background: rgb(var(--rgb-kaca) / 0.55); border: 1px solid rgb(var(--rgb-teks) / 0.10);
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.10), 0 18px 40px -28px rgb(0 0 0 / 0.45);
+    -webkit-backdrop-filter: blur(18px) saturate(1.3); backdrop-filter: blur(18px) saturate(1.3);
+  }
+  .gr:active { scale: 0.98; }
+  .gr:focus-visible { outline: 2px solid var(--c-bone); outline-offset: 3px; }
+  .gr__kepala { display: flex; align-items: center; gap: 0.75rem; }
+  .gr__kepala > img { width: 44px; height: 44px; border-radius: 50%; object-fit: cover; object-position: top; background: rgb(var(--rgb-teks) / 0.08); }
+  .gr__nama { flex: 1; min-width: 0; display: grid; }
+  .gr__nama strong { font-weight: 600; white-space: nowrap; }
+  @media (max-width: 359.98px) { .gr__follow :global(svg) { display: none; } }
+  .gr__nama span { color: var(--c-fog); font-size: 0.8rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .gr__follow { display: inline-flex; align-items: center; gap: 0.4rem; min-height: 40px; padding: 0 0.95rem; border-radius: 999px; background: var(--c-bone); color: var(--c-void); font-size: var(--fs-sm); font-weight: 600; }
+  .gr__grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3px; overflow: hidden; border-radius: 14px; }
+  .gr__ubin { position: relative; display: block; overflow: hidden; background: #efebe4; }
+  .gr__ubin img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover; transition: scale 0.5s var(--ease); }
+  .gr__ket { color: var(--c-fog); font-size: var(--fs-sm); line-height: 1.5; }
+  @media (hover: hover) {
+    .gr:hover { translate: 0 -3px; border-color: rgb(var(--rgb-teks) / 0.28); }
+    .gr__ubin:hover img { scale: 1.05; }
+  }
+</style>

@@ -1,0 +1,31 @@
+---
+/*
+  INTRO HALAMAN DEPAN: Isagi muncul & menyapa, lalu melompat ke bingkainya di hero.
+  Hanya tampil kalau tema.js memasang data-intro (kunjungan pertama per tab, tanpa reduced motion).
+  Lompatannya di scripts/intro.ts. Kalau JS gagal dimuat, tirainya hilang sendiri lewat CSS.
+*/
+---
+<div class="ib" data-intro-tirai aria-hidden="true">
+  <div class="ib__latar" data-ib-latar></div>
+  <div class="ib__isagi" data-ib-isagi>
+    <img src="/img/isagi/jempol.webp" alt="" width="382" height="438" fetchpriority="high" />
+  </div>
+  <span class="ib__sapa" data-ib-sapa>halo!</span>
+</div>
+
+<style>
+  .ib { display: none; }
+  :global([data-intro='beranda']) .ib { display: block; position: fixed; inset: 0; z-index: 200; animation: ib-habis 0.3s linear 4s forwards; }
+  .ib__latar { position: absolute; inset: 0; background: var(--c-void); }
+  .ib__isagi { position: absolute; left: 50%; top: 50%; width: 190px; margin: -109px 0 0 -95px; }
+  .ib__isagi img { display: block; width: 100%; height: auto; transform-origin: 50% 100%; animation: ib-muncul 0.6s cubic-bezier(0.34, 1.45, 0.64, 1) backwards; }
+  .ib__sapa {
+    position: absolute; left: calc(50% + 58px); top: calc(50% - 142px);
+    padding: 0.45rem 0.9rem; border-radius: 16px 16px 16px 4px;
+    background: var(--c-bone); color: var(--c-void); font-weight: 600; font-size: 1.1rem;
+    transform-origin: 0 100%; animation: ib-sapa 0.4s cubic-bezier(0.34, 1.45, 0.64, 1) 0.4s backwards;
+  }
+  @keyframes ib-muncul { from { transform: translateY(70px) scale(0.6); opacity: 0; } }
+  @keyframes ib-sapa { from { transform: scale(0); } }
+  @keyframes ib-habis { to { opacity: 0; visibility: hidden; } }
+</style>

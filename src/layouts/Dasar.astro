@@ -17,6 +17,8 @@ interface Props {
 }
 const { judul, deskripsi = situs.deskripsi, gambar = '/img/og.jpg', polos = false } = Astro.props;
 const title = judul ? `${judul} · ${situs.namaPendek}` : `${situs.nama}, ${situs.gelar} · ${situs.tagline}`;
+/* Penampil story hanya dipakai di /tentang dan /hobi (36 KB HTML, jangan dibawa ke halaman lain) */
+const adaStory = /^\/(tentang|hobi)/.test(Astro.url.pathname);
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const og = new URL(gambar, Astro.site);
 ---
@@ -34,7 +36,7 @@ const og = new URL(gambar, Astro.site);
     <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
     <link rel="icon" href="/favicon-48.png" type="image/png" sizes="48x48" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <link rel="preload" href="/fonts/anton-latin.woff2" as="font" type="font/woff2" crossorigin />
+    {Astro.url.pathname.startsWith('/hobi') && <link rel="preload" href="/fonts/anton-latin.woff2" as="font" type="font/woff2" crossorigin />}
     <link rel="preload" href="/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin />
     <slot name="head" />
     <meta property="og:type" content="website" />
@@ -54,7 +56,7 @@ const og = new URL(gambar, Astro.site);
     </main>
     <Footer />
     {!polos && <Dok />}
-    <Story />
+    {adaStory && <Story />}
     <Lightbox />
     <script>
       import '../scripts/interaksi.ts';

@@ -10,11 +10,22 @@
 import Dasar from '../layouts/Dasar.astro';
 import Ikon from '../components/Ikon.astro';
 import TaliTema from '../components/TaliTema.astro';
+import LogoSosmed from '../components/LogoSosmed.astro';
+import IntroBeranda from '../components/IntroBeranda.astro';
+import SorotPorto from '../components/SorotPorto.astro';
+import SorotBelajar from '../components/SorotBelajar.astro';
+import GridReels from '../components/GridReels.astro';
 import { katalog } from '../content/produk';
 import { situs } from '../content/situs';
+const sosmed = [
+  { logo: 'ig', nama: 'Instagram', href: situs.instagram },
+  { logo: 'wa', nama: 'WhatsApp', href: situs.whatsapp },
+  { logo: 'github', nama: 'GitHub', href: situs.github },
+] as const;
 const besar = (t: string) => t.charAt(0).toUpperCase() + t.slice(1);
 ---
 <Dasar polos deskripsi="Farhannur Arifin, S.Kom: portofolio website dan produk digital gratis (ceklis, panduan) untuk membangun website dengan bantuan AI.">
+  <IntroBeranda />
   <div class="lk">
     <div class="lk__latar" aria-hidden="true">
       <span class="lk__kabut k1"></span>
@@ -49,13 +60,19 @@ const besar = (t: string) => t.charAt(0).toUpperCase() + t.slice(1);
       </section>
       <p class="lk__ringkas">Semua yang ada di sini aku pakai sendiri. <strong>Ambil yang gratis, langsung pakai.</strong></p>
 
+      <ul class="lk__sosmed" aria-label="Kontak Farhan">
+        {sosmed.map((s) => (
+          <li><a class="kaca" href={s.href} target="_blank" rel="noopener"><LogoSosmed nama={s.logo} ukuran={20} />{s.nama}</a></li>
+        ))}
+      </ul>
+
       <p class="lk__tag"># Tentang aku</p>
-      <a class="lk__kartu kaca" href="/portofolio">
-        <span class="lk__emoji" aria-hidden="true">🧑‍💻</span>
+      <a class="lk__kartu lk__kartu--sorot kaca" href="/portofolio">
+        <SorotPorto />
         <span class="lk__teks">
           <strong>Portofolio {situs.nama}</strong>
           <span>Karya, perjalanan, pendidikan, hobi, dan kontak</span>
-          <span class="lk__tombol">Lihat portofolio <Ikon nama="panah" ukuran={16} /></span>
+          <span class="lk__tombol lk__tombol--utama">Lihat portofolio <Ikon nama="panah" ukuran={16} /></span>
         </span>
       </a>
 
@@ -64,7 +81,7 @@ const besar = (t: string) => t.charAt(0).toUpperCase() + t.slice(1);
           <p class="lk__tag"># {besar(k.id)}</p>
           <div class="lk__laci kaca">
             <div class="lk__laci-kepala">
-              <span class="lk__emoji" aria-hidden="true">{k.emoji}</span>
+              <span class="lk__emoji" aria-hidden="true"><Ikon nama={k.ikon} ukuran={22} /></span>
               <strong id={`k-${k.id}`}>{k.nama}</strong>
               <span class="lk__jumlah">{k.isi.length} {k.satuan}</span>
             </div>
@@ -78,6 +95,7 @@ const besar = (t: string) => t.charAt(0).toUpperCase() + t.slice(1);
               {k.isi.map((p) => (
                 <li class={tumpuk ? 'tum__kartu' : undefined}>
                   <a class="lk__item" href={p.href} {...(p.luar ? { target: '_blank', rel: 'noopener' } : {})}>
+                    {p.href === '/teknologi' && <SorotBelajar />}
                     {p.gambar && (
                       <span class="jendela" aria-hidden="true">
                         <span class="jendela__bar"><i></i><i></i><i></i><span class="jendela__url">{p.alamat ?? p.href}</span></span>
@@ -105,14 +123,7 @@ const besar = (t: string) => t.charAt(0).toUpperCase() + t.slice(1);
       ))}
 
       <p class="lk__tag"># Ikuti</p>
-      <a class="lk__kartu kaca" href={situs.instagram} target="_blank" rel="noopener">
-        <span class="lk__emoji" aria-hidden="true">🎬</span>
-        <span class="lk__teks">
-          <strong>Jurnal Harian di Instagram</strong>
-          <span>Produk berikutnya rilis dulu di sana</span>
-          <span class="lk__tombol">Follow @farhannur.arifin <Ikon nama="luar" ukuran={14} /></span>
-        </span>
-      </a>
+      <GridReels />
 
       <p class="lk__kaki">dibangun bersama Claude · Tarakan</p>
     </div>
@@ -120,6 +131,8 @@ const besar = (t: string) => t.charAt(0).toUpperCase() + t.slice(1);
 </Dasar>
 
 <script>
+  import '../scripts/intro';
+  import '../scripts/jalan';
   import '../scripts/beranda-katalog';
   import '../scripts/tumpukan';
 </script>
@@ -221,6 +234,23 @@ const besar = (t: string) => t.charAt(0).toUpperCase() + t.slice(1);
   .lk__ringkas { margin: 0.5rem 0 0.75rem; color: var(--c-pearl); line-height: 1.6; }
   .lk__ringkas strong { color: var(--c-bone); font-weight: 600; }
 
+  /* ---------- Kontak: logo + nama ---------- */
+  .lk__sosmed { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.5rem; }
+  .lk__sosmed a {
+    display: flex; align-items: center; justify-content: center; gap: 0.5rem; min-height: 48px; border-radius: 16px;
+    color: var(--c-bone); text-decoration: none; font-size: var(--fs-sm); font-weight: 600;
+    transition: translate var(--t-base) var(--ease), border-color var(--t-base) var(--ease), scale 0.15s var(--ease);
+  }
+  .lk__sosmed :global(svg) { flex: none; transition: scale var(--t-base) var(--ease), rotate var(--t-base) var(--ease); }
+  @media (hover: hover) {
+    .lk__sosmed a:hover { translate: 0 -3px; border-color: rgb(var(--rgb-teks) / 0.28); }
+    .lk__sosmed a:hover :global(svg) { scale: 1.15; rotate: -6deg; }
+  }
+  /* HP sangat sempit: logo di atas, nama di bawah */
+  @media (max-width: 359.98px) { .lk__sosmed a { flex-direction: column; gap: 0.3rem; min-height: 64px; } }
+  .lk__sosmed a:active { scale: 0.96; }
+  .lk__sosmed a:focus-visible { outline: 2px solid var(--c-bone); outline-offset: 3px; }
+
   .lk__tag { margin-top: 0.75rem; font-family: var(--font-mono); font-size: var(--fs-caption); color: var(--c-fog); }
   section > .lk__tag { margin-bottom: 0.75rem; }
 
@@ -231,6 +261,10 @@ const besar = (t: string) => t.charAt(0).toUpperCase() + t.slice(1);
     color: inherit; text-decoration: none;
     transition: translate var(--t-base) var(--ease), border-color var(--t-base) var(--ease), scale 0.15s var(--ease);
   }
+  /* kartu dengan visual besar di atas, teks & tombol di bawahnya */
+  .lk__kartu--sorot { display: grid; padding: 0.5rem; gap: 0; }
+  .lk__kartu--sorot .lk__teks { padding: 1rem 0.5rem 0.6rem; }
+  :global(.jeda), :global(.jeda *) { animation-play-state: paused !important; }
   /* efek hover hanya untuk mouse: di iPhone :hover "nyangkut" setelah diketuk */
   @media (hover: hover) {
     .lk__kartu:hover { translate: 0 -3px; border-color: rgb(var(--rgb-teks) / 0.28); }
@@ -334,6 +368,10 @@ const besar = (t: string) => t.charAt(0).toUpperCase() + t.slice(1);
   .lk__kolom > :nth-child(7) { animation-delay: 0.41s; }
   .lk__kolom > :nth-child(8) { animation-delay: 0.46s; }
   .lk__kolom > :nth-child(n + 9) { animation-delay: 0.5s; }
+  /* saat & setelah intro: animasi muncul biasa dimatikan (isi dinaikkan oleh intro.ts, hero diam supaya Isagi mendarat tepat) */
+  :global([data-intro='beranda']) .lk__kolom > *,
+  :global([data-intro-sudah]) .lk__kolom > * { animation: none; }
+  :global([data-intro='beranda']) .lk__isagi { opacity: 0; animation-play-state: paused; }
   .lk__lambai { display: inline-block; transform-origin: 70% 80%; animation: lk-lambai 2.6s ease-in-out infinite 1s; }
   .lk__baru { animation: lk-denyut 2.4s ease-in-out infinite; }
   /* kilau ajakan: cincin ::after yang membesar & memudar (scale/opacity → GPU) */

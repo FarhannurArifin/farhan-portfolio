@@ -4,6 +4,7 @@
   Komentar guestbook tetap di sini (Ulasan + Kontak), datanya di D1 dan tidak tersentuh desain.
 */
 import Dasar from '../layouts/Dasar.astro';
+import IntroPorto from '../components/IntroPorto.astro';
 import HeroKarya from '../components/porto/HeroKarya.astro';
 import Angka from '../components/porto/Angka.astro';
 import Karya from '../components/beranda/Karya.astro';
@@ -17,6 +18,7 @@ import Kontak from '../components/beranda/Kontak.astro';
 <Dasar judul="Portofolio">
   <link slot="head" rel="preload" as="image" href="/img/hero-farhan-lebar.webp" imagesrcset="/img/hero-farhan-lebar-560.webp 560w, /img/hero-farhan-lebar.webp 800w" imagesizes="(max-width: 600px) 90vw, 34rem" media="(max-width: 899.98px)" fetchpriority="high" />
   <link slot="head" rel="preload" as="image" href="/img/hero-farhan.webp" imagesrcset="/img/hero-farhan-280.webp 280w, /img/hero-farhan.webp 560w" imagesizes="280px" media="(min-width: 900px)" />
+  <IntroPorto />
   <HeroKarya />
   <Angka />
   <Karya />
@@ -28,5 +30,6 @@ import Kontak from '../components/beranda/Kontak.astro';
   <Kontak />
 </Dasar>
 <script>
+  import '../scripts/intro.ts';
   import '../scripts/porto.ts';
 </script>

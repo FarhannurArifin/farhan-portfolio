@@ -19,7 +19,7 @@ export interface Kelompok {
   id: string;
   nama: string;
   satuan: string;
-  emoji: string;
+  ikon: string; // nama di components/Ikon.astro
   isi: Produk[];
 }
 
@@ -29,7 +29,7 @@ export const katalog: { kelompok: Kelompok[] } = {
       id: 'gratis',
       nama: 'Gratis',
       satuan: 'produk',
-      emoji: '🎁',
+      ikon: 'hadiah',
       isi: [
         {
           judul: 'Bikin maskot yang bisa ngobrol',
@@ -69,7 +69,7 @@ export const katalog: { kelompok: Kelompok[] } = {
       id: 'belajar',
       nama: 'Belajar web',
       satuan: 'panduan',
-      emoji: '📚',
+      ikon: 'kode',
       isi: [
         {
           judul: 'Belajar teknologi web',

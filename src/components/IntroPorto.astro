@@ -1,0 +1,54 @@
+---
+/*
+  INTRO PORTOFOLIO: sudut jendela bidik (dari logo Farhan) mengunci fokus pada huruf F,
+  lalu melebar ke tepi layar dan membuka halaman, seperti kamera yang dapat fokus.
+  CSS murni, hanya transform/opacity. Empat panel bergeser keluar = bukaan persegi yang membesar.
+*/
+---
+<div class="ip" data-intro-tirai aria-hidden="true">
+  <i class="ip__p ip__p--a"></i><i class="ip__p ip__p--b"></i><i class="ip__p ip__p--ki"></i><i class="ip__p ip__p--ka"></i>
+  <svg class="ip__f" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12.5 22.5v-13h8M12.5 16h6" pathLength="1" /></svg>
+  <span class="ip__s ip__s--1"><b></b></span><span class="ip__s ip__s--2"><b></b></span><span class="ip__s ip__s--3"><b></b></span><span class="ip__s ip__s--4"><b></b></span>
+</div>
+
+<style>
+  .ip { display: none; }
+  :global([data-intro='porto']) .ip {
+    --buka: 0.8s cubic-bezier(0.76, 0, 0.18, 1) 0.95s both;
+    display: block; position: fixed; inset: 0; z-index: 200; overflow: hidden; color: var(--c-bone);
+    animation: ip-habis 0.01s linear 1.8s forwards;
+  }
+  .ip__p { position: absolute; background: var(--c-iron); }
+  .ip__p--a { inset: 0 0 50%; animation: ip-atas var(--buka); }
+  .ip__p--b { inset: 50% 0 0; animation: ip-bawah var(--buka); }
+  .ip__p--ki { inset: 0 50% 0 0; animation: ip-kiri var(--buka); }
+  .ip__p--ka { inset: 0 0 0 50%; animation: ip-kanan var(--buka); }
+  .ip__f { position: absolute; left: 50%; top: 50%; width: 132px; height: 132px; margin: -66px; animation: ip-f 0.25s ease-in 0.85s forwards; }
+  .ip__f path { stroke-dasharray: 1; animation: ip-gambar 0.55s cubic-bezier(0.65, 0, 0.35, 1) 0.1s backwards; }
+
+  /* sudut: pembungkus melebar ke tepi layar, isinya mengunci fokus lebih dulu */
+  .ip__s { position: absolute; left: 50%; top: 50%; width: 0; height: 0; animation: ip-lebar var(--buka); }
+  .ip__s b {
+    position: absolute; left: -58px; top: -58px; width: 30px; height: 30px;
+    border: solid currentColor; border-width: 3px 0 0 3px; border-radius: 10px 0 0 0;
+    animation: ip-fokus 0.6s cubic-bezier(0.34, 1.6, 0.64, 1) 0.15s backwards;
+  }
+  .ip__s--1 { --x: calc(-50vw + 74px); --y: calc(-50vh + 74px); }
+  .ip__s--2 { --x: calc(50vw - 74px); --y: calc(-50vh + 74px); --r: 90deg; }
+  .ip__s--3 { --x: calc(50vw - 74px); --y: calc(50vh - 74px); --r: 180deg; }
+  .ip__s--4 { --x: calc(-50vw + 74px); --y: calc(50vh - 74px); --r: 270deg; }
+
+  @keyframes ip-atas { to { transform: translateY(-100%); } }
+  @keyframes ip-bawah { to { transform: translateY(100%); } }
+  @keyframes ip-kiri { to { transform: translateX(-100%); } }
+  @keyframes ip-kanan { to { transform: translateX(100%); } }
+  @keyframes ip-gambar { from { stroke-dashoffset: 1; opacity: 0; } }
+  @keyframes ip-f { to { opacity: 0; transform: scale(1.25); } }
+  @keyframes ip-fokus { from { transform: translate(-46px, -46px); opacity: 0; } }
+  @keyframes ip-lebar {
+    from { transform: rotate(var(--r, 0deg)); }
+    75% { opacity: 1; }
+    to { transform: translate(var(--x), var(--y)) rotate(var(--r, 0deg)); opacity: 0; }
+  }
+  @keyframes ip-habis { to { visibility: hidden; } }
+</style>

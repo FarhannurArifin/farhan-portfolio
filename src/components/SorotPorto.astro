@@ -1,0 +1,28 @@
+---
+/* Kartu portofolio: halaman aslinya menggulir di jendela browser, plus versi HP. Gambar: 3 layar ditumpuk (560x1050). */
+---
+<span class="sp" data-jalan aria-hidden="true">
+  <span class="sp__jendela">
+    <span class="sp__bar"><i></i><i></i><i></i><span>farhanarifin.pages.dev/portofolio</span></span>
+    <span class="sp__layar"><img src="/img/produk/portofolio-gulir.webp" alt="" width="560" height="1050" decoding="async" /></span>
+  </span>
+  <span class="sp__hp"><img src="/img/produk/portofolio-hp.webp" alt="" width="220" height="476" loading="lazy" decoding="async" /></span>
+</span>
+
+<style>
+  .sp { position: relative; display: block; padding: 1rem 2.6rem 0 1rem; height: 252px; overflow: hidden; border-radius: 16px; background: rgb(var(--rgb-teks) / 0.05); }
+  .sp__jendela { display: block; overflow: hidden; border-radius: 12px; background: #111; border: 1px solid rgb(var(--rgb-teks) / 0.12); box-shadow: 0 18px 34px -20px rgb(0 0 0 / 0.5); }
+  .sp__bar { display: flex; align-items: center; gap: 5px; height: 26px; padding: 0 0.6rem; background: #1d1d1f; }
+  .sp__bar i { flex: none; width: 7px; height: 7px; border-radius: 50%; background: rgb(255 255 255 / 0.25); }
+  .sp__bar span { margin-left: 0.4rem; color: rgb(255 255 255 / 0.65); font: 0.68rem / 1.5 var(--font-mono); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .sp__layar { display: block; aspect-ratio: 640 / 400; overflow: hidden; }
+  .sp__layar img { display: block; width: 100%; height: auto; animation: sp-gulir 12s cubic-bezier(0.65, 0, 0.35, 1) infinite; }
+  .sp__hp { position: absolute; right: 0.9rem; bottom: -26px; width: 92px; aspect-ratio: 220 / 440; overflow: hidden; border-radius: 18px; border: 4px solid #1d1d1f; outline: 1px solid rgb(255 255 255 / 0.16); outline-offset: -1px; box-shadow: 0 18px 30px -12px rgb(0 0 0 / 0.55); }
+  .sp__hp img { display: block; width: 100%; height: auto; }
+  @keyframes sp-gulir {
+    0%, 22% { transform: none; }
+    33%, 55% { transform: translateY(-33.333%); }
+    66%, 88% { transform: translateY(-66.666%); }
+    100% { transform: none; }
+  }
+</style>

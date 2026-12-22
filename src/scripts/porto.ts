@@ -6,7 +6,7 @@
 */
 const PINDAH = ['perjalanan', 'pendidikan', 'hobi', 'tentang', 'galeri'];
 const hash = location.hash.slice(1);
-if (PINDAH.includes(hash) && !document.getElementById(hash)) location.replace(`/tentang#${hash}`);
+if ((PINDAH.includes(hash) || hash.startsWith('story-')) && !document.getElementById(hash)) location.replace(`/tentang#${hash}`);
 
 const kurangiGerak = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const hk = document.querySelector<HTMLElement>('[data-hk]');

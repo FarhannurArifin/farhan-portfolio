@@ -32,7 +32,10 @@ function jenisGambar(b: Uint8Array): string | null {
 const json = (data: unknown, status = 200) =>
   new Response(JSON.stringify(data), {
     status,
-    headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' },
+    headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store',
+      'x-content-type-options': 'nosniff',
+      'content-security-policy': "default-src 'none'; frame-ancestors 'none'",
+    },
   });
 
 const rapikan = (s: unknown, maks: number) =>
@@ -62,7 +65,8 @@ export const onRequestGet = async ({ request, env }: Ctx) => {
 export const onRequestPost = async ({ request, env }: Ctx) => {
   if (!env.DB) return json({ error: 'Guestbook belum aktif.' }, 503);
   const asal = request.headers.get('origin');
-  if (asal && new URL(asal).host !== new URL(request.url).host) return json({ error: 'Asal tidak dikenal.' }, 403);
+  // Browser selalu mengirim Origin saat POST; kosong, 'null', atau situs lain = ditolak
+  if (asal !== new URL(request.url).origin) return json({ error: 'Asal tidak dikenal.' }, 403);
   // Browser selalu mengirim content-length; tanpa itu ukuran kiriman tidak bisa dibatasi sebelum dibaca.
   const panjang = Number(request.headers.get('content-length'));
   if (!panjang) return json({ error: 'Format salah.' }, 411);
@@ -82,7 +86,7 @@ export const onRequestPost = async ({ request, env }: Ctx) => {
         tipeFoto = jenisGambar(foto) ?? '';
         if (!tipeFoto) return json({ error: 'Format foto belum didukung. Pakai JPG atau PNG, ya.' }, 422);
       }
-    } else body = await request.json();
+    } else body = ((await request.json()) as Record<string, unknown> | null) ?? {};
   } catch {
     return json({ error: 'Format salah.' }, 400);
   }

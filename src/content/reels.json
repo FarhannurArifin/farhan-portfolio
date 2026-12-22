@@ -1,0 +1,29 @@
+{
+  "jumlah": 8,
+  "isi": [
+    {
+      "gambar": "/img/reels/reels-terbang-porto.webp",
+      "judul": "Website-ku Kuterbangin"
+    },
+    {
+      "gambar": "/img/reels/hari-07.webp",
+      "judul": "Hari 07: Simpan Reels yang Nggak Bisa Di-save"
+    },
+    {
+      "gambar": "/img/reels/hari-06.webp",
+      "judul": "Hari 06: Kenapa Aku Pakai Maskot"
+    },
+    {
+      "gambar": "/img/reels/hari-05.webp",
+      "judul": "Hari 05: Akhirnya Pakai Suaraku Sendiri"
+    },
+    {
+      "gambar": "/img/reels/hari-04.webp",
+      "judul": "Hari 04: Website-ku Diaudit AI"
+    },
+    {
+      "gambar": "/img/reels/hari-03.webp",
+      "judul": "Hari 03: Posting Tanpa Rencana"
+    }
+  ]
+}

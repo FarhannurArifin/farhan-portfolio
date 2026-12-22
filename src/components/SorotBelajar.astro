@@ -1,0 +1,62 @@
+---
+/* Kartu belajar web: satu tombol yang sama, dari HTML (isi) → CSS (tampilan) → JavaScript (gerak). Hanya opacity/transform. */
+import TekIkon from './TekIkon.astro';
+import { teknologi } from '../content/teknologi';
+const logo = ['HTML', 'CSS', 'JavaScript', 'TypeScript', 'Astro', 'GSAP', 'Supabase', 'Cloudflare', 'Vercel'].filter((n) => teknologi.some((t) => t.nama === n));
+const tahap = [
+  { nama: 'HTML', guna: 'isinya', kode: ['<button>', '  Pesan', '</button>'] },
+  { nama: 'CSS', guna: 'tampilannya', kode: ['button {', '  border-radius: 99px;', '}'] },
+  { nama: 'JavaScript', guna: 'geraknya', kode: ['tombol.onclick =', '  () => kirim();'] },
+];
+---
+<span class="sb" data-jalan aria-hidden="true">
+  <span class="sb__kode">
+    <span class="sb__tab">{tahap.map((t, i) => <span class={`sb__t t${i + 1}`}>{t.nama}</span>)}</span>
+    <span class="sb__isi">
+      {tahap.map((t, i) => <span class={`sb__k t${i + 1}`}>{t.kode.map((b) => <span>{b}</span>)}</span>)}
+    </span>
+  </span>
+  <span class="sb__hasil">
+    <span class="sb__panggung">
+      <span class="sb__b sb__b--1 t1">Pesan</span>
+      <span class="sb__b sb__b--2 t2">Pesan</span>
+      <span class="sb__b sb__b--3 t3">Terkirim</span>
+    </span>
+    <span class="sb__guna">{tahap.map((t, i) => <span class={`t${i + 1}`}>{t.guna}</span>)}</span>
+  </span>
+  <span class="sb__logo">{logo.map((n) => <TekIkon nama={n} ukuran={18} />)}</span>
+</span>
+
+<style>
+  .sb { display: grid; grid-template-columns: 1.55fr 1fr; overflow: hidden; border-radius: 12px; background: #111; color: #f1f1f1; border: 1px solid rgb(var(--rgb-teks) / 0.12); margin-bottom: 0.5rem; }
+  .sb__kode { min-width: 0; border-right: 1px solid rgb(255 255 255 / 0.1); }
+  .sb__tab { display: flex; gap: 0.75rem; padding: 0.6rem 0.8rem; border-bottom: 1px solid rgb(255 255 255 / 0.1); font: 500 0.7rem / 1.4 var(--font-mono); }
+  .sb__isi, .sb__panggung, .sb__guna { display: grid; }
+  .sb__isi { padding: 0.9rem 0.8rem; min-height: 96px; align-content: center; }
+  .sb__k { grid-area: 1 / 1; display: grid; font: 0.7rem / 1.75 var(--font-mono); align-content: center; white-space: pre; color: rgb(255 255 255 / 0.85); }
+  .sb__hasil { display: grid; align-content: center; justify-items: center; gap: 0.7rem; padding: 0.8rem 0.4rem; background: #f4f4f4; color: #111; }
+  .sb__panggung > *, .sb__guna > * { grid-area: 1 / 1; place-self: center; }
+  .sb__b { padding: 0.45rem 0.95rem; font-size: 0.85rem; white-space: nowrap; }
+  .sb__b--1 { padding: 0.1rem 0.4rem; border: 1px solid #767676; background: #e4e4e4; font-family: serif; }
+  .sb__b--2, .sb__b--3 { border-radius: 99px; background: #111; color: #fff; font-weight: 600; }
+  .sb__guna { font: 0.68rem / 1.4 var(--font-mono); color: #565656; }
+  .sb__logo { grid-column: 1 / -1; display: flex; justify-content: space-between; gap: 0.5rem; padding: 0.7rem 0.9rem; border-top: 1px solid rgb(255 255 255 / 0.1); color: rgb(255 255 255 / 0.7); }
+
+  /* HP sangat sempit: hasil di bawah kode */
+  @media (max-width: 359.98px) { .sb { grid-template-columns: 1fr; } .sb__kode { border-right: 0; } }
+
+  .t1, .t2, .t3 { animation: sb-tahap 9s linear infinite both; }
+  .t2 { animation-delay: 3s; }
+  .t3 { animation-delay: 6s; }
+  .sb__t { animation-name: sb-tab; }
+  .sb__b--3 { animation-name: sb-tekan; }
+  @keyframes sb-tahap { 0% { opacity: 0; } 3%, 31% { opacity: 1; } 34%, 100% { opacity: 0; } }
+  @keyframes sb-tab { 0% { opacity: 0.55; } 3%, 31% { opacity: 1; } 34%, 100% { opacity: 0.55; } }
+  @keyframes sb-tekan { 0% { opacity: 0; transform: scale(0.8); } 3% { opacity: 1; transform: scale(1.1); } 6%, 31% { opacity: 1; transform: none; } 34%, 100% { opacity: 0; transform: none; } }
+  /* diam: tampilkan tahap CSS */
+  @media (prefers-reduced-motion: reduce) {
+    .t1, .t2, .t3 { animation: none !important; }
+    .sb__k:not(.t2), .sb__b:not(.t2), .sb__guna > :not(.t2) { opacity: 0; }
+    .sb__t:not(.t2) { opacity: 0.55; }
+  }
+</style>
