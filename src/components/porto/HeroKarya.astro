@@ -15,7 +15,7 @@ const { hero, tembok, lapis } = porto;
   <div class="container hk__atas">
     <div class="hk__teks">
       <p class="hk__label">{hero.label}</p>
-      <h1 id="hk-judul" class="hk__judul"><Sorot teks={hero.judul} /></h1>
+      <h1 id="hk-judul" class="hk__judul" lang="en"><Sorot teks={hero.judul} /></h1>
       <p class="hk__sub">{hero.sub}</p>
       <div class="hk__aksi" data-hero>
         <a class="btn btn--primary" href="#karya">Lihat karya <span class="btn__panah" aria-hidden="true">→</span></a>
@@ -60,7 +60,8 @@ const { hero, tembok, lapis } = porto;
   }
   @media (min-width: 900px) { .hk__atas { grid-template-columns: 1fr auto; gap: var(--s-12); } }
   .hk__label { font: 500 var(--fs-caption) / 1.4 var(--font-mono); color: var(--c-fog); letter-spacing: 0.04em; text-transform: uppercase; }
-  .hk__judul { margin-top: var(--s-4); font-size: var(--fs-display); line-height: 1.02; letter-spacing: -0.045em; font-weight: 700; max-width: 18ch; text-wrap: balance; }
+  .hk__judul { margin-top: var(--s-4); font-size: clamp(2.35rem, 1.75rem + 2.5vw, 3.5rem); line-height: 1.06; letter-spacing: -0.045em; font-weight: 700; text-wrap: balance; }
+  .hk__judul :global(em) { display: block; }
   .hk__sub { margin-top: var(--s-5); max-width: 52ch; font-size: var(--fs-body-lg); line-height: 1.55; color: var(--c-pearl); }
   .hk__aksi { display: flex; flex-wrap: wrap; gap: var(--s-3); margin-top: var(--s-6); }
 

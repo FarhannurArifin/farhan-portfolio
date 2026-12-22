@@ -476,7 +476,7 @@ export const footer = {
 export const porto = {
   hero: {
     label: 'Web Developer & Techpreneur',
-    judul: 'Website yang bantu *usahamu jualan*.',
+    judul: 'Your business can grow alone. *With me, it grows faster.*',
     sub: 'Aku Farhan, techpreneur: membangun usaha lewat teknologi. Kubuatkan website yang cepat, rapi di HP, dan mudah dipahami pembelimu.',
     foto: '/img/hero-farhan.webp',
     fotoKecil: '/img/hero-farhan-280.webp',
