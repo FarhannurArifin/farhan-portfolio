@@ -651,14 +651,14 @@ details[open] > .burger .burger__garis i:last-child {
   height: var(--uk);
   border-radius: 50%;
 }
-/* cincin gradasi: lapisan luar gradasi, celah warna kanvas, lalu foto */
+/* cincin abu-abu: garis luar tipis, celah warna kanvas, lalu foto */
 .ig-cincin {
   display: grid;
   place-items: center;
   padding: 2px;
   border: 0;
   border-radius: 50%;
-  background: conic-gradient(from 210deg, #feda75, #fa7e1e, #d62976, #962fbf, #4f5bd5, #feda75);
+  background: color-mix(in srgb, var(--c-bone) 45%, transparent);
   cursor: pointer;
   transition: scale var(--t-fast) var(--ease);
 }
@@ -675,8 +675,8 @@ details[open] > .burger .burger__garis i:last-child {
 .ig-av--inisial {
   display: grid;
   place-items: center;
-  background: hsl(var(--hue) 55% 45%);
-  color: #fff;
+  background: color-mix(in srgb, var(--c-bone) 14%, var(--c-void));
+  color: var(--c-bone);
   font-family: var(--font-display);
   font-weight: 600;
   font-size: calc(var(--uk) * 0.4);
@@ -705,7 +705,8 @@ details[open] > .burger .burger__garis i:last-child {
 .ig-cincin--besar {
   width: min(78vw, 420px);
   height: min(78vw, 420px);
-  padding: 4px;
+  padding: 3px;
+  background: rgb(255 255 255 / 0.45);
   cursor: default;
 }
 .ig-cincin--besar img { border-width: 5px; border-color: #111; }

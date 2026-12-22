@@ -1,12 +1,10 @@
 /*
   Avatar komentar ala foto profil Instagram:
-  - ada foto → lingkaran bercincin gradasi, gambar HD (480 px) dari /api/foto/<id>, bisa diklik → diperbesar.
-  - tanpa foto → lingkaran berwarna dengan huruf depan nama.
+  - ada foto → lingkaran bergaris abu-abu tipis, gambar HD (480 px) dari /api/foto/<id>, bisa diklik → diperbesar.
+  - tanpa foto → lingkaran abu-abu dengan huruf depan nama.
   Dipakai guestbook.ts (Berikan Komentar) dan ulasan.ts (papan ulasan).
 */
 export type DataAvatar = { id: number; nama: string; foto?: number | boolean; src?: string };
-
-export const hue = (s: string) => [...s].reduce((h, c) => (h * 31 + c.charCodeAt(0)) % 360, 7);
 
 let lihat: HTMLDialogElement | null = null;
 
@@ -67,7 +65,6 @@ export function buatAvatar(k: DataAvatar, kelas = '') {
   }
   const s = document.createElement('span');
   s.className = `ig-av ig-av--inisial ${kelas}`.trim();
-  s.style.setProperty('--hue', String(hue(k.nama || '?')));
   s.textContent = [...(k.nama || '?').replace(/^@/, '').trim()][0] ?? '?';
   s.setAttribute('aria-hidden', 'true');
   return s;

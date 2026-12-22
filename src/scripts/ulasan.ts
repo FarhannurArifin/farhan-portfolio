@@ -36,20 +36,14 @@ if (akar) {
     li.style.setProperty('--i', String(i % 6));
     const b = document.createElement('p');
     b.className = 'u-kartu__baris';
-    const no = document.createElement('span');
-    no.className = 'u-kartu__no';
-    no.textContent = `#${String(k.id).padStart(3, '0')}`;
     const nama = document.createElement('span');
     nama.className = 'u-kartu__nama';
     nama.textContent = k.nama;
-    const titik = document.createElement('span');
-    titik.className = 'u-kartu__titik';
-    titik.setAttribute('aria-hidden', 'true');
     const w = document.createElement('time');
     w.dateTime = new Date(k.waktu).toISOString();
     w.textContent = kapan(k.waktu);
     const av = buatAvatar(k, 'u-kartu__av');
-    b.append(av, no, nama, titik, w);
+    b.append(av, nama, w);
     const isi = document.createElement('p');
     isi.className = 'u-kartu__isi';
     isi.textContent = k.isi;
@@ -86,7 +80,7 @@ if (akar) {
   const gambar = () => {
     daftar.replaceChildren();
     daftar.classList.remove('jalan');
-    daftar.dataset.jumlah = String(Math.min(semua.length, 3));
+    daftar.dataset.jumlah = String(Math.min(semua.length, 5));
     if (semua.length >= 5) {
       // dua baris berjalan; tiap baris diisi dua kali supaya putarannya mulus
       daftar.classList.add('jalan');
