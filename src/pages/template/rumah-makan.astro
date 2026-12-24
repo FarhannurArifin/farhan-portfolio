@@ -1,0 +1,119 @@
+---
+/* DETAIL TEMPLATE RUMAH MAKAN: contoh desain. Semua gambar berasal dari demo yang asli. */
+import Dasar from '../../layouts/Dasar.astro';
+import Ikon from '../../components/Ikon.astro';
+import Kembali from '../../components/Kembali.astro';
+import Hp from '../../components/template/Hp.astro';
+import { template } from '../../content/template';
+const t = template[0];
+const warna = [
+  { id: 'daun', nama: 'Daun', latar: '#14493a', gambar: '/template/rumah-makan-hp.webp' },
+  { id: 'arang', nama: 'Arang', latar: '#262625', gambar: '/template/rumah-makan-arang.webp' },
+  { id: 'marun', nama: 'Marun', latar: '#5a131d', gambar: '/template/rumah-makan-marun.webp' },
+  { id: 'laut', nama: 'Laut', latar: '#123d66', gambar: '/template/rumah-makan-laut.webp' },
+];
+const dapat = ['Halaman menu dan pesanan', 'Pembuat kartu QR meja, siap cetak', 'Satu file untuk mengubah menu dan harga', 'Panduan dari mengisi sampai online'];
+const belum = ['Foto makanan. Pakai foto masakanmu sendiri', 'Pembayaran otomatis dan hitung ongkir', 'Alamat web sendiri (domain)'];
+---
+<Dasar polos judul="Template rumah makan" deskripsi="Template menu rumah makan: QR di tiap meja, pilih piring, pesanan masuk ke WhatsApp. Coba demonya.">
+  <div class="dt" style={`--latar:${t.latar};--teks:${t.teks};--tombol:${t.tombol};--tombol-teks:${t.tombolTeks}`}>
+    <section class="dt__hero" aria-labelledby="dt-judul">
+      <div class="dt__lebar dt__hero-isi">
+        <div class="dt__atas"><Kembali href="/template" label="Semua template" varian="terang" /></div>
+        <div class="dt__teks">
+          <h1 id="dt-judul" class="yeseva">Menu yang diputar seperti meja makan.</h1>
+          <p>Pembeli memindai QR di meja, memilih piring, dan pesanannya masuk ke WhatsApp-mu.</p>
+          <a class="tb tb--penuh" href={t.demo} target="_blank" rel="noopener">Coba demo <Ikon nama="luar" ukuran={18} /></a>
+          <div class="dt__qr"><img src="/template/qr-rumah-makan.svg" alt="Kode QR menuju demo rumah makan" width="132" height="132" /><p>Pindai untuk mencobanya di HP, seperti pembeli di meja 7.</p></div>
+        </div>
+        <div class="dt__hp"><Hp id={t.id} nama={t.nama} utama /></div>
+      </div>
+    </section>
+
+    <section class="dt__lebar dt__isi" aria-label="Yang dilakukan pembeli">
+      <article class="pn pn--tinggi">
+        <h2 class="yeseva">Pedas, tambahan, catatan.</h2>
+        <p>Pembeli memilih sendiri. Harganya ikut menghitung.</p>
+        <img class="pn__layar" src="/template/rumah-makan-detail.webp" alt="Lembar pilihan Nasi Goreng: tingkat pedas dan tambahan" width="480" height="960" loading="lazy" decoding="async" />
+      </article>
+      <article class="pn pn--meja">
+        <div><h2 class="yeseva">Tiap meja punya QR.</h2><p>Nomor mejanya otomatis ikut di pesanan.</p></div>
+        <div class="kartu" aria-hidden="true"><b class="yeseva">Dapur Sekar</b><img src="/template/qr-rumah-makan.svg" alt="" width="150" height="150" loading="lazy" /><strong class="yeseva">Meja 7</strong></div>
+      </article>
+      <article class="pn pn--wa">
+        <div><h2 class="yeseva">Pesanan datang sudah rapi.</h2><p>Tidak perlu mencatat ulang.</p></div>
+        <div class="chat" role="img" aria-label="Contoh pesan WhatsApp: makan di sini meja 7, satu nasi padang, dua ayam bakar pedas, total 102 ribu rupiah">
+          <p>Halo Dapur Sekar, saya mau pesan.</p><p>Makan di sini, <b>meja 7</b></p>
+          <p>1x Nasi Padang, Rp32.000<br />2x Ayam Bakar, Rp70.000<br /><i>Pedas, Nasi tambah, Tanpa timun</i></p><p><b>Total Rp102.000</b></p>
+        </div>
+      </article>
+    </section>
+
+    <section class="wr" data-warna-bagian aria-labelledby="dt-warna">
+      <div class="dt__lebar wr__isi">
+        <div>
+          <h2 id="dt-warna" class="yeseva">Warnanya tinggal pilih.</h2>
+          <fieldset><legend>Warna: <span data-warna-nama aria-live="polite">Daun</span></legend>
+            {warna.map((w, i) => <label style={`--w:${w.latar}`}><input type="radio" name="warna" value={w.id} data-latar={w.latar} data-nama={w.nama} checked={i === 0} /><span class="wr__titik"></span><span class="wr__nama">{w.nama}</span></label>)}
+          </fieldset>
+        </div>
+        <div class="wr__hp">{warna.map((w, i) => <img class:list={[{ kini: i === 0 }]} data-warna-gambar={w.id} src={w.gambar} alt={`Template warna ${w.nama}`} width="480" height="960" loading="lazy" decoding="async" />)}</div>
+      </div>
+    </section>
+
+    <section class="dt__lebar pk" aria-labelledby="dt-paket">
+      <div class="pk__harga"><h2 id="dt-paket" class="yeseva">Segera dijual.</h2><p>Sambil menunggu, demonya sudah bisa dicoba sepuasnya.</p><a class="tb tb--penuh" href={t.demo} target="_blank" rel="noopener">Coba demo <Ikon nama="luar" ukuran={18} /></a></div>
+      <div><h3>Yang kamu dapat</h3><ul>{dapat.map((d) => <li>{d}</li>)}</ul></div>
+      <div><h3>Belum termasuk</h3><ul class="pk__belum">{belum.map((d) => <li>{d}</li>)}</ul></div>
+    </section>
+
+    <div class="bar" data-bar><span><b>Rumah makan</b>Segera dijual</span><a class="tb tb--penuh" href={t.demo} target="_blank" rel="noopener">Coba demo</a></div>
+  </div>
+</Dasar>
+
+<style is:global>
+  @font-face { font-family: 'Yeseva'; src: url('/template/yeseva.woff2') format('woff2'); font-display: swap; }
+  .yeseva { font-family: 'Yeseva', Georgia, serif; font-weight: 400; letter-spacing: -0.015em; }
+  .tb { display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; min-height: 3.25rem; padding: 0 1.35rem; border-radius: 99px; font-weight: 650; text-decoration: none; transition: scale 0.2s var(--ease-out); }
+  .tb--penuh, .tb--penuh:hover { background: var(--tombol); color: var(--tombol-teks); } .tb:active { scale: 0.96; }
+</style>
+<style>
+  .dt__lebar { max-width: 80rem; margin-inline: auto; padding-inline: var(--gutter); }
+  .dt__hero { background: var(--latar); color: var(--teks); border-radius: 0 0 2rem 2rem; overflow: clip; }
+  .dt__hero-isi { padding-block: 1.25rem 4rem; }
+  .dt__teks { margin-top: 2rem; }
+  .dt__teks h1 { color: inherit; font-size: clamp(2.9rem, 12.4vw, 5.6rem); line-height: 0.98; }
+  .dt__teks > p { margin: 1.1rem 0 1.5rem; max-width: 34ch; font-size: var(--fs-lg); line-height: 1.45; }
+  .dt__qr { display: none; } .dt__hp { width: min(68vw, 20rem); margin: 2.75rem auto 0; }
+
+  .dt__isi { display: grid; gap: 0.9rem; padding-block: 3.5rem; }
+  .pn { overflow: clip; border-radius: 1.75rem; background: #e6ebe4; color: #0b2c21; padding: 1.6rem 1.5rem 0; display: grid; gap: 1.6rem; align-content: space-between; }
+  .pn h2 { font-size: clamp(2rem, 8vw, 2.9rem); line-height: 1; } .pn p { margin-top: 0.6rem; line-height: 1.45; }
+  .pn--tinggi { background: #0b2c21; color: #fbfcf8; gap: 0; } .pn__layar { width: min(78%, 21rem); height: auto; margin: 1.6rem auto -22%; border-radius: 1.6rem; box-shadow: 0 0 0 0.4rem rgb(255 255 255 / 0.12); }
+  .pn--meja { background: #f4c531; } .kartu { justify-self: center; display: grid; justify-items: center; gap: 0.35rem; padding: 1.2rem 2rem 2.4rem; border-radius: 1.2rem 1.2rem 0 0; background: #fff; } .kartu b { font-weight: 400; } .kartu strong { font-weight: 400; font-size: 2.1rem; line-height: 1.1; }
+  .chat { position: relative; justify-self: end; max-width: 21rem; margin-bottom: 1.6rem; padding: 0.4rem 1rem 1rem; border-radius: 1.2rem 1.2rem 0.3rem 1.2rem; background: #cdeecb; font-size: 0.95rem; } .chat i { font-style: normal; opacity: 0.75; }
+
+  .wr { --latar: #14493a; background: var(--latar); color: #fbfcf8; border-radius: 2rem; transition: background-color 0.5s var(--ease); }
+  .wr__isi { display: grid; gap: 2.25rem; padding-block: 3rem; } .wr h2 { color: inherit; font-size: clamp(2.5rem, 10.5vw, 5rem); line-height: 0.98; }
+  .wr fieldset { display: flex; flex-wrap: wrap; gap: 0.4rem 0.9rem; margin: 1.6rem 0 0; padding: 0; border: 0; } .wr legend { margin-bottom: 0.7rem; font-weight: 600; }
+  .wr label { position: relative; display: grid; justify-items: center; gap: 0.35rem; cursor: pointer; font-size: var(--fs-sm); font-weight: 600; } .wr input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+  .wr__titik { width: 3.5rem; height: 3.5rem; border-radius: 50%; background: var(--w); box-shadow: inset 0 0 0 2px rgb(255 255 255 / 0.5); transition: box-shadow 0.25s, scale 0.3s var(--ease-out); } .wr input:checked + .wr__titik { box-shadow: inset 0 0 0 0.3rem #f4c531; scale: 1.06; } .wr input:focus-visible + .wr__titik { outline: 3px solid #fff; outline-offset: 3px; }
+  .wr__hp { position: relative; width: min(62vw, 19rem); aspect-ratio: 1 / 2; margin-inline: auto; border-radius: 1.7rem; overflow: clip; box-shadow: 0 0 0 0.45rem #0c0c0d, 0 0 0 0.5rem rgb(255 255 255 / 0.2); } .wr__hp img { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity 0.5s var(--ease); } .wr__hp img.kini { opacity: 1; }
+
+  .pk { display: grid; gap: 2.25rem; padding-block: 4rem 5rem; } .pk h2 { font-size: clamp(2.7rem, 11vw, 4.5rem); line-height: 1; } .pk__harga p { margin: 0.8rem 0 1.4rem; max-width: 30ch; color: var(--c-pearl); }
+  .pk h3 { font-size: var(--fs-sub); font-weight: 650; letter-spacing: -0.02em; } .pk ul { list-style: none; margin-top: 0.6rem; } .pk li { padding: 0.8rem 0; border-bottom: 1px solid var(--c-line-2); line-height: 1.4; } .pk__belum { color: var(--c-mist); }
+
+  .bar { position: fixed; z-index: 55; right: 0.75rem; bottom: calc(1rem + env(safe-area-inset-bottom)); left: 4.4rem; display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; padding: 0.3rem 0.3rem 0.3rem 1.1rem; border-radius: 99px; background: #fff; color: #111; box-shadow: 0 10px 30px -10px rgb(0 0 0 / 0.55); opacity: 0; visibility: hidden; translate: 0 12px; transition: opacity 0.3s, translate 0.4s var(--ease-out), visibility 0s 0.3s; }
+  .bar span { display: grid; font-size: 0.78rem; line-height: 1.25; color: #555; } .bar b { color: #111; font-size: 0.95rem; } .bar .tb { min-height: 2.75rem; padding: 0 1.1rem; }
+  :global(.nav-tergulir) .bar { opacity: 1; visibility: visible; translate: 0 0; transition: opacity 0.3s, translate 0.4s var(--ease-out), visibility 0s; }
+
+  @media (min-width: 900px) {
+    .bar { display: none; }
+    .dt__hero { border-radius: 0 0 3rem 3rem; } .dt__hero-isi { display: grid; grid-template-columns: 1.35fr minmax(17rem, 21rem); column-gap: 5rem; align-items: center; padding-block: 2rem 4.5rem; } .dt__atas { grid-column: 1 / -1; } .dt__hp { width: 100%; margin: 0; } .dt__teks { margin: 0; } .dt__teks h1 { font-size: clamp(4rem, 6.6vw, 6.4rem); }
+    .dt__qr { display: flex; align-items: center; gap: 1.1rem; margin-top: 3rem; } .dt__qr img { border-radius: 0.8rem; } .dt__qr p { max-width: 22ch; line-height: 1.4; }
+    .dt__isi { grid-template-columns: 0.85fr 1.15fr; gap: 1.1rem; padding-block: 5.5rem; } .pn { padding: 2.25rem 2.25rem 0; } .pn--tinggi { grid-row: span 2; } .pn--meja, .pn--wa { grid-template-columns: 1fr auto; align-content: stretch; align-items: end; } .pn--meja > div:first-child, .pn--wa > div:first-child { align-self: start; } .chat { margin-bottom: 2.25rem; }
+    .wr { border-radius: 3rem; } .wr__isi { grid-template-columns: 1.35fr minmax(16rem, 19rem); column-gap: 5rem; align-items: center; padding-block: 5rem; } .wr__hp { width: 100%; }
+    .pk { grid-template-columns: 1.2fr 1fr 1fr; gap: 3.5rem; padding-block: 6rem; }
+  }
+  @media (prefers-reduced-motion: reduce) { .wr, .wr__hp img, .bar { transition: none; } }
+</style>

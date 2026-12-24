@@ -1,0 +1,18 @@
+---
+/* HP dengan klip pendek. Gambar diam tampil dulu; videonya baru diunduh saat terlihat (scripts/klip.ts). */
+import Ikon from '../Ikon.astro';
+interface Props { id: string; nama: string; utama?: boolean }
+const { id, nama, utama = false } = Astro.props;
+---
+<div class="hp" data-klip={`/template/${id}.mp4`}>
+  <img src={`/template/${id}-hp.webp`} alt={`Tampilan template ${nama} di HP`} width="480" height="960" loading={utama ? 'eager' : 'lazy'} fetchpriority={utama ? 'high' : undefined} decoding="async" data-hp-gambar />
+  <button type="button" class="hp__jeda" aria-label="Jeda video" hidden><Ikon nama="jeda" ukuran={18} class="hp__i-jeda" /><Ikon nama="putar" ukuran={18} class="hp__i-putar" /></button>
+</div>
+<script>import '../../scripts/klip';</script>
+<style>
+  .hp { position: relative; aspect-ratio: 1 / 2; border-radius: 13% / 6.5%; background: #0c0c0d; box-shadow: 0 2.5rem 4rem -2rem rgb(0 0 0 / 0.55), inset 0 0 0 1px rgb(255 255 255 / 0.16); }
+  .hp img, .hp :global(video) { position: absolute; inset: 0; margin: 2.4%; width: 95.2%; height: calc(100% - 4.8% / 2); border-radius: 11% / 5.5%; object-fit: cover; }
+  .hp__jeda { position: absolute; z-index: 2; right: -3.35rem; bottom: 0.5rem; width: 44px; height: 44px; display: grid; place-items: center; border: 0; border-radius: 50%; background: #fff; color: #111; cursor: pointer; box-shadow: 0 6px 18px -6px rgb(0 0 0 / 0.5); }
+  .hp__jeda[hidden] { display: none; }
+  .hp :global(.hp__i-putar), .hp.diam :global(.hp__i-jeda) { display: none; } .hp.diam :global(.hp__i-putar) { display: block; }
+</style>

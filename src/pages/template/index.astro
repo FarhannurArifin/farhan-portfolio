@@ -1,0 +1,69 @@
+---
+/* KATALOG TEMPLATE: satu template = satu ruangan penuh dengan warna dan huruf dunianya sendiri. Data: src/content/template.ts */
+import Dasar from '../../layouts/Dasar.astro';
+import Ikon from '../../components/Ikon.astro';
+import Kembali from '../../components/Kembali.astro';
+import Hp from '../../components/template/Hp.astro';
+import { template } from '../../content/template';
+---
+<Dasar polos judul="Template website untuk usaha" deskripsi="Template website siap pakai untuk rumah makan dan toko online. Coba demonya langsung di HP.">
+  <div class="kt">
+    <header class="kt__kepala container">
+      <Kembali href="/" label="Beranda" />
+      <h1>Template website untuk usaha.</h1>
+      <p>Coba dulu demonya, seperti pembelimu nanti.</p>
+    </header>
+    {template.map((t, i) => (
+      <section class="rg" aria-labelledby={`t-${t.id}`} style={`--latar:${t.latar};--teks:${t.teks};--tombol:${t.tombol};--tombol-teks:${t.tombolTeks}`}>
+        <div class="rg__isi">
+          <div class="rg__teks">
+            <p class="rg__untuk">{t.untuk}</p>
+            <h2 id={`t-${t.id}`} class={`rg__nama ${t.huruf}`}>{t.nama}</h2>
+            <p class="rg__ket">{t.ket}</p>
+            <div class="rg__aksi">
+              <a class="tb tb--penuh" href={t.demo} target="_blank" rel="noopener">Coba demo <Ikon nama="luar" ukuran={18} /></a>
+              {t.detail && <a class="tb" href={t.detail}>Lihat detail</a>}
+            </div>
+          </div>
+          <div class="rg__hp"><Hp id={t.id} nama={t.nama} utama={i === 0} /></div>
+          <div class="rg__laptop" aria-hidden="true"><img src={`/template/${t.id}-laptop.webp`} alt="" width="1200" height="717" loading="lazy" decoding="async" /></div>
+        </div>
+      </section>
+    ))}
+  </div>
+</Dasar>
+
+<style is:global>
+  @font-face { font-family: 'Yeseva'; src: url('/template/yeseva.woff2') format('woff2'); font-display: swap; }
+  @font-face { font-family: 'Archivo'; src: url('/template/archivo.woff2') format('woff2'); font-weight: 100 900; font-stretch: 62% 125%; font-display: swap; }
+  .yeseva { font-family: 'Yeseva', Georgia, serif; font-weight: 400; letter-spacing: -0.015em; }
+  .archivo { font-family: 'Archivo', Impact, sans-serif; font-weight: 800; font-stretch: 75%; letter-spacing: -0.02em; }
+  .tb { display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; min-height: 3.25rem; padding: 0 1.35rem; border-radius: 99px; color: var(--teks); font-weight: 650; text-decoration: none; box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--teks) 45%, transparent); transition: scale 0.2s var(--ease-out); }
+  .tb--penuh { background: var(--tombol); color: var(--tombol-teks); box-shadow: none; } .tb:hover { color: var(--teks); } .tb--penuh:hover { color: var(--tombol-teks); } .tb:active { scale: 0.96; }
+</style>
+<style>
+  .kt__kepala { padding-block: 1.25rem 2.25rem; }
+  .kt__kepala h1 { margin-top: 2.25rem; font-size: clamp(2.6rem, 1.6rem + 5vw, 5.25rem); font-weight: 600; letter-spacing: -0.05em; line-height: 0.98; max-width: 12ch; }
+  .kt__kepala > p { margin-top: 1rem; color: var(--c-mist); font-size: var(--fs-body-lg); }
+
+  .rg { position: relative; background: var(--latar); color: var(--teks); border-radius: 2rem 2rem 0 0; overflow: clip; }
+  .rg + .rg { margin-top: -2rem; }
+  .rg__isi { padding: 2.25rem var(--gutter) 0; }
+  .rg__untuk { font-weight: 600; opacity: 0.85; }
+  .rg__nama { margin-top: 0.35rem; font-size: clamp(3.1rem, 14.5vw, 4.5rem); line-height: 0.95; color: inherit; }
+  .rg__ket { margin-top: 0.9rem; max-width: 32ch; line-height: 1.45; font-size: var(--fs-lg); }
+  .rg__aksi { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1.4rem; }
+  .rg__hp { width: min(66vw, 20rem); margin: 2.25rem auto 0; padding-bottom: 5rem; }
+  .rg__laptop { display: none; }
+
+  @media (min-width: 900px) {
+    .kt__kepala { padding-block: 2rem 4rem; }
+    .rg { border-radius: 3rem 3rem 0 0; } .rg + .rg { margin-top: -3rem; }
+    .rg__isi { display: grid; grid-template-columns: minmax(20rem, 0.95fr) minmax(16rem, 20rem) 1.1fr; align-items: center; gap: clamp(3.75rem, 5vw, 5rem); max-width: 100rem; margin-inline: auto; padding: 4rem 0 7rem max(var(--gutter), 4vw); }
+    .rg__nama { font-size: clamp(3.6rem, 6.2vw, 6.5rem); }
+    .rg__hp { width: 100%; margin: 0; padding: 0; }
+    .rg__laptop { display: block; align-self: center; overflow: clip; border-radius: 1.1rem 0 0 1.1rem; box-shadow: 0 0 0 0.5rem rgb(0 0 0 / 0.28); }
+    .rg__laptop img { width: auto; max-width: none; height: clamp(18rem, 30vw, 28rem); }
+  }
+  @media (min-width: 900px) and (max-width: 1180px) { .rg__isi { grid-template-columns: 1fr minmax(16rem, 20rem); padding-right: 4vw; } .rg__laptop { display: none; } }
+</style>
