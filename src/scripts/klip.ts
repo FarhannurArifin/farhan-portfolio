@@ -9,7 +9,9 @@ function video(hp: HTMLElement) {
   v = document.createElement('video');
   v.muted = true; v.loop = true; v.playsInline = true; v.preload = 'auto'; v.setAttribute('aria-hidden', 'true'); v.style.opacity = '0';
   v.addEventListener('playing', () => { v!.style.opacity = '1'; hp.querySelector<HTMLElement>('[data-hp-gambar]')!.style.visibility = 'hidden'; tombol(hp).hidden = false; hp.classList.remove('diam'); }, { once: true });
-  v.src = hp.dataset.klip!;
+  // Cloudflare Pages tidak melayani potongan berkas (Range), dan Safari iPhone menolak video seperti itu.
+  // Maka klipnya diunduh utuh dulu, lalu diputar dari memori. Kalau gagal, gambar diamnya tetap tampil.
+  fetch(hp.dataset.klip!).then((r) => (r.ok ? r.blob() : Promise.reject())).then((b) => { v!.src = URL.createObjectURL(b); atur(); }).catch(() => {});
   hp.insertBefore(v, tombol(hp));
   return v;
 }
