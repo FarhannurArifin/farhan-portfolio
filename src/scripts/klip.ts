@@ -37,7 +37,7 @@ if (document.readyState === 'complete') mulai(); else addEventListener('load', m
 document.querySelectorAll<HTMLElement>('[data-warna-bagian]').forEach((b) => {
   b.addEventListener('change', (e) => {
     const i = e.target as HTMLInputElement;
-    b.style.setProperty('--latar', i.dataset.latar!);
+    b.style.setProperty('--latar', i.dataset.latar!); if (i.dataset.teks) b.style.setProperty('--teks', i.dataset.teks);
     b.querySelectorAll<HTMLElement>('[data-warna-gambar]').forEach((g) => { g.classList.toggle('kini', g.dataset.warnaGambar === i.value); });
     const n = b.querySelector('[data-warna-nama]'); if (n) n.textContent = i.dataset.nama!;
   });

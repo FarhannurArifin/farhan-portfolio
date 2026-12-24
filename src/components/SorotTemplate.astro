@@ -1,0 +1,16 @@
+---
+/* Kartu template di beranda: dua HP berdampingan, masing-masing di warna dunianya. Bergerak naik-turun bergantian. */
+---
+<span class="st" data-jalan aria-hidden="true">
+  <span class="st__sisi st__sisi--makan"><img src="/template/rumah-makan-kecil.webp" alt="" width="260" height="520" loading="lazy" decoding="async" /></span>
+  <span class="st__sisi st__sisi--toko"><img src="/template/toko-online-kecil.webp" alt="" width="260" height="520" loading="lazy" decoding="async" /></span>
+</span>
+
+<style>
+  .st { display: grid; grid-template-columns: 1fr 1fr; height: 252px; overflow: hidden; border-radius: 16px; }
+  .st__sisi { display: block; padding: 1.4rem 0 0; overflow: hidden; } .st__sisi--makan { background: #14493a; } .st__sisi--toko { background: #a5ccb7; }
+  .st img { display: block; width: min(72%, 9rem); height: auto; margin-inline: auto; border: 4px solid #0c0c0d; border-radius: 20px; animation: st-naik 9s cubic-bezier(0.65, 0, 0.35, 1) infinite; }
+  .st__sisi--toko img { animation-delay: -4.5s; }
+  @keyframes st-naik { 0%, 35%, 100% { transform: none; } 50%, 85% { transform: translateY(-16%); } }
+  @media (prefers-reduced-motion: reduce) { .st img { animation: none; } }
+</style>

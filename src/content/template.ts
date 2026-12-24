@@ -25,7 +25,7 @@ export const template: Template[] = [
   {
     id: 'toko-online', nama: 'Toko online', untuk: 'Kerajinan, dekorasi, barang buatan sendiri',
     ket: 'Satu barang memenuhi satu layar, dan warnanya bisa diganti. Pesannya lewat WhatsApp.',
-    demo: 'https://demo-toko-online.pages.dev/',
+    demo: 'https://demo-toko-online.pages.dev/', detail: '/template/toko-online',
     latar: '#a5ccb7', teks: '#6d1522', tombol: '#6d1522', tombolTeks: '#e9f3ed', huruf: 'archivo',
   },
 ];

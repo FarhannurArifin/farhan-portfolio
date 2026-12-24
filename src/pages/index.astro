@@ -13,6 +13,7 @@ import TaliTema from '../components/TaliTema.astro';
 import LogoSosmed from '../components/LogoSosmed.astro';
 import IntroBeranda from '../components/IntroBeranda.astro';
 import SorotPorto from '../components/SorotPorto.astro';
+import SorotTemplate from '../components/SorotTemplate.astro';
 import SorotBelajar from '../components/SorotBelajar.astro';
 import GridReels from '../components/GridReels.astro';
 import { katalog } from '../content/produk';
@@ -77,6 +78,7 @@ const besar = (t: string) => t.charAt(0).toUpperCase() + t.slice(1);
       </a>
 
       {katalog.kelompok.map((k) => (
+        <>
         <section aria-labelledby={`k-${k.id}`}>
           <p class="lk__tag"># {besar(k.id)}</p>
           <div class="lk__laci kaca">
@@ -120,6 +122,20 @@ const besar = (t: string) => t.charAt(0).toUpperCase() + t.slice(1);
             })()}
           </div>
         </section>
+        {k.id === 'gratis' && (
+          <>
+            <p class="lk__tag"># Template</p>
+            <a class="lk__kartu lk__kartu--sorot kaca" href="/template">
+              <SorotTemplate />
+              <span class="lk__teks">
+                <strong>Template website untuk usaha</strong>
+                <span>Rumah makan dan toko online. Demonya bisa langsung dicoba.</span>
+                <span class="lk__tombol lk__tombol--utama">Lihat template <Ikon nama="panah" ukuran={16} /></span>
+              </span>
+            </a>
+          </>
+        )}
+        </>
       ))}
 
       <p class="lk__tag"># Ikuti</p>

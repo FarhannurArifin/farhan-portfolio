@@ -1,0 +1,23 @@
+---
+/* Penutup halaman detail template: isi paket yang jujur + bilah "Coba demo" yang mengikuti di HP. */
+import Ikon from '../Ikon.astro';
+import type { Template } from '../../content/template';
+interface Props { t: Template; dapat: string[]; belum: string[] }
+const { t, dapat, belum } = Astro.props;
+---
+<section class="pk" aria-labelledby="dt-paket">
+  <div class="pk__harga"><h2 id="dt-paket" class={t.huruf}>Segera dijual.</h2><p>Sambil menunggu, demonya sudah bisa dicoba sepuasnya.</p><a class="tb tb--penuh" href={t.demo} target="_blank" rel="noopener">Coba demo <Ikon nama="luar" ukuran={18} /></a></div>
+  <div><h3>Yang kamu dapat</h3><ul>{dapat.map((d) => <li>{d}</li>)}</ul></div>
+  <div><h3>Belum termasuk</h3><ul class="pk__belum">{belum.map((d) => <li>{d}</li>)}</ul></div>
+</section>
+<div class="bar"><span><b>{t.nama}</b>Segera dijual</span><a class="tb tb--penuh" href={t.demo} target="_blank" rel="noopener">Coba demo</a></div>
+
+<style>
+  .pk { display: grid; gap: 2.25rem; max-width: 80rem; margin-inline: auto; padding: 4rem var(--gutter) 5rem; } .pk h2 { font-size: clamp(2.7rem, 11vw, 4.5rem); line-height: 1; } .pk__harga p { margin: 0.8rem 0 1.4rem; max-width: 30ch; color: var(--c-pearl); }
+  .pk h3 { font-size: var(--fs-sub); font-weight: 650; letter-spacing: -0.02em; } .pk ul { list-style: none; margin-top: 0.6rem; } .pk li { padding: 0.8rem 0; border-bottom: 1px solid var(--c-line-2); line-height: 1.4; } .pk__belum { color: var(--c-mist); }
+  .bar { position: fixed; z-index: 55; right: 0.75rem; bottom: calc(1rem + env(safe-area-inset-bottom)); left: 4.4rem; display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; padding: 0.3rem 0.3rem 0.3rem 1.1rem; border-radius: 99px; background: #fff; color: #111; box-shadow: 0 10px 30px -10px rgb(0 0 0 / 0.55); opacity: 0; visibility: hidden; translate: 0 12px; transition: opacity 0.3s, translate 0.4s var(--ease-out), visibility 0s 0.3s; }
+  .bar span { display: grid; font-size: 0.78rem; line-height: 1.25; color: #555; } .bar b { color: #111; font-size: 0.95rem; } .bar .tb { min-height: 2.75rem; padding: 0 1.1rem; }
+  :global(.nav-tergulir) .bar { opacity: 1; visibility: visible; translate: 0 0; transition: opacity 0.3s, translate 0.4s var(--ease-out), visibility 0s; }
+  @media (min-width: 900px) { .bar { display: none; } .pk { grid-template-columns: 1.2fr 1fr 1fr; gap: 3.5rem; padding-block: 6rem; } }
+  @media (prefers-reduced-motion: reduce) { .bar { transition: none; } }
+</style>

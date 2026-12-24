@@ -4,6 +4,7 @@ import Dasar from '../../layouts/Dasar.astro';
 import Ikon from '../../components/Ikon.astro';
 import Kembali from '../../components/Kembali.astro';
 import Hp from '../../components/template/Hp.astro';
+import Penutup from '../../components/template/Penutup.astro';
 import { template } from '../../content/template';
 const t = template[0];
 const warna = [
@@ -61,13 +62,7 @@ const belum = ['Foto makanan. Pakai foto masakanmu sendiri', 'Pembayaran otomati
       </div>
     </section>
 
-    <section class="dt__lebar pk" aria-labelledby="dt-paket">
-      <div class="pk__harga"><h2 id="dt-paket" class="yeseva">Segera dijual.</h2><p>Sambil menunggu, demonya sudah bisa dicoba sepuasnya.</p><a class="tb tb--penuh" href={t.demo} target="_blank" rel="noopener">Coba demo <Ikon nama="luar" ukuran={18} /></a></div>
-      <div><h3>Yang kamu dapat</h3><ul>{dapat.map((d) => <li>{d}</li>)}</ul></div>
-      <div><h3>Belum termasuk</h3><ul class="pk__belum">{belum.map((d) => <li>{d}</li>)}</ul></div>
-    </section>
-
-    <div class="bar" data-bar><span><b>Rumah makan</b>Segera dijual</span><a class="tb tb--penuh" href={t.demo} target="_blank" rel="noopener">Coba demo</a></div>
+    <Penutup t={t} dapat={dapat} belum={belum} />
   </div>
 </Dasar>
 
@@ -100,20 +95,12 @@ const belum = ['Foto makanan. Pakai foto masakanmu sendiri', 'Pembayaran otomati
   .wr__titik { width: 3.5rem; height: 3.5rem; border-radius: 50%; background: var(--w); box-shadow: inset 0 0 0 2px rgb(255 255 255 / 0.5); transition: box-shadow 0.25s, scale 0.3s var(--ease-out); } .wr input:checked + .wr__titik { box-shadow: inset 0 0 0 0.3rem #f4c531; scale: 1.06; } .wr input:focus-visible + .wr__titik { outline: 3px solid #fff; outline-offset: 3px; }
   .wr__hp { position: relative; width: min(62vw, 19rem); aspect-ratio: 1 / 2; margin-inline: auto; border-radius: 1.7rem; overflow: clip; box-shadow: 0 0 0 0.45rem #0c0c0d, 0 0 0 0.5rem rgb(255 255 255 / 0.2); } .wr__hp img { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity 0.5s var(--ease); } .wr__hp img.kini { opacity: 1; }
 
-  .pk { display: grid; gap: 2.25rem; padding-block: 4rem 5rem; } .pk h2 { font-size: clamp(2.7rem, 11vw, 4.5rem); line-height: 1; } .pk__harga p { margin: 0.8rem 0 1.4rem; max-width: 30ch; color: var(--c-pearl); }
-  .pk h3 { font-size: var(--fs-sub); font-weight: 650; letter-spacing: -0.02em; } .pk ul { list-style: none; margin-top: 0.6rem; } .pk li { padding: 0.8rem 0; border-bottom: 1px solid var(--c-line-2); line-height: 1.4; } .pk__belum { color: var(--c-mist); }
-
-  .bar { position: fixed; z-index: 55; right: 0.75rem; bottom: calc(1rem + env(safe-area-inset-bottom)); left: 4.4rem; display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; padding: 0.3rem 0.3rem 0.3rem 1.1rem; border-radius: 99px; background: #fff; color: #111; box-shadow: 0 10px 30px -10px rgb(0 0 0 / 0.55); opacity: 0; visibility: hidden; translate: 0 12px; transition: opacity 0.3s, translate 0.4s var(--ease-out), visibility 0s 0.3s; }
-  .bar span { display: grid; font-size: 0.78rem; line-height: 1.25; color: #555; } .bar b { color: #111; font-size: 0.95rem; } .bar .tb { min-height: 2.75rem; padding: 0 1.1rem; }
-  :global(.nav-tergulir) .bar { opacity: 1; visibility: visible; translate: 0 0; transition: opacity 0.3s, translate 0.4s var(--ease-out), visibility 0s; }
 
   @media (min-width: 900px) {
-    .bar { display: none; }
     .dt__hero { border-radius: 0 0 3rem 3rem; } .dt__hero-isi { display: grid; grid-template-columns: 1.35fr minmax(17rem, 21rem); column-gap: 5rem; align-items: center; padding-block: 2rem 4.5rem; } .dt__atas { grid-column: 1 / -1; } .dt__hp { width: 100%; margin: 0; } .dt__teks { margin: 0; } .dt__teks h1 { font-size: clamp(4rem, 6.6vw, 6.4rem); }
     .dt__qr { display: flex; align-items: center; gap: 1.1rem; margin-top: 3rem; } .dt__qr img { border-radius: 0.8rem; } .dt__qr p { max-width: 22ch; line-height: 1.4; }
     .dt__isi { grid-template-columns: 0.85fr 1.15fr; gap: 1.1rem; padding-block: 5.5rem; } .pn { padding: 2.25rem 2.25rem 0; } .pn--tinggi { grid-row: span 2; } .pn--meja, .pn--wa { grid-template-columns: 1fr auto; align-content: stretch; align-items: end; } .pn--meja > div:first-child, .pn--wa > div:first-child { align-self: start; } .chat { margin-bottom: 2.25rem; }
     .wr { border-radius: 3rem; } .wr__isi { grid-template-columns: 1.35fr minmax(16rem, 19rem); column-gap: 5rem; align-items: center; padding-block: 5rem; } .wr__hp { width: 100%; }
-    .pk { grid-template-columns: 1.2fr 1fr 1fr; gap: 3.5rem; padding-block: 6rem; }
   }
-  @media (prefers-reduced-motion: reduce) { .wr, .wr__hp img, .bar { transition: none; } }
+  @media (prefers-reduced-motion: reduce) { .wr, .wr__hp img { transition: none; } }
 </style>

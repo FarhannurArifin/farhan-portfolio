@@ -1,0 +1,104 @@
+---
+/* DETAIL TEMPLATE TOKO ONLINE. Bentuknya diambil dari tokonya: huruf raksasa, mug yang diganti warnanya, dan satu hari bersama barang. */
+import Dasar from '../../layouts/Dasar.astro';
+import Ikon from '../../components/Ikon.astro';
+import Kembali from '../../components/Kembali.astro';
+import Hp from '../../components/template/Hp.astro';
+import Penutup from '../../components/template/Penutup.astro';
+import { template } from '../../content/template';
+const t = template[1];
+const mug = [
+  { id: 'hati', nama: 'Hati', titik: '#6e1423', latar: '#a5cdb8', teks: '#6e1423' },
+  { id: 'kobalt', nama: 'Kobalt', titik: '#1f3cc8', latar: '#e6e8e6', teks: '#1f3cc8' },
+  { id: 'gading', nama: 'Gading', titik: '#ece9e0', latar: '#1f3cc8', teks: '#e6e8e6' },
+];
+const hari = [
+  { jam: '06.30', kata: 'Kopi pertama', gambar: 'mug-hati', w: 760, h: 606, latar: '#a5cdb8', teks: '#6e1423' },
+  { jam: '12.15', kata: 'Soto, nasinya dicampur', gambar: 'mangkuk-seladon', w: 520, h: 279, latar: '#6e1423', teks: '#a5cdb8' },
+  { jam: '16.00', kata: 'Teh berdua di teras', gambar: 'teko-kobalt', w: 520, h: 325, latar: '#e6e8e6', teks: '#1f3cc8' },
+  { jam: '19.30', kata: 'Makan malam di rumah', gambar: 'piring-gading', w: 460, h: 420, latar: '#111316', teks: '#e6e8e6' },
+];
+const dapat = ['Etalase, katalog, dan keranjang', 'Pencarian dan saringan jenis barang', 'Mode terang dan gelap', 'Satu file untuk mengubah barang dan harga', 'Panduan dari mengisi sampai online'];
+const belum = ['Foto barangmu. Cara membuatnya ada di panduan', 'Pembayaran otomatis dan hitung ongkir', 'Alamat web sendiri (domain)'];
+---
+<Dasar polos judul="Template toko online" deskripsi="Template toko online untuk kerajinan dan barang buatan sendiri: satu barang satu layar, warna bisa diganti, pesan lewat WhatsApp.">
+  <div style={`--latar:${t.latar};--teks:${t.teks};--tombol:${t.tombol};--tombol-teks:${t.tombolTeks}`}>
+    <section class="tk" aria-labelledby="tk-judul">
+      <div class="tk__atas"><Kembali href="/template" label="Semua template" varian="terang" /></div>
+      <h1 id="tk-judul" class="archivo"><span>Satu barang,</span> <span>satu layar.</span></h1>
+      <div class="tk__bawah">
+        <div class="tk__teks"><p>Barangmu tampil sebesar mungkin, tanpa berebut perhatian dengan yang lain.</p><a class="tb tb--penuh" href={t.demo} target="_blank" rel="noopener">Coba demo <Ikon nama="luar" ukuran={18} /></a></div>
+        <div class="tk__hp"><Hp id={t.id} nama={t.nama} utama /></div>
+        <div class="tk__qr"><img src="/template/qr-toko-online.svg" alt="Kode QR menuju demo toko online" width="132" height="132" /><p>Pindai untuk mencobanya di HP.</p></div>
+      </div>
+    </section>
+
+    <section class="mg" data-warna-bagian style={`--latar:${mug[0].latar};--teks:${mug[0].teks}`} aria-labelledby="mg-judul">
+      <p class="mg__kata archivo" aria-hidden="true">MUG</p>
+      <div class="mg__foto">{mug.map((m, i) => <img class:list={[{ kini: i === 0 }]} data-warna-gambar={m.id} src={`/template/mug-${m.id}.webp`} alt={`Mug warna ${m.nama}`} width="760" height="606" loading="lazy" decoding="async" />)}</div>
+      <div class="mg__bawah">
+        <div><h2 id="mg-judul" class="archivo">Ganti warna, tokonya ikut.</h2><p>Coba ketuk warnanya.</p></div>
+        <fieldset><legend class="mg__legenda">Warna mug: <span data-warna-nama aria-live="polite">Hati</span></legend>
+          {mug.map((m, i) => <label style={`--w:${m.titik}`}><input type="radio" name="mug" value={m.id} data-latar={m.latar} data-teks={m.teks} data-nama={m.nama} aria-label={m.nama} checked={i === 0} /><span></span></label>)}
+        </fieldset>
+      </div>
+    </section>
+
+    <section class="hr" aria-labelledby="hr-judul">
+      <div class="hr__kepala"><h2 id="hr-judul" class="archivo">Barangmu punya cerita sehari.</h2><p>Jam, kata, dan barangnya kamu yang isi.</p></div>
+      <ul class="hr__rel" tabindex="0" aria-label="Contoh satu hari, geser ke samping">
+        {hari.map((h) => <li style={`--latar:${h.latar};--teks:${h.teks}`}><img src={`/template/${h.gambar}.webp`} alt="" width={h.w} height={h.h} loading="lazy" decoding="async" /><div><b class="archivo">{h.jam}</b><span>{h.kata}</span></div></li>)}
+      </ul>
+    </section>
+
+    <section class="nt" aria-labelledby="nt-judul">
+      <div class="nt__isi">
+        <div><h2 id="nt-judul" class="archivo">Keranjangnya jadi nota.</h2><p>Nota itu terkirim ke WhatsApp-mu, lengkap dengan warna, jumlah, dan alamat pembeli.</p></div>
+        <div class="nota" role="img" aria-label="Contoh nota: dua vas bulan gading dan satu mug pagi kobalt, total 655 ribu rupiah">
+          <p class="nota__atas"><b class="archivo">Lempung</b><span>Pesananmu</span></p>
+          <p><span>2</span><span>Vas Bulan, gading</span><span>570.000</span></p><p><span>1</span><span>Mug Pagi, kobalt</span><span>85.000</span></p>
+          <p class="nota__total"><b>Total</b><b>Rp655.000</b></p>
+        </div>
+      </div>
+    </section>
+
+    <Penutup t={t} dapat={dapat} belum={belum} />
+  </div>
+</Dasar>
+
+<style is:global>
+  @font-face { font-family: 'Archivo'; src: url('/template/archivo.woff2') format('woff2'); font-weight: 100 900; font-stretch: 62% 125%; font-display: swap; }
+  .archivo { font-family: 'Archivo', Impact, sans-serif; font-weight: 800; font-stretch: 75%; letter-spacing: -0.02em; word-spacing: 0.09em; }
+  .tb { display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; min-height: 3.25rem; padding: 0 1.35rem; border-radius: 99px; font-weight: 650; text-decoration: none; transition: scale 0.2s var(--ease-out); }
+  .tb--penuh, .tb--penuh:hover { background: var(--tombol); color: var(--tombol-teks); } .tb:active { scale: 0.96; }
+</style>
+<style>
+  .tk { background: var(--latar); color: var(--teks); padding: 1.25rem var(--gutter) 4rem; overflow: clip; }
+  .tk h1 { margin-top: 1.75rem; color: inherit; font-size: clamp(3.4rem, 18.4vw, 17.5rem); font-stretch: 66%; line-height: 0.86; letter-spacing: -0.03em; } .tk h1 span { display: block; white-space: nowrap; }
+  .tk__teks p { margin: 1.3rem 0 1.4rem; max-width: 30ch; font-size: var(--fs-lg); line-height: 1.45; } .tk__hp { width: min(66vw, 20rem); margin: 2.5rem auto 0; } .tk__qr { display: none; }
+
+  .mg { position: relative; display: grid; justify-items: center; background: var(--latar); color: var(--teks); padding: 3rem var(--gutter) 2.25rem; overflow: clip; transition: background-color 0.55s var(--ease), color 0.55s var(--ease); }
+  .mg { border-top: 1px solid rgb(110 20 35 / 0.18); }
+  .mg__kata { font-size: 44vw; font-stretch: 78%; line-height: 0.74; letter-spacing: -0.04em; }
+  .mg__foto { position: relative; width: min(88vw, 30rem); aspect-ratio: 760 / 606; margin-top: -13%; } .mg__foto img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; opacity: 0; transform: translateY(5%) scale(0.95); transition: opacity 0.35s, transform 0.6s cubic-bezier(0.2, 1.3, 0.35, 1); } .mg__foto img.kini { opacity: 1; transform: none; }
+  .mg__bawah { display: grid; gap: 1.25rem; width: 100%; max-width: 80rem; margin-top: 1.75rem; } .mg h2 { color: inherit; font-size: clamp(2.5rem, 11vw, 4.2rem); line-height: 0.95; } .mg__bawah p { margin-top: 0.5rem; }
+  .mg fieldset { display: flex; gap: 0.6rem; margin: 0; padding: 0; border: 0; } .mg__legenda { margin-bottom: 0.6rem; font-weight: 600; } .mg label { position: relative; width: 3.5rem; height: 3.5rem; } .mg input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+  .mg label span { display: block; height: 100%; border-radius: 50%; background: var(--w); border: 0.3rem solid var(--latar); box-shadow: 0 0 0 1.5px color-mix(in srgb, var(--teks) 40%, transparent); transition: border-color 0.55s, box-shadow 0.3s; } .mg input:checked + span { box-shadow: 0 0 0 3px var(--teks); } .mg input:focus-visible + span { outline: 3px solid var(--teks); outline-offset: 5px; }
+
+  .hr { padding-block: 3.75rem; } .hr__kepala { max-width: 80rem; margin-inline: auto; padding-inline: var(--gutter); } .hr h2 { font-size: clamp(2.7rem, 12vw, 5rem); line-height: 0.93; } .hr__kepala p { margin-top: 0.7rem; color: var(--c-pearl); }
+  .hr__rel { list-style: none; display: flex; gap: 0.75rem; margin-top: 1.75rem; padding-inline: var(--gutter); overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--gutter); scrollbar-width: none; } .hr__rel::-webkit-scrollbar { display: none; }
+  .hr__rel li { flex: 0 0 74vw; max-width: 20rem; scroll-snap-align: start; display: flex; flex-direction: column; justify-content: space-between; aspect-ratio: 3 / 4.3; padding: 1.4rem; border-radius: 1.75rem; background: var(--latar); color: var(--teks); } .hr__rel img { width: 88%; height: 56%; object-fit: contain; margin: auto; } .hr__rel b { display: block; font-size: clamp(3.6rem, 17vw, 4.8rem); line-height: 0.9; } .hr__rel span { display: block; margin-top: 0.4rem; font-weight: 600; }
+  :global(:root:not([data-tema='terang'])) .hr__rel li:last-child { box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.18); } :global(:root[data-tema='terang']) .hr__rel li:nth-child(3) { box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.08); }
+
+  .nt { background: #1f3cc8; color: #e6e8e6; border-radius: 2rem; } .nt__isi { display: grid; gap: 2.25rem; max-width: 80rem; margin-inline: auto; padding: 3.25rem var(--gutter); } .nt h2 { color: inherit; font-size: clamp(2.7rem, 12vw, 5rem); line-height: 0.93; } .nt h2 + p { margin-top: 0.9rem; max-width: 34ch; line-height: 1.5; }
+  .nota { padding: 1.3rem 1.3rem 1.5rem; background: #fcfcf9; color: #111316; border-radius: 0.5rem; font-variant-numeric: tabular-nums; } .nota p { display: grid; grid-template-columns: 1.4rem 1fr auto; padding-block: 0.45rem; } .nota .nota__atas, .nota .nota__total { display: flex; justify-content: space-between; align-items: baseline; } .nota__atas b { font-size: 1.7rem; } .nota__atas { margin-bottom: 0.4rem; } .nota__total { margin-top: 3.5rem; border-top: 2px solid #111316; }
+
+  @media (min-width: 900px) {
+    .tk { padding: 2rem 4vw 5rem; } .tk h1 { margin-top: 2rem; font-size: 18.6vw; } .tk h1 span:last-child { text-align: right; }
+    .tk__bawah { display: grid; grid-template-columns: 1fr minmax(16rem, 20rem) 1fr; gap: 4.5rem; align-items: end; margin-top: 3.5rem; } .tk__hp { width: 100%; margin: 0; } .tk__qr { display: block; justify-self: end; } .tk__qr img { border-radius: 0.8rem; } .tk__qr p { margin-top: 0.8rem; max-width: 16ch; line-height: 1.4; }
+    .mg { padding: 4rem 4vw 3.5rem; } .mg__kata { font-size: min(44vw, 34rem); } .mg__foto { width: min(38vw, 32rem); margin-top: -11rem; } .mg__bawah { grid-template-columns: 1fr auto; align-items: end; margin-top: -3.5rem; } .mg h2 { max-width: 9ch; }
+    .hr { padding-block: 6rem; } .hr__rel { max-width: 80rem; margin-inline: auto; overflow: visible; } .hr__rel li { flex: 1 1 0; min-width: 0; } .hr__rel b { font-size: clamp(3.4rem, 5.4vw, 5rem); }
+    .nt { border-radius: 3rem; } .nt__isi { grid-template-columns: 1.2fr minmax(20rem, 26rem); align-items: center; column-gap: 5rem; padding-block: 5.5rem; }
+  }
+  @media (prefers-reduced-motion: reduce) { .mg, .mg__foto img, .mg label span { transition: none; } }
+</style>
