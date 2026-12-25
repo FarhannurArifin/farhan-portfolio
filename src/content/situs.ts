@@ -21,6 +21,7 @@ export const situs = {
   whatsapp: 'https://wa.me/6285348034951',
   instagram: 'https://instagram.com/farhannur.arifin',
   github: 'https://github.com/FarhannurArifin', // ikon GitHub muncul otomatis di Contact
+  lynk: 'https://lynk.id/farhannurarifin', // toko template
   tersedia: true, // tampilkan "Open for projects"
 };
 

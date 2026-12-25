@@ -20,6 +20,7 @@ import { katalog } from '../content/produk';
 import { situs } from '../content/situs';
 const sosmed = [
   { logo: 'ig', nama: 'Instagram', href: situs.instagram },
+  { logo: 'lynk', nama: 'Lynk.id', href: situs.lynk },
   { logo: 'wa', nama: 'WhatsApp', href: situs.whatsapp },
   { logo: 'github', nama: 'GitHub', href: situs.github },
 ] as const;
@@ -251,7 +252,7 @@ const besar = (t: string) => t.charAt(0).toUpperCase() + t.slice(1);
   .lk__ringkas strong { color: var(--c-bone); font-weight: 600; }
 
   /* ---------- Kontak: logo + nama ---------- */
-  .lk__sosmed { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.5rem; }
+  .lk__sosmed { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.5rem; }
   .lk__sosmed a {
     display: flex; align-items: center; justify-content: center; gap: 0.5rem; min-height: 48px; border-radius: 16px;
     color: var(--c-bone); text-decoration: none; font-size: var(--fs-sm); font-weight: 600;
@@ -262,8 +263,6 @@ const besar = (t: string) => t.charAt(0).toUpperCase() + t.slice(1);
     .lk__sosmed a:hover { translate: 0 -3px; border-color: rgb(var(--rgb-teks) / 0.28); }
     .lk__sosmed a:hover :global(svg) { scale: 1.15; rotate: -6deg; }
   }
-  /* HP sangat sempit: logo di atas, nama di bawah */
-  @media (max-width: 359.98px) { .lk__sosmed a { flex-direction: column; gap: 0.3rem; min-height: 64px; } }
   .lk__sosmed a:active { scale: 0.96; }
   .lk__sosmed a:focus-visible { outline: 2px solid var(--c-bone); outline-offset: 3px; }
 
