@@ -111,12 +111,12 @@ export const karya = {
     {
       judul: 'farpum.id',
       jenis: 'Toko online · Live',
-      isi: 'Toko decant dan parfum preloved di Tarakan. Isinya katalog, pencarian parfum, pemesanan lewat WhatsApp, dan layanan titip jual. Data katalognya disimpan di database Supabase. Saya mengerjakannya sendiri, dari desain sampai online.',
+      isi: 'Toko decant dan parfum preloved di Tarakan. Geser rak botolnya, tekan Semprot untuk melihat wanginya, lalu pilih ukuran dan pesan lewat WhatsApp. Ada juga pencarian parfum, simulasi titip jual, dan panduan cek keaslian. Katalognya tersimpan di database Supabase.',
       teknologi: ['HTML', 'CSS', 'JavaScript', 'Supabase', 'Cloudflare'],
       url: 'https://farpum.id',
       logo: '/img/karya/logo-farpum.svg',
-      desktop: '/img/karya/farpum-desktop.webp',
-      hp: '/img/karya/farpum-hp.webp',
+      desktop: '/img/karya/farpum-desktop-v2.webp',
+      hp: '/img/karya/farpum-hp-v2.webp',
     },
     {
       judul: 'Portofolio ini',
@@ -124,7 +124,7 @@ export const karya = {
       isi: 'Website yang sedang kamu baca ini. Ada tembok karya yang tegak saat di-scroll, mode gelap/terang lewat tali lampu, komentar pengunjung, dan animasi yang kodenya bisa disalin.',
       teknologi: ['Astro', 'TypeScript', 'GSAP', 'Cloudflare'],
       url: 'https://farhanarifin.pages.dev/portofolio',
-      desktop: '/img/karya/portofolio-desktop-v2.webp',
+      desktop: '/img/karya/portofolio-desktop-v3.webp',
       hp: '/img/karya/portofolio-hp-v2.webp',
     },
     {
@@ -485,11 +485,11 @@ export const porto = {
   },
   /** Tembok karya: hanya tangkapan layar karya & produk asli. */
   tembok: [
-    { src: '/img/karya/farpum-desktop.webp', alt: 'farpum.id' },
+    { src: '/img/karya/farpum-desktop-v2.webp', alt: 'farpum.id' },
     { src: '/img/karya/katalog-desktop.webp', alt: 'Katalog produk Farhan' },
     { src: '/img/karya/saku-desktop.webp', alt: 'Saku (konsep)' },
     { src: '/img/produk/maskot.webp', alt: 'Panduan maskot' },
-    { src: '/img/karya/portofolio-desktop-v2.webp', alt: 'Portofolio ini' },
+    { src: '/img/karya/portofolio-desktop-v3.webp', alt: 'Portofolio ini' },
     { src: '/img/produk/ceklis.webp', alt: 'Ceklis keamanan' },
     { src: '/img/karya/kamus-desktop.webp', alt: 'Kamus Gerak' },
     { src: '/img/karya/wallpaper-desktop.webp', alt: 'Studio Wallpaper' },
