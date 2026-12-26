@@ -95,6 +95,7 @@ export type Karya = {
   isi: string;
   teknologi: string[];
   url: string; // kosong = tidak ada tautan
+  tombol?: string; // teks tombol; kosong = Visit <domain>
   catatanTautan?: string; // teks pengganti tautan
   logo?: string; // file logo (SVG satu warna)
   desktop: string; // screenshot desktop
@@ -119,24 +120,33 @@ export const karya = {
       hp: '/img/karya/farpum-hp-v2.webp',
     },
     {
+      judul: 'Template rumah makan',
+      jenis: 'Template website · Produk sendiri',
+      isi: 'Template website untuk rumah makan. Pembeli memindai QR di meja, memilih makanan, lalu pesanannya masuk ke WhatsApp lengkap dengan nomor meja. Menu, harga, dan fotonya bisa diganti tanpa menulis kode.',
+      teknologi: ['HTML', 'CSS', 'JavaScript', 'Cloudflare'],
+      url: 'https://demo-rumah-makan.pages.dev/?meja=7',
+      tombol: 'Coba demonya',
+      desktop: '/img/karya/template-rumah-makan-desktop.webp',
+      hp: '/img/karya/template-rumah-makan-hp.webp',
+    },
+    {
+      judul: 'Template toko online',
+      jenis: 'Template website · Produk sendiri',
+      isi: 'Template website untuk toko kecil. Satu barang memenuhi satu layar, totalnya dihitung otomatis, dan pesanannya masuk ke WhatsApp. Barang, harga, foto, dan warnanya bisa diganti tanpa menulis kode.',
+      teknologi: ['HTML', 'CSS', 'JavaScript', 'Cloudflare'],
+      url: 'https://demo-toko-online.pages.dev/',
+      tombol: 'Coba demonya',
+      desktop: '/img/karya/template-toko-online-desktop.webp',
+      hp: '/img/karya/template-toko-online-hp.webp',
+    },
+    {
       judul: 'Portofolio ini',
       jenis: 'Landing page · Live',
       isi: 'Website yang sedang kamu baca ini. Ada tembok karya yang tegak saat di-scroll, mode gelap/terang lewat tali lampu, komentar pengunjung, dan animasi yang kodenya bisa disalin.',
       teknologi: ['Astro', 'TypeScript', 'GSAP', 'Cloudflare'],
       url: 'https://farhanarifin.pages.dev/portofolio',
-      desktop: '/img/karya/portofolio-desktop-v3.webp',
+      desktop: '/img/karya/portofolio-desktop-v4.webp',
       hp: '/img/karya/portofolio-hp-v2.webp',
-    },
-    {
-      judul: 'Saku',
-      jenis: 'Landing page · Konsep',
-      isi: 'Contoh landing page untuk aplikasi cek kesehatan keuangan. Saya buat untuk menunjukkan hasil vibe coding: rapi di desktop dan tetap nyaman di HP.',
-      teknologi: ['Astro', 'TypeScript', 'Responsive'],
-      url: '',
-      catatanTautan: 'Demo konsep, bukan produk sungguhan',
-      desktop: '/img/karya/saku-desktop.webp',
-      hp: '/img/karya/saku-hp.webp',
-      demo: true,
     },
     {
       judul: 'Studio Wallpaper',
@@ -487,9 +497,9 @@ export const porto = {
   tembok: [
     { src: '/img/karya/farpum-desktop-v2.webp', alt: 'farpum.id' },
     { src: '/img/karya/katalog-desktop.webp', alt: 'Katalog produk Farhan' },
-    { src: '/img/karya/saku-desktop.webp', alt: 'Saku (konsep)' },
+    { src: '/img/karya/template-rumah-makan-desktop.webp', alt: 'Template rumah makan' },
     { src: '/img/produk/maskot.webp', alt: 'Panduan maskot' },
-    { src: '/img/karya/portofolio-desktop-v3.webp', alt: 'Portofolio ini' },
+    { src: '/img/karya/portofolio-desktop-v4.webp', alt: 'Portofolio ini' },
     { src: '/img/produk/ceklis.webp', alt: 'Ceklis keamanan' },
     { src: '/img/karya/kamus-desktop.webp', alt: 'Kamus Gerak' },
     { src: '/img/karya/wallpaper-desktop.webp', alt: 'Studio Wallpaper' },

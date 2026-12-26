@@ -8,7 +8,7 @@ import Ikon from '../Ikon.astro';
 import { slugTeknologi } from '../../content/teknologi';
 import TekIkon from '../TekIkon.astro';
 import { karya } from '../../content/situs';
-const domain = (u: string) => u.replace(/^https?:\/\//, '').replace(/\/$/, '');
+const domain = (u: string) => u.replace(/^https?:\/\//, '').replace(/\/?(\?.*)?$/, '');
 ---
 <section id="karya" class="section terbalik" aria-labelledby="karya-judul">
   <div class="container">
@@ -24,7 +24,7 @@ const domain = (u: string) => u.replace(/^https?:\/\//, '').replace(/\/$/, '');
                 <div class="laptop__isi">
                   <div class="browser" aria-hidden="true">
                     <span class="browser__titik"><i></i><i></i><i></i></span>
-                    <span class="browser__url"><Ikon nama="kunci" ukuran={10} />{k.url ? domain(k.url) : k.label ?? (k.demo ? 'saku · demo konsep' : 'web app')}</span>
+                    <span class="browser__url"><Ikon nama="kunci" ukuran={10} />{k.url ? domain(k.url) : k.label ?? 'web app'}</span>
                   </div>
                   <img src={k.desktop} alt={`Tampilan desktop ${k.judul}`} width="1200" height="750" loading="lazy" decoding="async" />
                 </div>
@@ -57,7 +57,7 @@ const domain = (u: string) => u.replace(/^https?:\/\//, '').replace(/\/$/, '');
             })}</ul>
             {k.url ? (
               <a class="btn btn--ghost proyek__tautan" href={k.url} target="_blank" rel="noopener">
-                Visit {domain(k.url)} <Ikon nama="luar" ukuran={16} />
+                {k.tombol ?? `Visit ${domain(k.url)}`} <Ikon nama="luar" ukuran={16} />
               </a>
             ) : (
               <p class="proyek__catatan">{k.catatanTautan}</p>

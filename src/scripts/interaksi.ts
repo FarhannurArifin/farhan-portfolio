@@ -319,6 +319,13 @@ function siapkanKursor() {
     const dt = Math.min(0.05, (now - waktuLalu) / 1000);
     waktuLalu = now;
 
+    // Tombol yang disorot hilang (dialog ditutup, disembunyikan): kotaknya jadi 0,0 dan cincin
+    // akan terbang ke pojok kiri atas. Lepas tombolnya, ikuti elemen yang sekarang ada di bawah mouse.
+    if (tombol && !tombol.getClientRects().length) {
+      tentukanTarget(document.elementFromPoint(mx, my));
+      if (tombol && !tombol.getClientRects().length) tombol = null;
+    }
+
     // Target ukuran & posisi cincin
     let tx = mx,
       ty = my,
@@ -368,7 +375,9 @@ function siapkanKursor() {
     cincin.style.transform =
       `translate3d(${cx - cw / 2}px, ${cy - ch / 2}px, 0)` +
       (tombol ? '' : ` rotate(${sudut}rad) scale(${sx}, ${2 - sx})`);
-    titik.style.transform = `translate3d(${mx}px, ${my}px, 0)`;
+    // Pakai `translate`, bukan `transform`: `scale` (saat ditekan / disembunyikan) ikut mengecilkan jarak
+    // di dalam transform, sehingga titik tertarik ke pojok kiri atas layar.
+    titik.style.translate = `${mx}px ${my}px`;
 
     // Magnet tombol
     let magnetBergerak = false;
